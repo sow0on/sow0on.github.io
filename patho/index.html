@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0709">
+<title>病恋风格测试 · XIAOGOU</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+:root{
+  --ink:#ece6e2;
+  --muted:rgba(236,230,226,.5);
+  --dim:rgba(236,230,226,.34);
+  --line:rgba(236,230,226,.14);
+  --crimson:#c8453a;
+  --crimson-soft:rgba(200,69,58,.45);
+  --gold:#b08d57;
+  --card:rgba(255,255,255,.028);
+}
+body{
+  background:
+    radial-gradient(110% 60% at 50% -8%, #2a0f12 0%, rgba(16,9,11,0) 62%),
+    radial-gradient(80% 40% at 50% 108%, #1a0d10 0%, rgba(10,7,9,0) 60%),
+    #0a0709;
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.serif{font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif}
+
+/* ===== 屏幕 ===== */
+.screen{display:none;flex-direction:column;min-height:100dvh;max-width:560px;margin:0 auto;
+  padding:28px 22px calc(34px + env(safe-area-inset-bottom));}
+.screen.on{display:flex;animation:fade .4s ease forwards}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .screen.on{animation:none} .bar i{transition:none} }
+
+/* ===== 通用 ===== */
+.eyebrow{font-size:10px;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 0}
+.orn span{height:1px;width:52px;background:linear-gradient(90deg,transparent,rgba(236,230,226,.25))}
+.orn span:last-child{background:linear-gradient(90deg,rgba(236,230,226,.25),transparent)}
+.orn i{width:6px;height:6px;transform:rotate(45deg);background:var(--crimson-soft);display:block}
+.btn{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  background:transparent;border:1px solid rgba(236,230,226,.3);color:var(--ink);
+  font:inherit;font-size:15px;letter-spacing:.18em;padding:17px 20px;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.btn:active{border-color:var(--crimson-soft);background:rgba(200,69,58,.09)}
+.btn.solid{border-color:rgba(200,69,58,.55);background:linear-gradient(180deg,rgba(200,69,58,.16),rgba(200,69,58,.06))}
+.linkbtn{background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;letter-spacing:.2em;padding:12px 0;cursor:pointer}
+.disclaimer{font-size:11px;line-height:1.9;color:rgba(236,230,226,.28);text-align:center;margin:18px 0 0}
+.brand{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:rgba(176,141,87,.85);text-align:center;margin:14px 0 0}
+
+/* ===== 封面 ===== */
+.cov{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0 0}
+.emblem{width:min(72vw,300px);height:auto;margin-bottom:26px}
+.cov h1{font-size:32px;letter-spacing:.14em;margin:0;font-weight:500}
+.cov .plus{color:rgba(236,230,226,.4);margin:16px 0 18px;font-size:14px;letter-spacing:.4em}
+.cov p{font-size:13.5px;line-height:2;color:var(--muted);margin:0;max-width:17em}
+.cov .actions{width:100%;margin-top:38px}
+.cov .actions .btn{max-width:300px;margin:0 auto}
+
+/* ===== 答题 ===== */
+.q-head{display:flex;align-items:baseline;justify-content:space-between}
+.q-count{font-size:11px;letter-spacing:.24em;color:var(--dim)}
+.bar{height:1px;background:rgba(236,230,226,.12);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--crimson),rgba(200,69,58,.25));transition:width .4s ease}
+.q-body{margin-top:40px;display:flex;flex-direction:column;flex:1}
+.q-body h2{font-size:20px;line-height:1.7;font-weight:400;margin:0 0 28px;letter-spacing:.02em}
+.opts{display:flex;flex-direction:column;gap:2px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  border:0;border-top:1px solid rgba(236,230,226,.1);
+  background:transparent;color:var(--ink);font:inherit;font-size:14.5px;line-height:1.75;
+  padding:16px 4px;cursor:pointer;transition:background .16s ease;
+}
+.opt:last-child{border-bottom:1px solid rgba(236,230,226,.1)}
+.opt:active{background:rgba(200,69,58,.08)}
+.opt.sel{background:rgba(200,69,58,.12)}
+.opt .k{flex:0 0 auto;font-size:10.5px;letter-spacing:.16em;color:rgba(236,230,226,.35);padding-top:5px}
+.opt.sel .k{color:var(--crimson)}
+
+/* ===== 结果 ===== */
+.relic{
+  border:1px solid rgba(200,69,58,.28);border-radius:2px;padding:26px 20px 24px;position:relative;
+  background:linear-gradient(180deg,rgba(200,69,58,.05),rgba(255,255,255,.012));
+}
+.relic::after{content:"";position:absolute;inset:5px;border:1px solid rgba(236,230,226,.07);pointer-events:none}
+.relic-top{display:flex;justify-content:space-between;align-items:center}
+.relic .emblem-mini{display:block;margin:14px auto 6px;width:min(52vw,210px);height:auto}
+.relic h1{font-size:40px;letter-spacing:.12em;text-align:center;margin:6px 0 0;font-weight:500;color:#e05a4a;
+  text-shadow:0 0 28px rgba(200,69,58,.35)}
+.relic .epi{text-align:center;font-size:14px;letter-spacing:.3em;color:rgba(232,170,160,.85);margin:10px 0 0}
+.relic .en{text-align:center;font-size:11px;letter-spacing:.32em;color:var(--dim);margin:8px 0 0}
+.relic .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0}
+.mini-chip{font-size:12px;letter-spacing:.08em;padding:5px 12px;border:1px solid rgba(200,69,58,.4);border-radius:999px;color:rgba(236,230,226,.85)}
+.relic .quote{text-align:center;font-size:16px;line-height:1.8;margin:22px 0 0;color:rgba(236,230,226,.9)}
+
+.dcard{border:1px solid var(--line);border-radius:2px;padding:22px 20px 24px;margin-top:14px;background:var(--card)}
+.dcard .lab{font-size:10px;letter-spacing:.34em;color:var(--dim)}
+.dcard .nm{font-size:30px;letter-spacing:.1em;margin:10px 0 0;font-weight:500}
+.dcard .ds{font-size:14px;line-height:2;color:rgba(236,230,226,.62);margin:14px 0 0}
+
+.tagbox{border:1px solid var(--line);border-radius:2px;padding:22px 20px 24px;margin-top:14px;background:var(--card)}
+.tagbox .hint{font-size:12px;color:var(--dim);margin:10px 0 18px;letter-spacing:.04em}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;color:var(--ink);
+  border:1px solid rgba(200,69,58,.34);border-radius:999px;padding:9px 15px;background:transparent;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease;
+}
+.tag:active{background:rgba(200,69,58,.12);border-color:var(--crimson-soft)}
+.tag::before{content:"◆";font-size:9px;color:var(--crimson);transform:rotate(0deg)}
+
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+
+/* ===== 弹层 ===== */
+.mask{position:fixed;inset:0;background:rgba(4,2,3,.86);backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;padding:26px;z-index:60}
+.mask.on{display:flex}
+.modal{width:100%;max-width:420px;border:1px solid rgba(200,69,58,.32);border-radius:2px;padding:26px 22px 22px;
+  background:linear-gradient(180deg,#160d10,#0d0809);max-height:80vh;overflow:auto}
+.modal .lab{font-size:10px;letter-spacing:.34em;color:var(--dim)}
+.modal .nm{font-size:30px;margin:12px 0 0;font-weight:500}
+.modal .ds{font-size:14px;line-height:2;color:rgba(236,230,226,.66);margin:14px 0 0}
+.modal .btn{margin-top:22px;border-radius:999px;border-color:rgba(236,230,226,.24);letter-spacing:.14em;padding:13px}
+.gal-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid rgba(236,230,226,.1)}
+.gal-item .gn{font-size:15px;letter-spacing:.1em}
+.gal-item .ge{font-size:12px;color:var(--dim);margin-top:4px}
+.gal-item .gi{font-size:10px;color:rgba(236,230,226,.3);letter-spacing:.14em;white-space:nowrap;padding-top:4px}
+
+.toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,12px);background:rgba(24,12,14,.96);
+  border:1px solid rgba(200,69,58,.4);color:var(--ink);font-size:12.5px;padding:10px 18px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .24s ease,transform .24s ease;z-index:70}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:600px){ .cov h1{font-size:36px} .relic h1{font-size:44px} }
+</style>
+</head>
+<body>
+
+<!-- ===== 封面 ===== -->
+<section class="screen" id="s-cover">
+  <div class="cov">
+    <div class="emblem" id="cov-emblem"></div>
+    <div class="eyebrow">PATHOLOGICAL STYLE</div>
+    <h1 class="serif" id="cov-title"></h1>
+    <div class="plus">＋</div>
+    <p id="cov-sub"></p>
+    <div class="actions">
+      <button class="btn" id="btn-start">开 始 测 试</button>
+      <button class="linkbtn" id="btn-gallery">查 看 风 格 图 鉴</button>
+    </div>
+    <div class="orn"><span></span><i></i><span></span></div>
+    <div class="brand" id="cov-brand"></div>
+  </div>
+</section>
+
+<!-- ===== 答题 ===== -->
+<section class="screen" id="s-quiz">
+  <div class="q-head">
+    <button class="linkbtn" id="btn-back" style="padding:0">← 上一题</button>
+    <span class="q-count" id="q-count"></span>
+  </div>
+  <div class="bar"><i id="q-bar"></i></div>
+  <div class="q-body">
+    <h2 class="serif" id="q-text"></h2>
+    <div class="opts" id="q-opts"></div>
+  </div>
+</section>
+
+<!-- ===== 结果 ===== -->
+<section class="screen" id="s-result">
+  <div class="relic">
+    <div class="relic-top">
+      <span class="eyebrow">STYLE RESULT</span>
+      <span class="eyebrow" id="r-no"></span>
+    </div>
+    <div class="emblem-mini" id="r-emblem"></div>
+    <h1 class="serif" id="r-name"></h1>
+    <div class="epi serif" id="r-epi"></div>
+    <div class="en" id="r-en"></div>
+    <div class="chips" id="r-chips"></div>
+    <p class="quote serif" id="r-quote"></p>
+  </div>
+
+  <div id="r-dims"></div>
+
+  <div class="tagbox">
+    <div class="eyebrow">标 签 合 集</div>
+    <p class="hint">点一下任意标签，可以看它的解释</p>
+    <div class="tags" id="r-tags"></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="btn-again">重 新 测 试</button>
+    <button class="btn solid" id="btn-copy">复 制 结 果 文 案</button>
+  </div>
+  <p class="disclaimer" id="r-note"></p>
+  <p class="brand" id="r-brand" style="margin-top:10px"></p>
+</section>
+
+<div class="mask" id="mask">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"meta":{"title":"病恋风格测试","docTitle":"病恋风格测试 · XIAOGOU","subtitle":"测出你在亲密关系中的权力位置、情感倾向与关系模式，生成你的专属风格与详细分析","note":"本测试为娱乐向内容，描述的是关系里常见的相处模式，不构成心理诊断，也不代表这些模式值得效仿。如果你在关系里长期感到被控制、被消耗或持续痛苦，请优先保护自己，必要时寻求专业帮助。","brand":"XIAOGOU"},"relics":[{"id":"crimson","name":"赤冕","epithet":"炽烈暴君","en":"CRIMSON CROWN","quote":"你要的不是靠近，而是归位。","cardTags":["上位","疯病","文艺病"],"tags":["威权型上位","疯病","精控","文艺病","病虐","仪式"],"dims":[{"k":"主 情 感 倾 向","v":"疯病","d":"情感极端、偏执，爱与痛高度捆绑。浓度很高，也容易失控。"},{"k":"副 情 感 机 制","v":"无恋","d":"你嘴上说不在乎，其实是先把期待压到最低，好让自己不至于输得太难看。"},{"k":"关 系 模 式","v":"精控","d":"通过观察和策略影响对方。信息、节奏、情绪，你希望都在自己的掌握里。"},{"k":"表 达 形 式","v":"文艺病","d":"用诗意、华丽的辞藻包裹情感。把话讲得美，也讲得远。"},{"k":"细 分 倾 向","v":"威权型上位","d":"以权威和规则主导。秩序感强，不太接受模糊地带。"}]},{"id":"tower","name":"灰塔","epithet":"冷眼旁观","en":"ASHEN TOWER","quote":"你站在关系外面，看着它自己着火。","cardTags":["旁观","无恋","沉默"],"tags":["旁观者","无恋","冷感","拉锯","沉默","距离"],"dims":[{"k":"主 情 感 倾 向","v":"无恋","d":"情感投入很低，习惯在关系里保持抽离。不是不会爱，是先保护自己。"},{"k":"副 情 感 机 制","v":"冷感","d":"情绪上来时你先关掉感受，用「没什么」把事情按下去。"},{"k":"关 系 模 式","v":"拉锯","d":"靠近一步就退一步，用距离测试对方的耐心。"},{"k":"表 达 形 式","v":"沉默","d":"不说，等对方自己懂。懂了是默契，不懂就是错过。"},{"k":"细 分 倾 向","v":"旁观者","d":"始终留一只眼睛在外面看。参与，但不完全下场。"}]},{"id":"vigil","name":"白烛","epithet":"献祭圣徒","en":"WHITE VIGIL","quote":"你把疼当成他还在的凭证。","cardTags":["依附","病虐","仪式"],"tags":["依附型下位","病虐","献祭","仪式","痴缠","长夜"],"dims":[{"k":"主 情 感 倾 向","v":"病虐","d":"通过承受痛苦来确认爱的存在。痛感成了关系的证据。"},{"k":"副 情 感 机 制","v":"痴缠","d":"认定一个人之后，很难把注意力收回来。"},{"k":"关 系 模 式","v":"献祭","d":"用付出换位置。给得越多，越不敢承认自己也需要被接住。"},{"k":"表 达 形 式","v":"仪式","d":"用固定的动作维系关系——每天的早安、固定的位置、不变的习惯。"},{"k":"细 分 倾 向","v":"依附型下位","d":"把对方的需要放在自己之前，习惯等待和被安排。"}]},{"id":"thorn","name":"银刺","epithet":"试炼者","en":"SILVER THORN","quote":"你不断试探，直到他证明自己不会走。","cardTags":["试炼","疯病","直球"],"tags":["对等试炼","疯病","病虐","拉锯","直球","追问"],"dims":[{"k":"主 情 感 倾 向","v":"疯病","d":"情绪浓度高，爱里带着必须被验证的急切。"},{"k":"副 情 感 机 制","v":"病虐","d":"用冲突和修复的循环，确认关系还活着。"},{"k":"关 系 模 式","v":"拉锯","d":"一次次推远再拉近，看对方会不会自己走回来。"},{"k":"表 达 形 式","v":"直球","d":"想到什么说什么，不绕弯，也不留余地。"},{"k":"细 分 倾 向","v":"对等试炼","d":"要的是能跟你对打到最后的对手，不是一个顺从的人。"}]},{"id":"undertow","name":"暗潮","epithet":"寄生者","en":"UNDERTOW","quote":"你把自己交出去，再怪他没接住。","cardTags":["依附","痴缠","沉默"],"tags":["依附型下位","痴缠","寄生","沉默","疯病","吞没"],"dims":[{"k":"主 情 感 倾 向","v":"痴缠","d":"关系是你生活的重心，其他事都可以往后排。"},{"k":"副 情 感 机 制","v":"疯病","d":"一旦感到被冷落，情绪会迅速冲到顶。"},{"k":"关 系 模 式","v":"寄生","d":"把对方的节奏当成自己的节奏，久了会分不清哪些是自己的需要。"},{"k":"表 达 形 式","v":"沉默","d":"委屈不说出口，只用状态让对方猜。"},{"k":"细 分 倾 向","v":"依附型下位","d":"主动让出决定权，换一个「不会被丢下」的位置。"}]},{"id":"iron","name":"铁律","epithet":"秩序者","en":"IRON CREED","quote":"你把爱写成条款，违约就得走。","cardTags":["上位","冷感","直球"],"tags":["威权型上位","冷感","精控","直球","规则","边界"],"dims":[{"k":"主 情 感 倾 向","v":"冷感","d":"情绪被管理得很好，很少让人看到失控的一面。"},{"k":"副 情 感 机 制","v":"无恋","d":"你会先算清楚投入和产出，再决定要不要认真。"},{"k":"关 系 模 式","v":"精控","d":"用规则和边界维持秩序，不喜欢不可预测的部分。"},{"k":"表 达 形 式","v":"直球","d":"说结论，不铺垫。要求明确，也接受对方同样直接。"},{"k":"细 分 倾 向","v":"威权型上位","d":"关系里的秩序由你定，模糊地带会让你不适。"}]},{"id":"bone","name":"蝶骨","epithet":"易碎暴烈","en":"BUTTERFLY BONE","quote":"你要的是被彻底看懂，哪怕用撕裂的方式。","cardTags":["暴烈","病虐","文艺病"],"tags":["依附型下位","病虐","疯病","拉锯","文艺病","破碎"],"dims":[{"k":"主 情 感 倾 向","v":"病虐","d":"疼和爱在你这里几乎分不开，平静反而让你不安。"},{"k":"副 情 感 机 制","v":"疯病","d":"情绪起伏大，来得快也去得快，事后常常后悔。"},{"k":"关 系 模 式","v":"拉锯","d":"激烈地靠近，再激烈地退开，中间没有缓冲带。"},{"k":"表 达 形 式","v":"文艺病","d":"把感受写成别人看不懂的样子，再怪对方没读懂。"},{"k":"细 分 倾 向","v":"依附型下位","d":"把自己交出去，同时要求对方全盘接住。"}]},{"id":"night","name":"长夜","epithet":"无声守夜人","en":"LONG NIGHT","quote":"你不说，但你一直在。","cardTags":["依附","痴缠","沉默"],"tags":["依附型下位","痴缠","献祭","沉默","长夜","陪伴"],"dims":[{"k":"主 情 感 倾 向","v":"痴缠","d":"你会把一个人放在心里很久，久到自己也说不清为什么。"},{"k":"副 情 感 机 制","v":"冷感","d":"难受的时候先自己消化，不习惯让人看见。"},{"k":"关 系 模 式","v":"献祭","d":"用长时间的陪伴换取一个位置，很少开口要。"},{"k":"表 达 形 式","v":"沉默","d":"用做事代替说话，用「我在」代替「我想要」。"},{"k":"细 分 倾 向","v":"依附型下位","d":"习惯站在旁边，等对方回头。"}]},{"id":"coffin","name":"玻璃棺","epithet":"收藏者","en":"GLASS COFFIN","quote":"你把他放进玻璃柜里，就不许他坏了。","cardTags":["上位","精控","仪式"],"tags":["威权型上位","无恋","精控","仪式","占有","封存"],"dims":[{"k":"主 情 感 倾 向","v":"无恋","d":"你爱的常常是「理想中的样子」，而不是眼前这个人。"},{"k":"副 情 感 机 制","v":"疯病","d":"一旦他偏离你的设定，情绪会突然变得很重。"},{"k":"关 系 模 式","v":"精控","d":"用周全的安排，把人留在你觉得安全的位置上。"},{"k":"表 达 形 式","v":"仪式","d":"纪念日、固定的称呼、固定的流程，这些比情话更重要。"},{"k":"细 分 倾 向","v":"威权型上位","d":"关系要有明确的主次，你不接受平起平坐的模糊。"}]}],"tags":{"疯病":{"k":"主 情 感 倾 向","d":"情感极端、偏执，爱与痛高度捆绑。浓度很高，也容易失控。"},"无恋":{"k":"主 情 感 倾 向","d":"情感投入极低，习惯在关系中保持抽离。不是不会爱，而是先保护自己。"},"病虐":{"k":"主 情 感 倾 向","d":"通过施加或承受痛苦来确认爱的存在。痛感成了关系的证据。"},"痴缠":{"k":"主 情 感 倾 向","d":"注意力长期锁定在一个人身上，很难主动收回。"},"冷感":{"k":"主 情 感 倾 向","d":"情绪被压到很低的音量，外人看起来像是不在意。"},"精控":{"k":"关 系 模 式","d":"通过观察和策略精准影响对方。信息、节奏、情绪都在掌握之中。"},"拉锯":{"k":"关 系 模 式","d":"靠推近和退开维持张力，稳定反而让人不适应。"},"献祭":{"k":"关 系 模 式","d":"用持续的付出换取位置，很少把需要说出口。"},"寄生":{"k":"关 系 模 式","d":"把对方的节奏当成自己的节奏，边界慢慢变模糊。"},"文艺病":{"k":"表 达 形 式","d":"用诗意、华丽的辞藻包裹情感。把话讲得美，也讲得远。"},"沉默":{"k":"表 达 形 式","d":"不说，等对方自己懂。沉默既是保护，也是武器。"},"直球":{"k":"表 达 形 式","d":"想到什么说什么，不铺垫，也不留余地。"},"仪式":{"k":"表 达 形 式","d":"用固定的动作和流程确认关系还在。"},"威权型上位":{"k":"细 分 倾 向","d":"以权威和规则主导。秩序感强，不太接受模糊地带。"},"依附型下位":{"k":"细 分 倾 向","d":"把对方的需要放在自己之前，习惯等待和被安排。"},"对等试炼":{"k":"细 分 倾 向","d":"要的是能对打到最后的对手，不是一个顺从的人。"},"旁观者":{"k":"细 分 倾 向","d":"始终留一只眼睛在外面看。参与，但不完全下场。"},"距离":{"k":"标 签","d":"用空间换安全。靠得太近，就需要退半步。"},"追问":{"k":"标 签","d":"不确定的时候，会一直问下去，直到拿到完整的答案。"},"规则":{"k":"标 签","d":"先定好边界，再谈感情。规则让对方有章可循，也让自己安心。"},"边界":{"k":"标 签","d":"什么是可以的、什么是不行的，必须说清楚。"},"长夜":{"k":"标 签","d":"把时间拉长来看关系，不急于要一个结果。"},"陪伴":{"k":"标 签","d":"用「一直在」表达感情，而不是用语言。"},"吞没":{"k":"标 签","d":"投入太满，个人的部分容易在关系里消失。"},"破碎":{"k":"标 签","d":"情绪阈值低，关系里的裂缝会显得格外大。"},"占有":{"k":"标 签","d":"希望对方完整地属于自己，包括时间和注意力。"},"封存":{"k":"标 签","d":"把关系固定在最好的那个版本里，不接受它继续变化。"}},"questions":[{"q":"对方三天没有联系你。这三天你在做什么？","options":[{"text":"把这三天的每个细节，在脑子里重排一遍时间线","scores":{"crimson":3,"thorn":1}},{"text":"该干嘛干嘛，等他想起我","scores":{"tower":3}},{"text":"照常发早安晚安，一条不落","scores":{"night":3,"vigil":1}},{"text":"分手的话已经写好了，就等他开口","scores":{"bone":3,"tower":1}}]},{"q":"关系里，你最怕发生什么？","options":[{"text":"他不再把我放在第一位","scores":{"crimson":3}},{"text":"我被看穿，然后失去位置","scores":{"coffin":3}},{"text":"他累了，然后离开","scores":{"vigil":3}},{"text":"又要从头认识一个人","scores":{"iron":3}}]},{"q":"你怎么确认他是爱你的？","options":[{"text":"他愿意为我打破自己的规矩","scores":{"crimson":3}},{"text":"他记得我随口说过的话","scores":{"night":3}},{"text":"他在我最难看的时候没走","scores":{"vigil":3}},{"text":"我不用确认，感觉得到","scores":{"tower":3}}]},{"q":"吵起来的时候，你的第一反应是？","options":[{"text":"立刻把话说到底，把情绪全倒出来","scores":{"bone":3}},{"text":"冷下来，等他先低头","scores":{"iron":3}},{"text":"先道歉，把错都揽过来","scores":{"vigil":3}},{"text":"开始试探他的底线在哪","scores":{"thorn":3}}]},{"q":"你愿意为对方做到哪一步？","options":[{"text":"改掉自己的习惯，只要他需要","scores":{"vigil":3}},{"text":"把时间全给他，随叫随到","scores":{"undertow":3}},{"text":"在规则之内做到最好，不越界","scores":{"iron":3}},{"text":"把生活重排一遍，围着他转","scores":{"crimson":3}}]},{"q":"关系里你最擅长的事是？","options":[{"text":"看穿他没说出口的情绪","scores":{"night":3}},{"text":"让对方跟着我的节奏走","scores":{"coffin":3}},{"text":"把感受写成别人看不懂的东西","scores":{"bone":3}},{"text":"在失控之前先退出","scores":{"tower":3}}]},{"q":"对方提起前任，你会？","options":[{"text":"追问所有细节，直到信息齐全","scores":{"thorn":3}},{"text":"不动声色，但心里记一笔","scores":{"iron":3}},{"text":"不太舒服，但更想证明自己更好","scores":{"crimson":3}},{"text":"说一句「没关系」，然后自己咽下去","scores":{"vigil":3}}]},{"q":"你最不能忍的是？","options":[{"text":"他敷衍我","scores":{"bone":3}},{"text":"他骗我","scores":{"thorn":3}},{"text":"他不在乎我的付出","scores":{"night":3}},{"text":"他谁都能靠得很近","scores":{"coffin":3}}]},{"q":"深夜你更容易想什么？","options":[{"text":"如果我消失，他会找多久","scores":{"crimson":3}},{"text":"我是不是一直在演一个不需要人的人","scores":{"tower":3}},{"text":"我给的够不够，他会不会觉得不够","scores":{"vigil":3}},{"text":"他会不会哪天突然就不需要我了","scores":{"undertow":3}}]},{"q":"你表达喜欢的方式是？","options":[{"text":"记住所有小事，在恰当的时候拿出来","scores":{"night":3}},{"text":"把一切安排好，让他省心","scores":{"iron":3}},{"text":"写很长的话，或者绕很远地说","scores":{"bone":3}},{"text":"直接说，当场说","scores":{"thorn":3}}]},{"q":"对方情绪崩了，你会？","options":[{"text":"立刻进入解决模式","scores":{"iron":3}},{"text":"陪着他，什么都不说","scores":{"night":3}},{"text":"被卷进去，一起崩","scores":{"bone":3}},{"text":"有点想逃","scores":{"tower":3}}]},{"q":"在关系里，你最像哪个角色？","options":[{"text":"制定规则的那个人","scores":{"coffin":3}},{"text":"随时可以被替换的那个人","scores":{"undertow":3}},{"text":"一直在等的那个人","scores":{"night":3}},{"text":"先动手推开的那个人","scores":{"thorn":3}}]},{"q":"你最想听到的告白是？","options":[{"text":"「从今天起你归我」","scores":{"crimson":3}},{"text":"「我不会走」","scores":{"vigil":3}},{"text":"「我懂你在想什么」","scores":{"night":3}},{"text":"「我们可以慢慢来」","scores":{"tower":3}}]},{"q":"关系变淡的时候，你会？","options":[{"text":"加码投入，把热度烧回来","scores":{"undertow":3,"vigil":1}},{"text":"先观察，收集证据","scores":{"thorn":3,"tower":1}},{"text":"直接问：我们怎么了","scores":{"iron":3}},{"text":"默默退到安全距离","scores":{"tower":3}}]},{"q":"你最难说出口的一句是？","options":[{"text":"我需要你","scores":{"undertow":3,"night":1}},{"text":"我怕你走","scores":{"vigil":3}},{"text":"我不甘心","scores":{"crimson":3}},{"text":"我其实没那么在乎","scores":{"coffin":3}}]},{"q":"如果这段关系有形状，它更像？","options":[{"text":"一座锁着的塔","scores":{"tower":3}},{"text":"一根越收越紧的绳","scores":{"crimson":3}},{"text":"一场很长的守夜","scores":{"vigil":3}},{"text":"一间陈列室","scores":{"coffin":3}}]}]};
+</script>
+<script>
+(function(){
+  "use strict";
+  var M = DATA.meta, RELICS = DATA.relics, QS = DATA.questions, TAGS = DATA.tags || {};
+  var S = { idx:0, answers:new Array(QS.length).fill(null) };
+  var $ = function(id){ return document.getElementById(id); };
+  var last = null;
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function show(id){
+    var all = document.querySelectorAll('.screen');
+    for (var i=0;i<all.length;i++) all[i].classList.toggle('on', all[i].id===id);
+    window.scrollTo(0,0);
+  }
+  function toast(msg){
+    var t=$('toast'); t.textContent=msg; t.classList.add('on');
+    clearTimeout(t._t); t._t=setTimeout(function(){ t.classList.remove('on'); },1800);
+  }
+
+  /* ---------- 徽记 ---------- */
+  function emblem(size){
+    var id = 'e' + Math.random().toString(36).slice(2,8);
+    return ''+
+    '<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">'+
+      '<defs>'+
+        '<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+
+          '<stop offset="0%" stop-color="#e8b98a" stop-opacity=".95"/>'+
+          '<stop offset="60%" stop-color="#b08d57" stop-opacity=".8"/>'+
+          '<stop offset="100%" stop-color="#8a6b3e" stop-opacity=".7"/>'+
+        '</linearGradient>'+
+      '</defs>'+
+      '<path d="M40 300 L40 150 Q40 40 150 40 Q260 40 260 150 L260 300" fill="none" stroke="rgba(236,230,226,.18)" stroke-width="1"/>'+
+      '<path d="M60 300 L60 155 Q60 62 150 62 Q240 62 240 155 L240 300" fill="none" stroke="rgba(236,230,226,.1)" stroke-width="1"/>'+
+      '<circle cx="150" cy="186" r="88" fill="none" stroke="rgba(236,230,226,.16)" stroke-width="1"/>'+
+      '<circle cx="150" cy="186" r="70" fill="none" stroke="rgba(236,230,226,.1)" stroke-width="1"/>'+
+      '<circle cx="150" cy="186" r="56" fill="none" stroke="rgba(236,230,226,.22)" stroke-width="1" stroke-dasharray="3 5"/>'+
+      '<g transform="translate(150,196)">'+
+        '<path d="M-44 22 L-44 -14 L-22 6 L0 -26 L22 6 L44 -14 L44 22 Z" fill="url(#'+id+')" opacity=".92"/>'+
+        '<rect x="-46" y="22" width="92" height="9" fill="url(#'+id+')" opacity=".95"/>'+
+        '<circle cx="-46" cy="18" r="3" fill="#e8b98a"/><circle cx="0" cy="18" r="3" fill="#e8b98a"/><circle cx="46" cy="18" r="3" fill="#e8b98a"/>'+
+        '<rect x="-30" y="35" width="8" height="8" transform="rotate(45 -26 39)" fill="rgba(236,230,226,.35)"/>'+
+        '<rect x="-4" y="35" width="8" height="8" transform="rotate(45 0 39)" fill="rgba(236,230,226,.55)"/>'+
+        '<rect x="22" y="35" width="8" height="8" transform="rotate(45 26 39)" fill="rgba(236,230,226,.35)"/>'+
+      '</g>'+
+      '<circle cx="150" cy="34" r="3" fill="rgba(236,230,226,.3)"/>'+
+      '<circle cx="136" cy="34" r="3" fill="rgba(236,230,226,.18)"/>'+
+      '<circle cx="164" cy="34" r="3" fill="rgba(236,230,226,.18)"/>'+
+    '</svg>';
+  }
+
+  /* ---------- 封面 ---------- */
+  function renderCover(){
+    $('cov-emblem').innerHTML = emblem();
+    $('cov-title').textContent = M.title || '';
+    $('cov-sub').innerHTML = (M.subtitle || '').split('\n').map(esc).join('<br>');
+    $('r-note').textContent = M.note || '';
+    if ($('cov-brand')) $('cov-brand').textContent = M.brand || '';
+    if ($('r-brand')) $('r-brand').textContent = M.brand ? '© ' + M.brand : '';
+    document.title = M.docTitle || M.title || '';
+  }
+
+  /* ---------- 答题 ---------- */
+  function renderQuiz(){
+    var q = QS[S.idx];
+    $('q-count').textContent = pad(S.idx+1) + ' / ' + pad(QS.length);
+    $('q-bar').style.width = (S.idx / QS.length * 100).toFixed(1) + '%';
+    $('q-text').textContent = q.q;
+    $('btn-back').style.visibility = S.idx===0 ? 'hidden' : 'visible';
+    var box = $('q-opts'); box.innerHTML = '';
+    q.options.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (S.answers[S.idx]===i ? ' sel' : '');
+      b.innerHTML = '<span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o.text) + '</span>';
+      b.addEventListener('click', function(){ pick(i); });
+      box.appendChild(b);
+    });
+  }
+  function pick(i){
+    S.answers[S.idx] = i;
+    renderQuiz();
+    setTimeout(function(){
+      if (S.idx < QS.length-1){ S.idx++; renderQuiz(); window.scrollTo(0,0); }
+      else { renderResult(); }
+    }, 180);
+  }
+
+  /* ---------- 计分 ---------- */
+  function score(){
+    var raw = {}; RELICS.forEach(function(r){ raw[r.id] = 0; });
+    QS.forEach(function(q, qi){
+      var a = S.answers[qi]; if (a==null) return;
+      var sc = (q.options[a] && q.options[a].scores) || {};
+      Object.keys(sc).forEach(function(k){ if (raw[k]!==undefined) raw[k] += sc[k]; });
+    });
+    var best = null, bestV = -1;
+    RELICS.forEach(function(r, i){
+      var v = raw[r.id];
+      if (v > bestV || (v === bestV && best && r.priority < best.priority)){ bestV = v; best = r; }
+    });
+    return { relic: best, scores: raw };
+  }
+
+  /* ---------- 结果 ---------- */
+  function renderResult(){
+    var res = score(), R = res.relic;
+    last = R;
+    var no = 'RELIC NO. ' + pad(RELICS.indexOf(R) + 1);
+    $('r-no').textContent = no;
+    $('r-emblem').innerHTML = emblem();
+    $('r-name').textContent = R.name;
+    $('r-epi').textContent = R.epithet;
+    $('r-en').textContent = R.en;
+    $('r-quote').textContent = R.quote;
+
+    var chips = $('r-chips'); chips.innerHTML = '';
+    (R.cardTags || []).forEach(function(t){
+      var s = document.createElement('span'); s.className = 'mini-chip'; s.textContent = t; chips.appendChild(s);
+    });
+
+    var box = $('r-dims'); box.innerHTML = '';
+    (R.dims || []).forEach(function(d){
+      var el = document.createElement('div'); el.className = 'dcard';
+      el.innerHTML = '<div class="lab">' + esc(d.k) + '</div>' +
+                     '<div class="nm serif">' + esc(d.v) + '</div>' +
+                     '<div class="ds">' + esc(d.d || '') + '</div>';
+      box.appendChild(el);
+    });
+
+    var tb = $('r-tags'); tb.innerHTML = '';
+    (R.tags || []).forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tag'; b.textContent = t;
+      b.addEventListener('click', function(){ openTag(t); });
+      tb.appendChild(b);
+    });
+
+    show('s-result');
+  }
+
+  /* ---------- 弹层 ---------- */
+  function openModal(html){
+    $('modal').innerHTML = html;
+    $('mask').classList.add('on');
+    var btn = $('modal').querySelector('.btn');
+    if (btn) btn.addEventListener('click', closeModal);
+  }
+  function closeModal(){ $('mask').classList.remove('on'); }
+  function openTag(name){
+    var info = TAGS[name] || { k:'标 签', d:'这个标签暂时没有额外解释。' };
+    openModal('<div class="lab">' + esc(info.k || '标 签') + '</div>' +
+              '<div class="nm serif">' + esc(name) + '</div>' +
+              '<div class="ds">' + esc(info.d || '') + '</div>' +
+              '<button class="btn">知 道 了</button>');
+  }
+  function openGallery(){
+    var items = RELICS.map(function(r, i){
+      return '<div class="gal-item"><div><div class="gn serif">' + esc(r.name) + ' · ' + esc(r.epithet) + '</div>' +
+             '<div class="ge">' + esc(r.quote) + '</div></div>' +
+             '<div class="gi">NO.' + pad(i+1) + '</div></div>';
+    }).join('');
+    openModal('<div class="lab">风 格 图 鉴</div><div style="margin-top:6px">' + items + '</div>' +
+              '<button class="btn">关 闭</button>');
+  }
+
+  /* ---------- 复制 ---------- */
+  function copyText(){
+    if (!last) return;
+    var lines = [
+      '我在「' + (M.title || '') + '」里测出：',
+      last.name + ' · ' + last.epithet + '（' + last.en + '）',
+      (last.cardTags || []).join(' / '),
+      last.quote,
+      '',
+      '你也来测：' + location.href.split('#')[0]
+    ];
+    var text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制，可直接粘贴分享'); },
+        function(){ fb(text); });
+    } else { fb(text); }
+  }
+  function fb(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('已复制，可直接粘贴分享'); }
+    catch(e){ toast('复制失败，请长按选择'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 事件 ---------- */
+  $('btn-start').addEventListener('click', function(){
+    S = { idx:0, answers:new Array(QS.length).fill(null) };
+    renderQuiz(); show('s-quiz');
+  });
+  $('btn-back').addEventListener('click', function(){ if (S.idx>0){ S.idx--; renderQuiz(); } });
+  $('btn-again').addEventListener('click', function(){
+    S = { idx:0, answers:new Array(QS.length).fill(null) };
+    renderQuiz(); show('s-quiz');
+  });
+  $('btn-copy').addEventListener('click', copyText);
+  $('btn-gallery').addEventListener('click', openGallery);
+  $('mask').addEventListener('click', function(e){ if (e.target === $('mask')) closeModal(); });
+
+  renderCover();
+  show('s-cover');
+})();
+</script>
+</body>
+</html>
