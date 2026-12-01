@@ -1,0 +1,32 @@
+name: Import pages from URL
+
+on:
+  push:
+    paths:
+      - 'trigger/**'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download pages
+        run: |
+          mkdir -p patho attachment
+          curl -fsSL "https://aka.doubaocdn.com/s/PbSviOJ1jq" -o patho/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/BktScfEqPX" -o attachment/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/hgQgQhStB5" -o index.html
+          ls -l patho/index.html attachment/index.html index.html
+          grep -c XIAOGOU patho/index.html attachment/index.html index.html || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "page-bot"
+          git config user.email "page-bot@users.noreply.github.com"
+          git add patho/index.html attachment/index.html index.html
+          git diff --cached --quiet && echo "no changes" || git commit -m "chore: 迁移到 sow0on.github.io"
+          git push
