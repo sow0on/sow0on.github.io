@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf8">
+<title>Lovei · 分手后你是怎样的人</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#fbfaf8;color:#141414;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",system-ui,sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px 60px}
+.screen{display:none;animation:fade .28s ease forwards}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- 顶部进度 ---------- */
+.top{padding:22px 0 0}
+.bar{height:4px;background:#e8e5e1;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1c1c1c;border-radius:99px;transition:width .32s ease}
+.qno{margin:26px 0 0;font-size:15px;letter-spacing:.22em;color:#9a958e}
+.qtext{margin:14px 0 0;font-size:27px;line-height:1.5;font-weight:700;letter-spacing:.01em}
+
+/* ---------- 选项 ---------- */
+.opts{margin:34px 0 0;display:flex;flex-direction:column;gap:14px}
+.opt{
+  display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;
+  background:#fff;border:1px solid #e6e2dd;border-radius:18px;
+  padding:19px 20px;font-family:inherit;font-size:18px;line-height:1.55;color:#1a1a1a;
+  transition:border-color .16s ease,background .16s ease,transform .12s ease;cursor:pointer;
+}
+.opt:active{transform:scale(.995)}
+.opt .k{font-size:15px;color:#a5a09a;font-weight:600;min-width:16px;padding-top:2px}
+.opt.sel{background:#f1efec;border-color:#1c1c1c;border-width:1.5px;padding:18.5px 19.5px}
+.opt.sel .k{color:#1c1c1c}
+.hint{margin:24px 0 0;font-size:13px;color:#a8a29b;text-align:center;letter-spacing:.04em}
+
+/* ---------- 封面 ---------- */
+.cover{padding-top:78px;text-align:center}
+.logo{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.logo em{font-style:normal;color:#e8446b}
+.logo-sub{margin-top:18px;font-size:17px;color:#4a4744;letter-spacing:.06em}
+.cov-title{margin:56px 0 0;font-size:30px;line-height:1.55;font-weight:800;letter-spacing:.02em}
+.cov-desc{margin:22px auto 0;max-width:400px;font-size:15px;line-height:2;color:#7d7873}
+.btn{
+  display:block;width:100%;margin:44px 0 0;padding:18px;border:none;border-radius:99px;
+  background:#1c1c1c;color:#fff;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:.14em;cursor:pointer;
+}
+.btn.ghost{background:transparent;color:#1c1c1c;border:1px solid #d8d3cd;font-weight:500;margin-top:14px}
+
+/* ---------- 结果 ---------- */
+.res{padding-top:40px;text-align:center}
+.res .logo{font-size:34px}
+.res .logo-sub{font-size:14px;margin-top:12px;color:#6f6a65}
+.res h1{margin:38px 0 0;font-size:29px;line-height:1.6;font-weight:800;letter-spacing:.01em}
+.hr{height:1px;background:#e6e2dd;margin:30px 0}
+.para{font-size:16.5px;line-height:2.05;color:#222;text-align:justify;text-indent:2em}
+.para .hl{background:linear-gradient(transparent 62%, #ffe1e8 62%)}
+.radar{margin:26px auto 0;display:block;width:100%;max-width:360px;height:auto}
+.bars{margin:26px 0 0;border:1px solid #e9e5e0;border-radius:18px;padding:20px 18px;background:#fff}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0}
+.row .n{width:70px;font-size:14.5px;color:#3d3a37;flex:0 0 auto}
+.row .t{flex:1 1 auto;height:7px;background:#eeebe7;border-radius:99px;overflow:hidden}
+.row .t i{display:block;height:100%;background:#8d8882;border-radius:99px;transition:width .6s ease}
+.row .v{width:26px;text-align:right;font-size:15px;color:#1a1a1a;font-variant-numeric:tabular-nums}
+.actions{margin:30px 0 0}
+.note{margin:24px 0 0;font-size:12px;line-height:1.95;color:#a8a29b;text-align:center}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);background:#1c1c1c;color:#fff;
+  font-size:14px;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.24s ease;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section class="screen on" id="s-cover">
+  <div class="wrap cover">
+    <div class="logo" id="cov-logo"></div>
+    <div class="logo-sub" id="cov-tag"></div>
+    <h1 class="cov-title" id="cov-title"></h1>
+    <p class="cov-desc" id="cov-desc"></p>
+    <button class="btn" id="btn-start">开 始 测 试</button>
+  </div>
+</section>
+
+<!-- 答题 -->
+<section class="screen" id="s-quiz">
+  <div class="wrap">
+    <div class="top">
+      <div class="bar"><i id="q-bar"></i></div>
+      <div class="qno" id="q-no"></div>
+      <h2 class="qtext" id="q-text"></h2>
+    </div>
+    <div class="opts" id="q-opts"></div>
+    <p class="hint">凭第一反应选，没有正确答案</p>
+  </div>
+</section>
+
+<!-- 结果 -->
+<section class="screen" id="s-result">
+  <div class="wrap res">
+    <div class="logo" id="r-logo"></div>
+    <div class="logo-sub" id="r-tag"></div>
+    <h1 id="r-title"></h1>
+    <div class="hr"></div>
+    <p class="para" id="r-text"></p>
+    <svg class="radar" id="r-radar" viewBox="0 0 360 360"></svg>
+    <div class="bars" id="r-bars"></div>
+    <div class="actions">
+      <button class="btn" id="btn-again">重 新 测 试</button>
+      <button class="btn ghost" id="btn-copy">复 制 结 果</button>
+    </div>
+    <p class="note" id="r-note"></p>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"meta":{"brand":"Lovei","tagline":"分手后你是怎样的人","title":"分手后，你会变成谁？","desc":"25 道情境题，测你在分开之后的样子：你是纠缠、冷漠、还是慢慢把自己捡回来。约 5 分钟。","docTitle":"Lovei · 分手后你是怎样的人","note":"本测试为娱乐向内容，描述的是分手后常见的心理与行为模式，不构成心理诊断，也不代表哪种反应更好。如果你正长期陷在痛苦里、影响到睡眠和生活，请优先照顾自己，必要时寻求专业帮助。"},"dims":[{"k":"占有欲"},{"k":"爱意"},{"k":"恨意"},{"k":"悔意"},{"k":"善意"},{"k":"轻浮"},{"k":"回头率"},{"k":"边界感"}],"styles":[{"id":"chi","name":"痴情系","sub":"让我们永远纠缠在一起吧","text":"你没办法把这个人从生活里摘出去。他可以不再爱你，但不能不回你消息。你会反复点开他的主页，记住每一个新出现的人名，连他给谁点了赞都要看一眼。手机里存着关于他的一切：聊天记录、照片、他说过的话。你觉得他本来就该是你的，哪怕你们早就不是了。"},{"id":"cold","name":"冷漠系","sub":"什么！居然是无情道","text":"分开之后，你们就是陌生人。他试过用情绪激怒你，也试过示弱，你看着像一场和自己无关的表演。你照常吃饭、上班、见朋友，甚至没有一丝难过。不是装坚强，是你心里那扇门真的关上了。他的喜怒哀乐再也引不起你任何反应，好无情，好冷漠。"},{"id":"play","name":"轻浮系","sub":"我们不是玩玩吗","text":"你更愿意用新鲜的安排让生活继续流动。新的兴趣、新的相遇、新的心动，都能给你动力。关系的变化对你来说不是失去，是重新选择的机会。你不太回头看，也不太解释。别人说你冷血，你只是觉得，人总不能一直停在原地。"},{"id":"calm","name":"淡系","sub":"就让美好定格在过去吧","text":"你不想再追究谁对谁错，也不想评判那段感情里谁付出得多。你记得最初相爱的样子，也感谢他陪过你一段。你不恨他，也不想复合。偶尔感慨那时候真好，也希望他以后过得好，你也能重新开始。你们像两条交叉过的线，现在各自延伸就好。"},{"id":"hate","name":"恨海情天","sub":"居然是辱追吗","text":"你每天都在说自己有多讨厌他，把他贬得一无是处。可你控制不住去查他的行踪，看他今天见了谁、吃了什么。他过得不好，你有一种扭曲的痛快；他过得好，你气得整夜睡不着。你恨他离开，但你更恨自己还把注意力全放在他身上。你在朋友面前骂他，深夜却反复咀嚼你们的聊天记录。"},{"id":"spite","name":"报复系","sub":"我不好过，你也别想好过","text":"这段关系不能只有你一个人疼。你会记住他做过的每一件事，等一个合适的时机还回去。你要的不是复合，是让他知道你曾经有多难受。你清楚这样不好，但你就是咽不下这口气。凭什么你能全身而退，而我在这里一点点收拾残局。"},{"id":"face","name":"体面系","sub":"分手也要分得漂亮","text":"你把所有情绪收进柜子里，出门前照镜子，确认看不出破绽。朋友问起，你说挺好的，真的挺好的。你不发疯、不挽留、不打扰，连朋友圈都发得体面。只有你自己知道那些夜里是怎么熬过来的，但你不允许任何人看见，包括他。"},{"id":"heal","name":"自愈系","sub":"我会好起来的，真的","text":"你难过，但你知道会过去。你开始按时吃饭、早一点睡、把房间收拾干净。偶尔还是会崩，第二天照常上班。你不急着找下一个人来填空，也不急着证明自己过得更好。你只是慢慢把自己捡回来，一块一块。"},{"id":"peek","name":"窥视系","sub":"我只是想知道你过得好不好","text":"你不会联系他，但你每天都在看。看他的动态、他的关注、他新加的人。你把他的一切当成一门需要持续更新的功课。你告诉自己只是好奇，其实你在等一个证据——他过得没你好，或者，他还在想你。你从不出声，却什么都知道。"}],"questions":[{"q":"分手那天，你做的最后一件事是？","options":[{"t":"把他送的东西全部打包还回去","s":"face","d":{"边界感":2,"善意":1}},{"t":"什么都没说，直接消失","s":"cold","d":{"边界感":3,"恨意":1}},{"t":"抱着他哭了很久，求他再想想","s":"chi","d":{"爱意":3,"悔意":2}},{"t":"当晚就约了人出去喝酒","s":"play","d":{"轻浮":3,"善意":1}}]},{"q":"被对方加回来了","options":[{"t":"你还在意我，对吧","s":"chi","d":{"爱意":2,"占有欲":2}},{"t":"扣个问号，然后放着不看了","s":"cold","d":{"边界感":2,"善意":1}},{"t":"秒通过，立刻翻看对方的动态","s":"peek","d":{"回头率":3,"爱意":2}},{"t":"假装没看见，过了三天才同意","s":"face","d":{"占有欲":2,"边界感":2}}]},{"q":"深夜翻到旧聊天记录，你会","options":[{"t":"从头翻到尾，翻到天亮","s":"chi","d":{"回头率":3,"爱意":2}},{"t":"截图存进一个隐藏相册","s":"peek","d":{"占有欲":2,"回头率":2}},{"t":"删掉，然后把手机扔到床尾","s":"cold","d":{"边界感":2,"恨意":1}},{"t":"看两句就关掉，去睡了","s":"calm","d":{"善意":2,"边界感":1}}]},{"q":"朋友在你面前提到他","options":[{"t":"装作没听清，让他再说一遍","s":"peek","d":{"回头率":2,"爱意":1}},{"t":"笑着说「他啊，挺好的」，然后换话题","s":"face","d":{"边界感":2,"善意":2}},{"t":"当场把话题掐断","s":"cold","d":{"恨意":2,"边界感":2}},{"t":"顺着聊，还打听了几句","s":"chi","d":{"回头率":2,"爱意":2}}]},{"q":"刷到他的新动态，配文很轻松","options":[{"t":"反复看，猜这句话是不是给你看的","s":"chi","d":{"占有欲":2,"爱意":2}},{"t":"点进去看完所有评论","s":"peek","d":{"回头率":3,"占有欲":1}},{"t":"划过去，心里「哦」了一声","s":"calm","d":{"边界感":2,"善意":1}},{"t":"有点堵，但继续刷别的","s":"hate","d":{"恨意":2,"回头率":1}}]},{"q":"断联第几天最难熬","options":[{"t":"第三天，忍不住发了消息","s":"chi","d":{"爱意":2,"回头率":2}},{"t":"第一个晚上，但第二天就好了","s":"play","d":{"轻浮":2,"善意":1}},{"t":"没有最难熬的一天","s":"cold","d":{"边界感":3}},{"t":"两周后，突然觉得空","s":"heal","d":{"爱意":2,"悔意":2}}]},{"q":"手机里你们的照片，你","options":[{"t":"一张没删，按时间排好","s":"chi","d":{"爱意":3,"回头率":2}},{"t":"删了，但云端还留着","s":"cold","d":{"边界感":2,"悔意":2}},{"t":"全删，包括备份","s":"spite","d":{"恨意":2,"边界感":3}},{"t":"留着，但不会再点开","s":"calm","d":{"善意":2,"边界感":1}}]},{"q":"共同朋友的聚会上他也在","options":[{"t":"全程注意他坐在谁旁边","s":"peek","d":{"占有欲":3,"回头率":1}},{"t":"大方打招呼，聊两句","s":"face","d":{"善意":2,"边界感":2}},{"t":"提前走，说有事","s":"cold","d":{"边界感":2}},{"t":"喝到很晚，故意让自己很热闹","s":"play","d":{"轻浮":2,"善意":1}}]},{"q":"他有了新恋情","options":[{"t":"把那个人翻了个底朝天","s":"peek","d":{"占有欲":2,"回头率":3}},{"t":"心里冷笑：也就那样","s":"hate","d":{"恨意":2,"占有欲":1}},{"t":"祝福，然后拉黑所有相关","s":"face","d":{"善意":2,"边界感":2}},{"t":"哭了一场，第二天照常上班","s":"heal","d":{"爱意":2,"悔意":1}}]},{"q":"你给他的备注现在是","options":[{"t":"还是原来那个，没改","s":"chi","d":{"爱意":2,"回头率":1}},{"t":"改成了全名","s":"cold","d":{"边界感":2}},{"t":"加了句骂人的话","s":"hate","d":{"恨意":2,"轻浮":1}},{"t":"已经删了，什么都不剩","s":"calm","d":{"边界感":2,"善意":1}}]},{"q":"生日那天他没说生日快乐","options":[{"t":"等了一整天，最后自己买了蛋糕","s":"chi","d":{"爱意":2,"悔意":2}},{"t":"无所谓，跟朋友过得挺好","s":"play","d":{"轻浮":2,"善意":1}},{"t":"记下了，这笔记着","s":"spite","d":{"恨意":2,"占有欲":1}},{"t":"有点难受，但没跟任何人说","s":"heal","d":{"悔意":2,"边界感":1}}]},{"q":"喝多了之后你会","options":[{"t":"给他发一长串消息","s":"chi","d":{"爱意":2,"悔意":2}},{"t":"发朋友圈，让他看见","s":"play","d":{"占有欲":2,"轻浮":2}},{"t":"打电话骂他一顿","s":"hate","d":{"恨意":3}},{"t":"一个人坐着，什么都不做","s":"calm","d":{"边界感":2,"悔意":1}}]},{"q":"一个人吃饭的时候","options":[{"t":"还是会点他爱吃的那道","s":"chi","d":{"爱意":2,"悔意":1}},{"t":"吃什么都行，很快","s":"cold","d":{"边界感":1}},{"t":"拍照发出去，等点赞","s":"play","d":{"轻浮":2}},{"t":"慢慢吃，觉得也还行","s":"heal","d":{"善意":2}}]},{"q":"路过你们常去的那家店","options":[{"t":"绕进去坐了一会儿","s":"chi","d":{"爱意":2,"悔意":2}},{"t":"加快脚步走过去","s":"cold","d":{"边界感":2}},{"t":"拍了张照，发给他","s":"peek","d":{"回头率":2,"占有欲":1}},{"t":"进去吃了，味道还不错","s":"calm","d":{"善意":2}}]},{"q":"他发来一句「在吗」","options":[{"t":"秒回「在」","s":"chi","d":{"爱意":2,"回头率":2}},{"t":"过两小时回「怎么了」","s":"face","d":{"占有欲":1,"边界感":2}},{"t":"不回，截图存起来","s":"peek","d":{"占有欲":2,"回头率":2}},{"t":"直接删了","s":"cold","d":{"恨意":2,"边界感":2}}]},{"q":"你现在的相册里","options":[{"t":"一半还是他","s":"chi","d":{"爱意":3,"回头率":1}},{"t":"全是朋友和自己","s":"heal","d":{"善意":2}},{"t":"有他的截图，藏在最里面","s":"peek","d":{"回头率":2,"占有欲":1}},{"t":"早就清空了","s":"cold","d":{"边界感":2}}]},{"q":"有人开始追你","options":[{"t":"下意识拿他做比较","s":"chi","d":{"爱意":2,"悔意":1}},{"t":"挺开心的，先聊着","s":"play","d":{"轻浮":2}},{"t":"礼貌拒绝，还没准备好","s":"face","d":{"边界感":2,"善意":1}},{"t":"试着接受，慢慢来","s":"heal","d":{"善意":2}}]},{"q":"深夜的情绪出口是","options":[{"t":"写很长的话，但不发出去","s":"chi","d":{"爱意":2,"悔意":2}},{"t":"找人聊天，谁在线找谁","s":"play","d":{"轻浮":2}},{"t":"打游戏、工作，把自己填满","s":"cold","d":{"边界感":2}},{"t":"哭完睡觉，第二天照常","s":"heal","d":{"善意":2}}]},{"q":"你想对他说、但没说的那句是","options":[{"t":"「我还想要你」","s":"chi","d":{"爱意":3}},{"t":"「你欠我的」","s":"spite","d":{"恨意":3}},{"t":"「我过得很好」","s":"face","d":{"占有欲":2,"轻浮":1}},{"t":"「谢谢你」","s":"calm","d":{"善意":3}}]},{"q":"如果他现在求你复合","options":[{"t":"立刻答应","s":"chi","d":{"爱意":3,"回头率":2}},{"t":"让他等，看他能等多久","s":"spite","d":{"占有欲":3}},{"t":"说考虑一下，其实心里已经有答案","s":"face","d":{"边界感":2}},{"t":"拒绝，但会难过一阵","s":"calm","d":{"边界感":2,"善意":1}}]},{"q":"删好友的那一刻","options":[{"t":"删完又加回来","s":"chi","d":{"回头率":2,"爱意":2}},{"t":"删得干脆，没回头","s":"cold","d":{"边界感":3}},{"t":"删之前先发了条长消息","s":"spite","d":{"恨意":2,"爱意":1}},{"t":"没删，只是屏蔽了","s":"peek","d":{"回头率":2,"边界感":1}}]},{"q":"听到你们的那首歌","options":[{"t":"循环一整晚","s":"chi","d":{"爱意":2,"悔意":2}},{"t":"切掉，换一首","s":"cold","d":{"边界感":2}},{"t":"跟着唱，唱到笑","s":"play","d":{"轻浮":2,"善意":1}},{"t":"听完，然后放回歌单","s":"calm","d":{"善意":2}}]},{"q":"你现在的作息","options":[{"t":"还是按他以前的时间","s":"chi","d":{"爱意":2,"回头率":1}},{"t":"乱得一塌糊涂","s":"heal","d":{"悔意":1,"恨意":1}},{"t":"规律得像个机器人","s":"cold","d":{"边界感":2}},{"t":"安排得很满，不让自己空下来","s":"play","d":{"轻浮":2,"占有欲":1}}]},{"q":"半年后在街上偶遇","options":[{"t":"心跳到嗓子眼，假装没看见","s":"peek","d":{"爱意":2,"悔意":2}},{"t":"点头，走过去","s":"face","d":{"善意":2,"边界感":2}},{"t":"停下来聊了十分钟","s":"calm","d":{"善意":2}},{"t":"转身换条路走","s":"cold","d":{"边界感":3}}]},{"q":"用一句话形容这段关系","options":[{"t":"「我最好的那段时间」","s":"chi","d":{"爱意":3,"悔意":1}},{"t":"「一场误会」","s":"cold","d":{"恨意":2,"边界感":1}},{"t":"「我学到的课」","s":"heal","d":{"善意":2}},{"t":"「值了，虽然疼」","s":"calm","d":{"善意":2,"轻浮":1}}]}]};
+</script>
+<script>
+(function(){
+  "use strict";
+  var M = DATA.meta, DIMS = DATA.dims, STYLES = DATA.styles, QS = DATA.questions;
+  var N = QS.length;
+  var S = { idx: 0, ans: new Array(N).fill(null), dims: {}, score: {} };
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+
+  DIMS.forEach(function(d){ S.dims[d.k] = 0; });
+  STYLES.forEach(function(s){ S.score[s.id] = 0; });
+
+  function show(id){
+    ['s-cover','s-quiz','s-result'].forEach(function(k){ $(k).classList.toggle('on', k === id); });
+    window.scrollTo(0, 0);
+  }
+
+  /* 封面 */
+  $('cov-logo').innerHTML = esc(M.brand).replace(/i$/, '<em>i</em>');
+  $('cov-tag').textContent = M.tagline;
+  $('cov-title').textContent = M.title;
+  $('cov-desc').textContent = M.desc;
+  $('r-logo').innerHTML = esc(M.brand).replace(/i$/, '<em>i</em>');
+  $('r-tag').textContent = M.tagline;
+  $('r-note').textContent = M.note;
+  document.title = M.docTitle || M.title;
+
+  /* 答题 */
+  function renderQuiz(){
+    var q = QS[S.idx];
+    $('q-no').textContent = 'Q' + (S.idx + 1) + ' / ' + N;
+    $('q-bar').style.width = (S.idx / N * 100).toFixed(1) + '%';
+    $('q-text').textContent = q.q;
+    var box = $('q-opts'); box.innerHTML = '';
+    q.options.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (S.ans[S.idx] === i ? ' sel' : '');
+      b.innerHTML = '<span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o.t) + '</span>';
+      b.addEventListener('click', function(){ pick(i); });
+      box.appendChild(b);
+    });
+  }
+  function pick(i){
+    S.ans[S.idx] = i;
+    renderQuiz();
+    setTimeout(function(){
+      if (S.idx < N - 1){ S.idx++; renderQuiz(); }
+      else { finish(); }
+    }, 170);
+  }
+
+  /* 计分 */
+  function tally(){
+    DIMS.forEach(function(d){ S.dims[d.k] = 0; });
+    STYLES.forEach(function(s){ S.score[s.id] = 0; });
+    S.ans.forEach(function(ai, qi){
+      if (ai == null) return;
+      var o = QS[qi].options[ai];
+      if (o.d) for (var k in o.d) if (S.dims[k] != null) S.dims[k] += o.d[k];
+      if (o.s && S.score[o.s] != null) S.score[o.s] += (o.w || 2);
+    });
+  }
+  function winner(){
+    var best = STYLES[0], bv = -1;
+    STYLES.forEach(function(s){ if (S.score[s.id] > bv){ bv = S.score[s.id]; best = s; } });
+    return best;
+  }
+
+  /* 雷达图 */
+  function maxSum(){
+    var m = 1;
+    DIMS.forEach(function(d){ if (S.dims[d.k] > m) m = S.dims[d.k]; });
+    return m;
+  }
+  /* 归一化到 1-12，和参考图一致 */
+  function scaled(k){
+    var m = maxSum();
+    return Math.max(1, Math.round(S.dims[k] / m * 12));
+  }
+  function radar(){
+    var cx = 180, cy = 180, R = 108, n = DIMS.length;
+    var svg = [];
+    // 网格
+    for (var ring = 1; ring <= 4; ring++){
+      var r = R * ring / 4, pts = [];
+      for (var i = 0; i < n; i++){
+        var a = -Math.PI/2 + i * 2 * Math.PI / n;
+        pts.push((cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r).toFixed(1));
+      }
+      svg.push('<polygon points="' + pts.join(' ') + '" fill="none" stroke="#e0dcd6" stroke-width="1"/>');
+    }
+    // 轴线 + 标签
+    for (var i = 0; i < n; i++){
+      var a = -Math.PI/2 + i * 2 * Math.PI / n;
+      var x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+      svg.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#e0dcd6" stroke-width="1"/>');
+      var lx = cx + Math.cos(a) * (R + 24), ly = cy + Math.sin(a) * (R + 24);
+      var anchor = Math.abs(Math.cos(a)) < 0.3 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+      svg.push('<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" font-size="12.5" fill="#55504c" text-anchor="' + anchor + '">' + esc(DIMS[i].k) + '</text>');
+    }
+    // 数据多边形
+    var dp = [], dots = [];
+    for (var i = 0; i < n; i++){
+      var a = -Math.PI/2 + i * 2 * Math.PI / n;
+      var rv = Math.max(0.05, scaled(DIMS[i].k) / 12) * R;
+      var px = cx + Math.cos(a) * rv, py = cy + Math.sin(a) * rv;
+      dp.push(px.toFixed(1) + ',' + py.toFixed(1));
+      dots.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3" fill="#4a4744"/>');
+    }
+    svg.push('<polygon points="' + dp.join(' ') + '" fill="rgba(120,115,110,.16)" stroke="#4a4744" stroke-width="1.6" stroke-linejoin="round"/>');
+    svg.push(dots.join(''));
+    $('r-radar').innerHTML = svg.join('');
+  }
+
+  /* 结果 */
+  function finish(){
+    tally();
+    var w = winner();
+    $('r-title').textContent = w.name + ' · ' + w.sub;
+    $('r-text').innerHTML = esc(w.text);
+    radar();
+    $('r-bars').innerHTML = DIMS.map(function(d){
+      var v = scaled(d.k);
+      return '<div class="row"><span class="n">' + esc(d.k) + '</span>'
+        + '<span class="t"><i style="width:' + (v / 12 * 100).toFixed(0) + '%"></i></span>'
+        + '<span class="v">' + v + '</span></div>';
+    }).join('');
+    show('s-result');
+  }
+
+  /* 交互 */
+  $('btn-start').addEventListener('click', function(){
+    S.idx = 0; S.ans = new Array(N).fill(null);
+    renderQuiz(); show('s-quiz');
+  });
+  $('btn-again').addEventListener('click', function(){
+    S.idx = 0; S.ans = new Array(N).fill(null);
+    DIMS.forEach(function(d){ S.dims[d.k] = 0; });
+    STYLES.forEach(function(s){ S.score[s.id] = 0; });
+    renderQuiz(); show('s-quiz');
+  });
+  $('btn-copy').addEventListener('click', function(){
+    var w = winner();
+    var lines = ['【' + M.brand + '】' + M.tagline, w.name + ' · ' + w.sub, ''];
+    DIMS.forEach(function(d){ lines.push(d.k + ' ' + scaled(d.k) + '/12'); });
+    lines.push('', '— ' + w.text.slice(0, 40) + '…');
+    var txt = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('已复制，去发出去吧'); }, function(){ toast('复制失败，长按选择吧'); });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('已复制'); } catch(e){ toast('复制失败'); }
+      document.body.removeChild(ta);
+    }
+  });
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._tm); t._tm = setTimeout(function(){ t.classList.remove('on'); }, 1800);
+  }
+
+  /* 调试：?go=1 直接看答题页 */
+  if (/[?&]go=1/.test(location.search)){ renderQuiz(); show('s-quiz'); }
+
+  /* 调试：?demo=chi 直接看某个结果 */
+  var dm = (location.search.match(/demo=([a-z0-9_-]+)/i) || [])[1];
+  if (dm){
+    QS.forEach(function(q, i){ if (q.options[0]) S.ans[i] = 0; });
+    var target = STYLES.filter(function(s){ return s.id === dm; })[0];
+    if (target){
+      // 造一组能命中该风格的答案
+      QS.forEach(function(q, i){
+        for (var j = 0; j < q.options.length; j++){
+          if (q.options[j].s === dm){ S.ans[i] = j; break; }
+        }
+      });
+    }
+    finish();
+  }
+})();
+</script>
+</body>
+</html>
