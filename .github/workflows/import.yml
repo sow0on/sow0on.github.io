@@ -17,16 +17,16 @@ jobs:
       - name: Download pages
         run: |
           mkdir -p patho attachment
-          curl -fsSL "https://aka.doubaocdn.com/s/PbSviOJ1jq" -o patho/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/BktScfEqPX" -o attachment/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/hgQgQhStB5" -o index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/eW6K9r0lCl" -o patho/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/4EmNt6vZdv" -o attachment/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/VaF5IdRoVU" -o index.html
           ls -l patho/index.html attachment/index.html index.html
-          grep -c XIAOGOU patho/index.html attachment/index.html index.html || true
+          grep -c XIAOGOU patho/index.html attachment/index.html index.html || echo "no brand"
 
       - name: Commit and push
         run: |
           git config user.name "page-bot"
           git config user.email "page-bot@users.noreply.github.com"
           git add patho/index.html attachment/index.html index.html
-          git diff --cached --quiet && echo "no changes" || git commit -m "chore: 迁移到 sow0on.github.io"
+          git diff --cached --quiet && echo "no changes" || git commit -m "chore: 去掉品牌署名"
           git push
