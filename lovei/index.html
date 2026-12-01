@@ -177,6 +177,17 @@ const DATA = {"meta":{"brand":"Lovei","tagline":"分手后你是怎样的人","t
   }
 
   /* 计分 */
+  var HITS = (function(){
+    var h = {};
+    STYLES.forEach(function(s){ h[s.id] = 0; });
+    QS.forEach(function(q){ q.options.forEach(function(o){ if (h[o.s] != null) h[o.s]++; }); });
+    var avg = 0, n = 0;
+    STYLES.forEach(function(s){ if (h[s.id]){ avg += h[s.id]; n++; } });
+    avg = n ? avg / n : 1;
+    var f = {};
+    STYLES.forEach(function(s){ f[s.id] = h[s.id] ? Math.pow(avg / h[s.id], 0.75) : 0; });
+    return f;
+  })();
   function tally(){
     DIMS.forEach(function(d){ S.dims[d.k] = 0; });
     STYLES.forEach(function(s){ S.score[s.id] = 0; });
@@ -184,7 +195,7 @@ const DATA = {"meta":{"brand":"Lovei","tagline":"分手后你是怎样的人","t
       if (ai == null) return;
       var o = QS[qi].options[ai];
       if (o.d) for (var k in o.d) if (S.dims[k] != null) S.dims[k] += o.d[k];
-      if (o.s && S.score[o.s] != null) S.score[o.s] += (o.w || 2);
+      if (o.s && S.score[o.s] != null) S.score[o.s] += (o.w || 2) * (HITS[o.s] || 1);
     });
   }
   function winner(){
