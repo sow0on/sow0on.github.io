@@ -16,13 +16,14 @@ jobs:
 
       - name: Download pages
         run: |
+          set -e
           mkdir -p patho attachment lovei
-          curl -fsSL "https://aka.doubaocdn.com/s/RY4EZVPdq5" -o patho/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/iXX7Up24V2" -o attachment/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/9D93dOVQA7" -o lovei/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/0VCVFSADQs" -o index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/bVeNX1Q3a4" -o patho/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/JLcUR1boiC" -o attachment/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Cj5oTt7fle" -o lovei/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/FUiaHkY96x" -o index.html
           ls -l patho/index.html attachment/index.html lovei/index.html index.html
-          grep -c XIAOGOU patho/index.html attachment/index.html lovei/index.html index.html || echo "no brand"
+          grep -q "一 句 总 结" lovei/index.html && echo "lovei ok"
 
       - name: Commit and push
         run: |
