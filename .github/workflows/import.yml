@@ -19,7 +19,7 @@ jobs:
           mkdir -p patho attachment lovei
           curl -fsSL "https://aka.doubaocdn.com/s/RY4EZVPdq5" -o patho/index.html
           curl -fsSL "https://aka.doubaocdn.com/s/iXX7Up24V2" -o attachment/index.html
-          curl -fsSL "https://aka.doubaocdn.com/s/VVLBDEeUWq" -o lovei/index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/9D93dOVQA7" -o lovei/index.html
           curl -fsSL "https://aka.doubaocdn.com/s/0VCVFSADQs" -o index.html
           ls -l patho/index.html attachment/index.html lovei/index.html index.html
           grep -c XIAOGOU patho/index.html attachment/index.html lovei/index.html index.html || echo "no brand"
@@ -29,5 +29,5 @@ jobs:
           git config user.name "page-bot"
           git config user.email "page-bot@users.noreply.github.com"
           git add patho/index.html attachment/index.html lovei/index.html index.html
-          git diff --cached --quiet && echo "no changes" || git commit -m "chore: 更新 lovei 计分权重"
+          git diff --cached --quiet && echo "no changes" || git commit -m "feat: 结果页增加总结与解析"
           git push
