@@ -17,18 +17,21 @@ jobs:
       - name: Download pages
         run: |
           set -e
-          mkdir -p patho attachment lovei
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/bVeNX1Q3a4" -o patho/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/JLcUR1boiC" -o attachment/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Cj5oTt7fle" -o lovei/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/FUiaHkY96x" -o index.html
-          ls -l patho/index.html attachment/index.html lovei/index.html index.html
+          mkdir -p patho attachment lovei loveage
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/LR6SY0Nhso" -o patho/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/7LeECYVOgS" -o attachment/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Fre1BYlMr1" -o lovei/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/LcRRqgzntq" -o loveage/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/uM5T81qVt7" -o index.html
+          ls -l patho/index.html attachment/index.html lovei/index.html loveage/index.html index.html
           grep -q "一 句 总 结" lovei/index.html && echo "lovei ok"
+          grep -q "恋爱年龄差" loveage/index.html && echo "loveage ok"
+          grep -q "恋爱年龄差" index.html && echo "catalog ok"
 
       - name: Commit and push
         run: |
           git config user.name "page-bot"
           git config user.email "page-bot@users.noreply.github.com"
-          git add patho/index.html attachment/index.html lovei/index.html index.html
-          git diff --cached --quiet && echo "no changes" || git commit -m "feat: 结果页增加总结与解析"
+          git add patho/index.html attachment/index.html lovei/index.html loveage/index.html index.html
+          git diff --cached --quiet && echo "no changes" || git commit -m "feat: 上线恋爱年龄差测验"
           git push
