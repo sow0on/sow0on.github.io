@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>恋爱年龄差测验 · 你谈恋爱的时候看起来比另一半大几岁</title>
+<meta name="description" content="24 个恋爱情境，测出你在关系里的恋爱年龄感。恋爱年龄差 −8 到 +8 岁，看看你是被照顾的那一个，还是先顶上的那一个。">
+<meta property="og:title" content="恋爱年龄差测验 | LOVE AGE TEST">
+<meta property="og:description" content="24 个恋爱情境，测出你的恋爱年龄感。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#fff8f4;color:#43312d;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(#f7cfc3 1.35px,transparent 1.4px);
+  background-size:18px 18px;background-position:0 0;opacity:.55;
+}
+.wrap{max-width:600px;margin:0 auto;padding:34px 22px 80px}
+.langs{display:flex;justify-content:flex-end;gap:14px;font-size:12px;color:#b9a49c;letter-spacing:.06em;margin-bottom:26px}
+.langs b{color:#e2536f;font-weight:600;border-bottom:1px solid #f3a5b3;padding-bottom:2px}
+.screen{display:none;animation:in .38s ease both}
+.screen.show{display:block}
+body.still .screen{animation:none!important}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 封面 */
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.22em;color:#e2536f;font-weight:700}
+.brand i{font-style:normal;font-size:17px}
+h1{font-size:46px;line-height:1.18;letter-spacing:-.5px;font-weight:900;margin:18px 0 0;color:#3a2b28}
+h1 em{display:block;font-style:normal;color:#ef4b6d;font-weight:900}
+.sub{color:#8d7a74;font-size:15px;margin:16px 0 26px}
+.cta{
+  display:block;width:100%;border:0;border-radius:999px;cursor:pointer;
+  padding:17px 20px;font-size:17px;font-weight:800;color:#fff;letter-spacing:.04em;
+  background:linear-gradient(180deg,#f8778c,#ee4a6b);
+  box-shadow:0 10px 24px rgba(238,74,107,.28),inset 0 1px 0 rgba(255,255,255,.35);
+  font-family:inherit;transition:transform .15s ease,box-shadow .15s ease;
+}
+.cta:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(238,74,107,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta:active{transform:translateY(0) scale(.995)}
+.cta.small{width:auto;min-width:130px;padding:13px 30px;font-size:15px;margin:22px auto 0}
+.meta{text-align:center;color:#a99690;font-size:13px;margin:12px 0 0}
+.about{margin-top:52px;border-top:1px solid #f4e2da;padding-top:30px}
+.about h2{font-size:19px;font-weight:800;margin:0 0 16px;color:#3a2b28}
+.about p{color:#7c6a65;font-size:14.5px;margin:0 0 16px}
+.about .note{font-size:13px;color:#a99690;margin-top:22px}
+.heart-mark{color:#ef4b6d}
+
+/* 选择对象 */
+.who-h{font-size:27px;font-weight:900;margin:10px 0 10px;letter-spacing:-.3px}
+.who-sub{color:#8d7a74;font-size:14.5px;margin:0 0 26px}
+.who-item{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  background:#fff;border:1.5px solid #f7d9ce;border-radius:16px;
+  padding:15px 18px;margin-bottom:12px;font-size:16px;font-weight:600;color:#43312d;
+  font-family:inherit;cursor:pointer;
+  box-shadow:0 5px 14px rgba(240,150,140,.10);transition:.16s;
+}
+.who-item:hover{border-color:#f3a6b2;transform:translateY(-1px);box-shadow:0 8px 20px rgba(240,150,140,.16)}
+.who-ico{width:34px;height:34px;border-radius:50%;background:#fff1f4;display:flex;align-items:center;justify-content:center;font-size:17px}
+
+/* 章节页 */
+.part{text-align:center;padding:56px 0 20px}
+.part-heart{font-size:62px;color:#ef4b6d;line-height:1;filter:drop-shadow(0 6px 10px rgba(239,75,109,.25))}
+.part-no{margin-top:22px;font-size:13px;letter-spacing:.3em;font-weight:700;color:#e2536f}
+.part h2{font-size:34px;font-weight:900;margin:8px 0 10px;letter-spacing:-.4px}
+.part p{color:#8d7a74;font-size:14.5px}
+
+/* 答题 */
+.qbar{display:flex;align-items:center;gap:12px;margin:6px 0 34px}
+.backbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid #f7d9ce;background:#fff;
+  color:#c48b83;font-size:18px;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(240,150,140,.10);font-family:inherit}
+.backbtn:hover{color:#e2536f;border-color:#f3a6b2}
+.track{flex:1;height:9px;background:#fbe3da;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#f9a7b6,#ee4a6b);transition:width .35s ease}
+.cnt{display:flex;align-items:center;gap:5px;font-size:13px;color:#8d7a74;font-weight:600;flex:none}
+.cnt b{color:#3a2b28}
+.cnt i{font-style:normal;color:#ef4b6d;font-size:14px}
+
+.speaker{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#fff1f4;border:1px solid #f8d9d0;
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.speaker span{font-size:14px;color:#8d7a74;font-weight:600}
+.bubble{position:relative;background:#fff;border:1.5px solid #f8dbd1;border-radius:18px;
+  padding:16px 20px;font-size:16.5px;line-height:1.7;color:#3a2b28;
+  box-shadow:0 6px 16px rgba(240,150,140,.10);margin-bottom:24px;max-width:92%}
+.bubble:before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;background:#fff;
+  border-left:1.5px solid #f8dbd1;border-bottom:1.5px solid #f8dbd1;transform:rotate(45deg)}
+.qtitle{font-size:21px;font-weight:800;line-height:1.5;margin:0 0 18px;color:#3a2b28;letter-spacing:-.2px}
+.ask{font-size:14px;color:#a99690;margin:0 0 10px}
+.opt{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  background:#fff;border:1.5px solid #f8dcd2;border-radius:15px;
+  padding:14px 16px;margin-bottom:11px;font-size:15.5px;color:#43312d;line-height:1.6;
+  font-family:inherit;cursor:pointer;
+  box-shadow:0 5px 14px rgba(240,150,140,.08);transition:.15s;
+}
+.opt:hover{transform:translateY(-1px);border-color:#f3a6b2;box-shadow:0 9px 20px rgba(240,150,140,.16)}
+.opt.picked{border-color:#ee4a6b;box-shadow:0 0 0 3px rgba(238,74,107,.12)}
+.letter{width:29px;height:29px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:#fff}
+.lA{background:#ef5a78}.lB{background:#f0a53c}.lC{background:#33b37b}.lD{background:#8a6bd6}
+
+/* 结果 */
+.res-head{text-align:center;padding-top:10px}
+.kicker{font-size:13.5px;color:#a99690;letter-spacing:.08em}
+.illus{margin:10px auto 4px;display:block}
+.lead{color:#8d7a74;font-size:15px;margin:6px 0 0}
+.bignum{display:flex;align-items:baseline;justify-content:center;gap:4px;margin:2px 0 0;font-weight:900;letter-spacing:-2px}
+.bignum .sign{font-size:26px;font-weight:800;letter-spacing:0;margin-right:2px}
+.bignum .num{font-size:84px;line-height:1.05}
+.bignum .unit{font-size:22px;font-weight:700;margin-left:4px;letter-spacing:0}
+.pos{color:#e2536f}.neg{color:#2c9b7c}
+.band{margin-top:2px;font-size:13px;color:#a99690;letter-spacing:.04em}
+.typename{font-size:32px;font-weight:900;margin:20px 0 6px;letter-spacing:-.5px}
+.subtype{font-size:13px;color:#e2536f;font-weight:600}
+.subtype span{color:#b9a49c;font-weight:400}
+.typepic{color:#7c6a65;font-size:15px;margin:14px 0 16px;line-height:1.9}
+.tags{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.tag{font-size:13px;color:#e2536f;background:#fff0f3;border:1px solid #f9c9d3;border-radius:999px;padding:4px 12px}
+.who-done{margin-top:18px;font-size:12.5px;color:#b9a49c}
+
+.card{background:#fff;border:1px solid #f6ddd4;border-radius:21px;padding:24px 22px;margin-top:18px;
+  box-shadow:0 8px 24px rgba(240,150,140,.09)}
+.card.soft{background:#fffdfb}
+.socialcard{text-align:center;font-size:13.5px;color:#8d7a74;line-height:1.9;padding:18px 20px}
+.socialcard b{color:#e2536f;font-weight:800}
+.quote-card{text-align:center}
+.quote-k{font-size:12.5px;color:#b9a49c;letter-spacing:.1em}
+.quote-t{font-size:26px;font-weight:900;margin-top:10px;letter-spacing:-.3px}
+
+h3.sec{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin:34px 0 12px;color:#3a2b28}
+h3.sec:before{content:"";width:4px;height:16px;border-radius:2px;background:#ee4a6b;flex:none}
+.card h4{font-size:15px;font-weight:800;margin:0 0 8px;color:#e2536f;letter-spacing:.02em}
+.card p{color:#6f5d58;font-size:14.5px;margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
+.hr{height:1px;background:#f6e3da;margin:16px 0}
+.small-note{font-size:12.5px;color:#b9a49c;line-height:1.8}
+
+.dimrow{display:flex;align-items:center;gap:12px;margin:11px 0}
+.dimrow .dn{width:72px;flex:none;font-size:13.5px;color:#6f5d58}
+.dimtrack{flex:1;height:8px;background:#fbe7e0;border-radius:999px;overflow:hidden}
+.dimtrack i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f9b0bc,#ee4a6b)}
+.dimrow.top .dn{color:#e2536f;font-weight:800}
+.dimrow .dv{width:34px;text-align:right;font-size:13.5px;font-weight:800;color:#e2536f;flex:none}
+.dimrow .dv.gray{color:#b9a49c;font-weight:600}
+
+.radar{display:block;margin:2px auto 8px}
+.tips li{color:#6f5d58;font-size:14.5px;margin-bottom:10px;padding-left:2px}
+.tips{margin:0;padding-left:20px}
+.footnote{color:#a99690;font-size:13px;text-align:center;margin:30px 0 0;line-height:1.9}
+.actions{display:flex;gap:12px;margin-top:26px}
+.actions .cta{flex:1}
+.ghost{background:#fff;color:#e2536f;border:1.5px solid #f6c7d1;box-shadow:none}
+.ghost:hover{background:#fff6f8;box-shadow:none;transform:none}
+.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:rgba(58,43,40,.92);color:#fff;font-size:13.5px;padding:10px 18px;border-radius:999px;
+  transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:560px){
+  .wrap{padding:24px 18px 70px}
+  h1{font-size:34px}
+  .bignum .num{font-size:68px}
+  .typename{font-size:26px}
+  .qtitle{font-size:19px}
+  .part h2{font-size:28px}
+  .who-h{font-size:23px}
+  .card{padding:20px 17px;border-radius:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs"><span>繁體</span><b>简体</b><span>English</span><span>日本語</span></div>
+
+  <!-- 封面 -->
+  <section class="screen show" id="cover">
+    <div class="brand"><i>♥</i>LOVE AGE TEST</div>
+    <h1>谈恋爱的你<br>看起来像<em>比另一半大几岁？</em></h1>
+    <p class="sub">24 个恋爱情境，测出你的恋爱年龄感。</p>
+    <button class="cta" id="start">开始测验 ♡</button>
+    <p class="meta">24 题 · 约 3–5 分钟</p>
+    <div class="about">
+      <h2>关于这个测验</h2>
+      <p>恋爱年龄感是你在亲密关系里的相处角色：比较常照顾、带领对方，或自在地被照顾、撒娇。恋爱年龄差用 −8 到 +8 岁比喻这种差异，不是实际年龄差、心理年龄或成熟度评分。</p>
+      <p>在一段关系里，有人习惯先开口、先安排、先把问题处理掉；有人比较自在地接受照顾，想到什么就说什么。我们常用「年上」与「年下」形容这两种样子，但它跟实际年龄的关系并不大。同样年纪的两个人，在恋爱里也可能一个像哥哥，一个像妹妹。</p>
+      <p>这种样子也不固定。同一个人换了对象，往往就换了一副样子：上一段什么都自己扛的人，这一段可能会在对方面前耍赖；朋友眼里很独立的人，遇到一个接得住他的人，也会变得很黏。</p>
+      <p class="note">结果只描述「你在这段关系里的样子」，不评价好坏。</p>
+    </div>
+  </section>
+
+  <!-- 选择对象 -->
+  <section class="screen" id="who">
+    <h2 class="who-h">你目前想到的是谁？</h2>
+    <p class="who-sub">接下来的情境，请想着这个人回答。这会让结果准很多。</p>
+    <div id="whoList"></div>
+  </section>
+
+  <!-- 章节页 -->
+  <section class="screen" id="part">
+    <div class="part">
+      <div class="part-heart">♥</div>
+      <div class="part-no" id="partNo">PART 1</div>
+      <h2 id="partName">他说话的时候</h2>
+      <p id="partHint">日常的小事，最能看出谁在照顾谁。</p>
+      <button class="cta small" id="continue">继续</button>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="quiz">
+    <div class="qbar">
+      <button class="backbtn" id="back">←</button>
+      <div class="track"><i id="fill"></i></div>
+      <span class="cnt"><i>♥</i><b id="num">1</b>/24</span>
+    </div>
+    <div id="qbody"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="result">
+    <div class="res-head">
+      <div class="kicker" id="r-kicker">你的恋爱年龄差</div>
+      <svg class="illus" width="196" height="128" viewBox="0 0 196 128">
+        <ellipse cx="98" cy="116" rx="62" ry="7" fill="#fbe4dc"/>
+        <!-- 熊 -->
+        <g>
+          <circle cx="66" cy="42" r="12" fill="#c99b7a"/><circle cx="66" cy="42" r="6" fill="#f0d3bb"/>
+          <circle cx="100" cy="42" r="12" fill="#c99b7a"/><circle cx="100" cy="42" r="6" fill="#f0d3bb"/>
+          <circle cx="83" cy="68" r="30" fill="#c99b7a"/>
+          <ellipse cx="83" cy="76" rx="13" ry="10" fill="#f5e0cb"/>
+          <circle cx="73" cy="62" r="3.2" fill="#4a3730"/><circle cx="93" cy="62" r="3.2" fill="#4a3730"/>
+          <ellipse cx="83" cy="71" rx="4" ry="3" fill="#4a3730"/>
+          <path d="M79 78 q4 4 8 0" stroke="#4a3730" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="66" cy="74" r="5" fill="#f2a2a2" opacity=".55"/><circle cx="100" cy="74" r="5" fill="#f2a2a2" opacity=".55"/>
+          <ellipse cx="55" cy="96" rx="15" ry="12" fill="#c99b7a"/>
+          <ellipse cx="111" cy="96" rx="15" ry="12" fill="#c99b7a"/>
+        </g>
+        <!-- 兔 -->
+        <g>
+          <ellipse cx="132" cy="34" rx="7" ry="20" fill="#fff" stroke="#efcfc8" stroke-width="1.4" transform="rotate(-12 132 34)"/>
+          <ellipse cx="158" cy="34" rx="7" ry="20" fill="#fff" stroke="#efcfc8" stroke-width="1.4" transform="rotate(12 158 34)"/>
+          <circle cx="145" cy="70" r="26" fill="#fff" stroke="#efcfc8" stroke-width="1.4"/>
+          <circle cx="136" cy="66" r="2.8" fill="#4a3730"/><circle cx="154" cy="66" r="2.8" fill="#4a3730"/>
+          <ellipse cx="145" cy="74" rx="3" ry="2.4" fill="#ef9aa5"/>
+          <path d="M141 80 q4 3 8 0" stroke="#4a3730" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="130" cy="76" r="4.5" fill="#f7b8c2" opacity=".6"/><circle cx="160" cy="76" r="4.5" fill="#f7b8c2" opacity=".6"/>
+          <ellipse cx="126" cy="96" rx="12" ry="10" fill="#fff" stroke="#efcfc8" stroke-width="1.4"/>
+          <ellipse cx="164" cy="96" rx="12" ry="10" fill="#fff" stroke="#efcfc8" stroke-width="1.4"/>
+        </g>
+        <path d="M112 20 c-3-6-12-5-12 3 0 6 8 10 12 13 4-3 12-7 12-13 0-8-9-9-12-3z" fill="#ef4b6d" opacity=".92"/>
+        <path d="M46 18 c-2-4-8-3-8 2 0 4 5 7 8 9 3-2 8-5 8-9 0-5-6-6-8-2z" fill="#f7a3b4"/>
+      </svg>
+      <p class="lead" id="r-lead">你谈恋爱的时候，看起来比对方</p>
+      <div class="bignum"><span class="sign" id="r-sign">大</span><span class="num" id="r-val">3.2</span><span class="unit" id="r-unit">岁</span></div>
+      <div class="band" id="r-band">年上感 · 你在带这段关系走</div>
+      <h2 class="typename" id="r-type">主心骨型</h2>
+      <div class="subtype" id="r-subtype"><span>副型 | </span>带着你往前型</div>
+      <p class="typepic" id="r-desc"></p>
+      <div class="tags" id="r-tags"></div>
+      <div class="who-done" id="r-who"></div>
+    </div>
+
+    <div class="card socialcard" id="r-social"></div>
+
+    <div class="card quote-card">
+      <div class="quote-k">最像你的一句话</div>
+      <div class="quote-t" id="r-quote">「你吃饭了没？」</div>
+    </div>
+
+    <h3 class="sec">你的六维</h3>
+    <div class="card">
+      <div id="r-radar"></div>
+      <div class="hr"></div>
+      <div id="r-dims"></div>
+      <p class="small-note" style="margin-top:14px">六维是你在这一段关系里的相对高低，不是能力评分。换一个人，形状会变。</p>
+    </div>
+
+    <h3 class="sec">给你的一段解析</h3>
+    <div class="card">
+      <h4>你在关系里</h4>
+      <p id="r-sec1"></p>
+      <div class="hr"></div>
+      <h4>一个你大概会认出的场景</h4>
+      <p id="r-sec2"></p>
+      <div class="hr"></div>
+      <h4 id="r-sec3k">最高的一维</h4>
+      <p id="r-sec3"></p>
+    </div>
+
+    <h3 class="sec">六维速读</h3>
+    <div id="r-reads"></div>
+
+    <h3 class="sec">给你的三句话</h3>
+    <div class="card"><ul class="tips" id="r-tips"></ul></div>
+
+    <p class="footnote" id="r-closing"></p>
+    <div class="actions">
+      <button class="cta ghost" id="again">再测一次</button>
+      <button class="cta" id="copy">复制结果</button>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const D = {"meta":{"brand":"LOVE AGE TEST","title":"恋爱年龄差测验","h1a":"谈恋爱的你","h1b":"看起来像","h1c":"比另一半大几岁？","sub":"24 个恋爱情境，测出你的恋爱年龄感。","time":"24 题 · 约 3–5 分钟","aboutTitle":"关于这个测验","about":["恋爱年龄感是你在亲密关系里的相处角色：比较常照顾、带领对方，或自在地被照顾、撒娇。恋爱年龄差用 −8 到 +8 岁比喻这种差异，不是实际年龄差、心理年龄或成熟度评分。","在一段关系里，有人习惯先开口、先安排、先把问题处理掉；有人比较自在地接受照顾，想到什么就说什么。我们常用「年上」与「年下」形容这两种样子，但它跟实际年龄的关系并不大。同样年纪的两个人，在恋爱里也可能一个像哥哥，一个像妹妹。","这种样子也不固定。同一个人换了对象，往往就换了一副样子：上一段什么都自己扛的人，这一段可能会在对方面前耍赖；朋友眼里很独立的人，遇到一个接得住他的人，也会变得很黏。"],"note":"结果只描述「你在这段关系里的样子」，不评价好坏。"},"who":[{"id":"now","emoji":"💗","label":"现任"},{"id":"amb","emoji":"💬","label":"暧昧对象"},{"id":"like","emoji":"🌙","label":"喜欢的人"},{"id":"ex","emoji":"🥀","label":"前任"},{"id":"ideal","emoji":"🦄","label":"理想中的另一半"},{"id":"self","emoji":"🪞","label":"单纯测自己"}],"parts":[{"no":"PART 1","name":"他说话的时候","hint":"日常的小事，最能看出谁在照顾谁。"},{"no":"PART 2","name":"约好的事","hint":"摩擦出现的时候，你的第一反应很重要。"},{"no":"PART 3","name":"谁在照顾谁","hint":"这一组没有标准答案，选你真实会做的。"},{"no":"PART 4","name":"真正喜欢上之后","hint":"这一段最准，慢慢选。"}],"q":[{"p":0,"type":"dialog","say":"我今天被老板说了。","ask":"你：","opts":[{"t":"先问清楚是怎么回事，再帮他想怎么回","w":{"c":3,"l":2,"s":1}},{"t":"说「辛苦了，先别想工作」","w":{"c":2,"b":1,"s":1}},{"t":"「那你晚上想吃什么，我点」","w":{"c":3,"l":1}},{"t":"「你现在最难受的是哪一部分？」","w":{"c":1,"s":3,"b":2}}]},{"p":0,"type":"dialog","say":"我好像有点感冒。","ask":"你：","opts":[{"t":"开始问症状跟有没有吃药","w":{"c":3,"l":1}},{"t":"说「你好好休息」","w":{"b":2,"s":1}},{"t":"说「那我要去照顾你吗」","w":{"c":2,"l":2,"n":1}},{"t":"说「不可以生病🥺」","w":{"n":3,"d":2}}]},{"p":0,"type":"dialog","say":"我今天真的累死了。","ask":"你最可能：","opts":[{"t":"发生什么事？你慢慢跟我讲。","w":{"c":3,"s":1}},{"t":"那先去休息，不要硬撑。","w":{"c":1,"s":2,"b":1}},{"t":"抱抱😊","w":{"n":2,"d":1}},{"t":"那你还可以陪我讲一下话吗？","w":{"n":3,"l":1}}]},{"p":0,"type":"dialog","say":"这周末我可能要加班。","ask":"你：","opts":[{"t":"「那我过去给你送饭」","w":{"c":3,"l":2}},{"t":"「好，你忙完跟我说」","w":{"b":3,"s":1}},{"t":"「又加班……那我呢」","w":{"n":3,"d":1}},{"t":"「那我把周末的安排改了，等你」","w":{"d":3,"n":1}}]},{"p":0,"type":"dialog","say":"我朋友说我最近有点胖。","ask":"你：","opts":[{"t":"「他说的不算，我看着刚好」","w":{"c":2,"s":2}},{"t":"「你自己在意吗？」","w":{"b":3,"s":2}},{"t":"「那我们一起运动」","w":{"c":2,"l":3}},{"t":"「那你抱起来更舒服」","w":{"n":3,"d":1}}]},{"p":0,"type":"dialog","say":"我睡不着。","ask":"你最可能：","opts":[{"t":"陪他聊到睡着","w":{"c":3,"l":2}},{"t":"「要不要试试早点放下手机」","w":{"c":1,"s":2,"b":1}},{"t":"「那我现在给你打语音」","w":{"l":3,"n":1}},{"t":"「我也睡不着，正好」","w":{"n":3,"d":1}}]},{"p":1,"type":"situation","prompt":"你们约好的事情，对方第三次忘记了。","ask":"你会：","opts":[{"t":"直接讲清楚，这件事对我有差","w":{"b":3,"l":2,"s":1}},{"t":"先问他是不是最近压力太大","w":{"c":3,"s":1}},{"t":"算了，自己记就好","w":{"n":-1,"d":2,"b":-2,"c":1}},{"t":"闹一下，让他知道你在意","w":{"n":3,"l":1}}]},{"p":1,"type":"situation","prompt":"他回消息越来越慢。","ask":"你会：","opts":[{"t":"直接问是不是有事，还是我哪里做得不好","w":{"l":2,"n":2}},{"t":"先把自己的生活排满，等他自己来找","w":{"b":3,"s":2}},{"t":"连续发几条，看他什么时候回","w":{"n":3,"l":1}},{"t":"也慢回，看他什么反应","w":{"n":1,"b":1,"s":1}}]},{"p":1,"type":"situation","prompt":"他临时取消了你们的计划。","ask":"你会：","opts":[{"t":"「行，那你忙」，然后自己安排","w":{"s":3,"b":2}},{"t":"「我有点失望」，直接说","w":{"b":2,"l":2,"s":1}},{"t":"「那下次你补我」，撒个娇","w":{"n":2,"d":2}},{"t":"「是不是我哪里让你不想来」","w":{"n":3,"d":2,"s":-1}}]},{"p":1,"type":"situation","prompt":"你们吵架，他先沉默。","ask":"你会：","opts":[{"t":"等他自己开口","w":{"s":3,"b":2}},{"t":"先把话说开","w":{"l":3,"b":1}},{"t":"追着问到底怎么了","w":{"n":3,"l":2}},{"t":"先递个台阶，或者开个玩笑","w":{"c":2,"s":1}}]},{"p":1,"type":"situation","prompt":"他做了让你不舒服的事，但没有恶意。","ask":"你会：","opts":[{"t":"当场说","w":{"b":2,"l":3}},{"t":"过一会儿，找个好时机说","w":{"s":3,"b":2}},{"t":"先忍，积累到某天一起爆发","w":{"c":1,"n":1,"b":-1}},{"t":"不说，自己消化掉","w":{"s":2,"b":-2,"d":1}}]},{"p":1,"type":"situation","prompt":"他发现你情绪不对，问你「怎么了」。","ask":"你会：","opts":[{"t":"直接说清楚","w":{"b":2,"l":2}},{"t":"说「没事」，但明显不是","w":{"n":2,"d":2}},{"t":"「你先抱我一下」","w":{"n":3,"d":2}},{"t":"讲一半，留一半","w":{"n":1,"b":-1,"c":1}}]},{"p":2,"type":"situation","prompt":"他生病了。","ask":"你会：","opts":[{"t":"查医院、买药、煮点粥","w":{"c":3,"l":2}},{"t":"陪着，但吃什么让他自己决定","w":{"c":1,"b":3}},{"t":"提醒他吃药，但不过去","w":{"b":3,"s":1}},{"t":"有点慌，一直问他要不要紧","w":{"n":3,"d":1}}]},{"p":2,"type":"situation","prompt":"你生病了。","ask":"你会：","opts":[{"t":"自己处理，不太跟他说","w":{"s":2,"c":1,"d":-1}},{"t":"告诉他，但不用他过来","w":{"b":2,"s":1}},{"t":"希望他马上出现","w":{"d":3,"n":1}},{"t":"撒娇让他陪你","w":{"d":2,"n":3}}]},{"p":2,"type":"situation","prompt":"对方突然开始哭。","ask":"你的第一反应：","opts":[{"t":"抱住他","w":{"c":2,"s":2}},{"t":"问「怎么了」","w":{"c":2,"b":2}},{"t":"帮忙处理让他难过的问题","w":{"c":3,"l":2}},{"t":"自己也会开始想哭","w":{"n":3,"d":2}}]},{"p":2,"type":"situation","prompt":"他工作很忙的一周。","ask":"你会：","opts":[{"t":"主动少联系，等他空下来","w":{"b":3,"s":2}},{"t":"每天定点问一句","w":{"n":1,"c":1,"l":1}},{"t":"去帮他做点实际的事","w":{"c":3,"l":2}},{"t":"会失落，但不说","w":{"n":2,"d":1,"b":-1}}]},{"p":2,"type":"situation","prompt":"你们出去旅行，行程通常谁定？","ask":"更接近：","opts":[{"t":"我定，他跟着","w":{"l":3,"c":2}},{"t":"一起定，分工来做","w":{"c":1,"b":2,"s":1}},{"t":"他定，我配合","w":{"d":3}},{"t":"谁都不想定，到了再看","w":{"b":-1,"s":-1,"d":1}}]},{"p":2,"type":"situation","prompt":"他情绪很差，但不是因为你。","ask":"你会：","opts":[{"t":"陪在旁边，不多说话","w":{"b":3,"c":2,"s":1}},{"t":"想办法把他逗好","w":{"c":2,"l":2}},{"t":"问他要不要讲一讲","w":{"c":2,"s":2}},{"t":"会被影响，跟着一起低落","w":{"n":3,"d":1}}]},{"p":3,"type":"situation","prompt":"真正喜欢上一个人之后，你发现自己变得：","ask":"最接近的是：","opts":[{"t":"更能忍，他的情绪我都接得住","w":{"c":3,"s":2}},{"t":"更容易受伤，一句话就会放在心上","w":{"n":3,"d":2}},{"t":"更想把事情安排好，让他轻松一点","w":{"c":3,"l":2}},{"t":"更幼稚，什么都想跟他说","w":{"n":3,"d":1}}]},{"p":3,"type":"situation","prompt":"你最容易在什么时候想起他？","ask":"更接近：","opts":[{"t":"忙完一件事的空档","w":{"s":2,"n":1}},{"t":"看到好玩的东西","w":{"c":1,"n":2,"l":1}},{"t":"深夜","w":{"n":3,"d":1}},{"t":"遇到麻烦的时候","w":{"d":3,"c":1}}]},{"p":3,"type":"situation","prompt":"他夸你的时候，你会：","ask":"更接近：","opts":[{"t":"大方收下","w":{"s":2,"b":1,"c":1}},{"t":"回夸他","w":{"c":2,"s":1}},{"t":"有点不好意思，转移话题","w":{"n":1,"b":1}},{"t":"反复想他那句话","w":{"n":3,"d":2}}]},{"p":3,"type":"situation","prompt":"你希望他记住你的：","ask":"更接近：","opts":[{"t":"你说过的话","w":{"b":2,"s":1}},{"t":"你为他做过的事","w":{"c":3,"l":1}},{"t":"你难受的时候","w":{"d":2,"n":2}},{"t":"你最好看的样子","w":{"n":2,"d":1}}]},{"p":3,"type":"situation","prompt":"关系里最让你安心的瞬间：","ask":"更接近：","opts":[{"t":"他把事情交给我","w":{"c":3,"l":2}},{"t":"他主动来找我","w":{"d":2,"n":1}},{"t":"什么都不用说，各做各的","w":{"b":3,"s":2}},{"t":"他说「有我在」","w":{"d":3,"n":2}}]},{"p":3,"type":"situation","prompt":"如果这段关系结束，你最舍不得：","ask":"更接近：","opts":[{"t":"那种被需要的感觉","w":{"c":3,"d":-1}},{"t":"有人在等的日常","w":{"n":2,"d":2}},{"t":"自己在他面前的样子","w":{"n":1,"s":1}},{"t":"一起计划过的以后","w":{"s":1,"c":1}}]}],"dims":[{"k":"c","name":"照顾感","desc":"你会不会主动去做那件让他轻松一点的事"},{"k":"d","name":"被照顾感","desc":"你能不能安心地被他接手"},{"k":"l","name":"主动感","desc":"先开口、先安排的那一个是不是你"},{"k":"s","name":"稳感","desc":"出事的时候，你的情绪收不收得住"},{"k":"n","name":"依赖感","desc":"你需要他在场，才觉得自己站得稳吗"},{"k":"b","name":"分寸感","desc":"你能不能留出距离，不去追着要答案"}],"types":{"main":{"name":"主心骨型","sub":"你的副型像「带着你往前型」","desc":"你习惯先开口、先安排、先把问题处理掉。他在你这里，更像被接住的那一个。你不觉得这有什么辛苦——能兜住事情，本来就让你踏实。","scene":"他下班前发一句「今天有点烦」，你已经点好了他常吃的那家，还顺手把他明天要交的东西理了一遍。他到家什么都没说，你也没问，只把饭推过去。","tags":["#你先顶上","#把事办了","#不问也懂"],"line":"你吃饭了没？"},"team":{"name":"互相照顾的队友型","sub":"你的副型像「轮流当大人型」","desc":"你们的相处比较像：谁累了，另一个就先顶上。你不抢着当那个一直付出的人，也不介意在他撑得住的时候，把自己交出去一会儿。","scene":"他加班到十一点，你煮了面；第二天你崩了，他一句「今天我来」就把事情全接走。你们很少争谁更辛苦，因为都知道轮得到自己。","tags":["#轮流当大人","#谁累谁被宠","#不用演"],"line":"今天我来。"},"child":{"name":"被宠的小朋友型","sub":"你的副型像「被照顾型」","desc":"在他面前，你不太装大人。想吃什么就说，难受了就要抱，做不好的事情也敢直接交给他。这不是不独立——是你在这一段里，终于不用一直独立。","scene":"你明明会自己拧开那瓶水，还是递给他；他一边说你「幼稚」，一边很自然地把瓶盖拧开再还给你。","tags":["#被宠着","#会撒娇","#在他面前变小"],"line":"你在就好。"},"calm":{"name":"稳住场面的大人型","sub":"你的副型像「留白型」","desc":"你不太慌，也不太追。事情来了先处理事情，情绪晚一点再说；他沉默的时候，你能等。你给的安全感是安静的那种——不吵，但一直在。","scene":"你们吵完，他去阳台站着。你没跟出去，只把水放在桌上，过了一会儿他回来坐下，你说「先吃点东西」，事情就从这里开始好了。","tags":["#稳住","#不追不逼","#安静的靠山"],"line":"没事，慢慢说。"},"cling":{"name":"撒娇要抱型","sub":"你的副型像「黏人型」","desc":"你要的不是解决方案，是他在。事情难不难你能扛，但你希望扛的时候有人站在旁边，哪怕只是回一句「我在」。你把需要说出口，这其实是很难得的能力。","scene":"你说「我今天好累」，他问「怎么了」，其实你也没什么事，就是想听他说一句「那抱一下」。","tags":["#要抱","#先说想你","#需要被回应"],"line":"你今天想我了吗？"},"parallel":{"name":"平行安稳型","sub":"你的副型像「有分寸型」","desc":"各过各的，也在一起。你不太查、不太问、不太需要时时确认，但你知道他在，他也知道你在。你的亲密是留了缝的那种，透得过气。","scene":"周末一个下午，他在打游戏，你在看剧，中间谁都没说话。傍晚他问「吃什么」，你说「随便」，然后就一起出门了。","tags":["#各做各的","#不查岗","#松弛"],"line":"你先忙，我不催你。"}},"subname":{"c":"带着你往前型","d":"被照顾型","l":"先开口型","s":"定海型","n":"黏人型","b":"留白型"},"dimread":{"c":{"high":"照顾感很高。你会先想到他缺什么，再想到自己累不累。别人眼里你是「很会」的那一个，只有你自己知道，会也是一种习惯。","mid":"照顾感中等。你不是不管，而是会先看他需不需要——他要，你就上；他不要，你也不硬塞。","low":"照顾感不高。你不太主动替人安排生活，也不太会用「我为你做了这些」来表达在意。你的在意在别处。"},"d":{"high":"被照顾感很高。你能安心地把自己交出去，让人替你决定一些事。这需要信任，也需要你相信自己值得。","mid":"被照顾感中等。有人接手你会松一口气，没人接手你也能自己来，切换得还算自然。","low":"被照顾感不高。你更习惯自己处理，别人帮忙时你甚至会有点不自在，好像欠了什么。"},"l":{"high":"主动感很高。先开口、先约、先道歉的通常是你。你不太能忍受悬着，宁可先把话说破。","mid":"主动感中等。该你上的时候你会上，但你也愿意等对方先走一步，看他想不想。","low":"主动感不高。你偏向回应型：他来找你，你接得很好；但要你先伸手，你会犹豫很久。"},"s":{"high":"稳感很高。出事的时候你先处理事，情绪放到后面。你不太会被带着走，也不太需要别人来安抚。","mid":"稳感中等。你会有情绪，但大多收得住；实在收不住的时候，也希望有人接一下。","low":"稳感不高。你的情绪来得快，也写在脸上。你不太擅长假装没事，这让你真实，也让你容易累。"},"n":{"high":"依赖感很高。你需要回应，需要知道他在。等待消息的那段时间，你的心是悬着的。","mid":"依赖感中等。你想他，但也能过好自己的那一天；他回得慢，你会注意，但不至于乱。","low":"依赖感不高。你不太黏人，也不常用「你不理我」来表达需要。有时候这会被误读成不在意。"},"b":{"high":"分寸感很高。你留得出距离，不追问、不查、不把对方的时间占满。你知道靠太近会看不见彼此。","mid":"分寸感中等。你知道什么时候该退一步，也偶尔会忍不住多问一句。","low":"分寸感不高。你想要确定的答案，想知道他此刻在想谁。这份急，来自害怕失去。"}},"caps":[[4,"你在关系里像个大人，很多事你先想到、先做了。他习惯被你安排，你也习惯了。"],[1.5,"你比他先走半步：先想到、先安排、先低头。这让关系很顺，也让你有点累。"],[-1.5,"你们差不多是同龄感：谁也不一直让着谁，轮到你被接住的时候，你也接得住。"],[-4,"你在他面前会软下来一点。有人接手的时候，你才想起来自己也想过被照顾的日子。"],[-99,"你在这段关系里像个小孩，而且是被允许的那种。你不用一直懂事，这很难得。"]],"bandnames":[[4,"年上感","你在带这段关系走"],[1.5,"略偏年上","你常比他先一步"],[-1.5,"同龄感","两边都不偏"],[-4,"略偏年下","被接住的时候你最好"],[-99,"年下感","你在他面前不用装大人"]],"advice":[[4,["你已经很会照顾人了，试着把「我也需要」说出口一次。","他未必不想接，只是你从来没给过机会。","累的时候可以停一下，关系不会因为你歇一晚就散。"]],[1.5,["你常在补位，记得偶尔让他先来。","先问一句「你想怎么做」，比直接做完更让他有位置。","你的付出不用一直隐形，说出来不是邀功。"]],[-1.5,["你们的分工挺健康，别被「谁付出更多」这种账困住。","他接住你的时候，坦然一点，不用说「我自己来」。","偶尔把心里那句小情绪讲出来，比忍着更亲。"]],[-4,["你在他面前变小，是信任，不是退步。","但别把所有决定都交出去，留一件只有你能定的事。","他忙的时候，你也能自己过好一个晚上。"]],[-99,["被宠着很好，记得也看看他累不累。","他也会有想要被接住的一天，那时候换你上。","你的需要可以直接说，不用用闹来换回应。"]]],"closing":"这不是评分，只是你现在在这段关系里的样子。换一个人，你可能就是另一种年龄。","social":{"count":"12,846","avg":"+0.6"},"cal":{"c":[22.6,56.6],"d":[12.5,52.5],"l":[13.6,50.0],"s":[14.0,51.2],"n":[18.3,53.3],"b":[6.4,48.9]}};
+const $ = s => document.querySelector(s);
+const state = { i: 0, who: null, ans: [], part: 0 };
+const screens = ['cover','who','part','quiz','result'];
+function show(id){
+  screens.forEach(s => $('#'+s).classList.toggle('show', s===id));
+  window.scrollTo({top:0,behavior:'instant'});
+}
+const HEART = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21s-7.5-4.7-9.6-9.2C.9 8.1 3.1 4.5 6.9 4.5c2 0 3.6 1.1 4.4 2.6h1.4c.8-1.5 2.4-2.6 4.4-2.6 3.8 0 6 3.6 4.5 7.3C19.5 16.3 12 21 12 21z" fill="#ef4b6d"/></svg>';
+
+/* ---------- 封面 ---------- */
+$('#start').addEventListener('click', ()=>{
+  $('#whoList').innerHTML = D.who.map(w =>
+    `<button class="who-item" data-id="${w.id}"><span class="who-ico">${w.emoji}</span>${w.label}</button>`
+  ).join('');
+  show('who');
+});
+
+/* ---------- 选择对象 ---------- */
+$('#whoList').addEventListener('click', e=>{
+  const b = e.target.closest('.who-item'); if(!b) return;
+  state.who = D.who.find(w=>w.id===b.dataset.id);
+  state.i = 0; state.ans = [];
+  enterPart(0);
+});
+
+function enterPart(p){
+  state.part = p;
+  $('#partNo').textContent = D.parts[p].no;
+  $('#partName').textContent = D.parts[p].name;
+  $('#partHint').textContent = D.parts[p].hint;
+  show('part');
+}
+
+/* ---------- 答题 ---------- */
+function renderQ(){
+  const q = D.q[state.i];
+  let html = '';
+  if(q.type === 'dialog'){
+    html += `<div class="speaker"><span class="avatar">${state.who.emoji}</span><span>${state.who.label}</span></div>
+             <div class="bubble">${q.say}</div>`;
+  } else {
+    html += `<h2 class="qtitle">${q.prompt}</h2>`;
+  }
+  html += `<p class="ask">${q.ask}</p>`;
+  html += q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="letter l${'ABCD'[k]}">${'ABCD'[k]}</span><span>${o.t}</span></button>`).join('');
+  $('#qbody').innerHTML = html;
+  const pct = (state.i / D.q.length) * 100;
+  $('#fill').style.width = pct + '%';
+  $('#num').textContent = state.i + 1;
+  $('#qbody').querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      b.classList.add('picked');
+      state.ans[state.i] = parseInt(b.dataset.k, 10);
+      setTimeout(next, 180);
+    });
+  });
+}
+function next(){
+  const cur = D.q[state.i].p;
+  const nxt = D.q[state.i+1];
+  if(!nxt){ calc(); return; }
+  if(nxt.p !== cur){ state.i++; enterPart(nxt.p); return; }
+  state.i++; renderQ();
+}
+$('#continue').addEventListener('click', ()=>{ renderQ(); show('quiz'); });
+$('#back').addEventListener('click', ()=>{
+  if(state.i === 0){ show('who'); return; }
+  const prevPart = D.q[state.i-1].p;
+  state.i--;
+  if(prevPart !== state.part){ enterPart(prevPart); } else { renderQ(); }
+});
+document.addEventListener('keydown', e=>{
+  if(!$('#quiz').classList.contains('show')) return;
+  const k = 'abcd'.indexOf(e.key.toLowerCase());
+  if(k>=0){ const b = document.querySelectorAll('#qbody .opt')[k]; if(b) b.click(); }
+});
+
+/* ---------- 计分 ---------- */
+function calc(){
+  const keys = ['c','d','l','s','n','b'];
+  const raw = {c:0,d:0,l:0,s:0,n:0,b:0};
+  const max = {c:0,d:0,l:0,s:0,n:0,b:0};
+  D.q.forEach((q,qi)=>{
+    const k = state.ans[qi] ?? 0;
+    const w = q.opts[k].w || {};
+    keys.forEach(key=>{
+      raw[key] += (w[key]||0);
+      max[key] += Math.max(...q.opts.map(o=>(o.w||{})[key]||0), 0);
+    });
+  });
+  const sc = {};
+  keys.forEach(key=>{
+    const v = max[key] ? raw[key]/max[key]*100 : 0;
+    const lo = D.cal[key][0], hi = D.cal[key][1];
+    sc[key] = Math.max(6, Math.min(100, Math.round((v-lo)/(hi-lo)*100)));
+  });
+  renderResult(sc, false);
+}
+
+function bandFor(gap){
+  return D.bandnames.find(b=>gap>b[0]) || D.bandnames[D.bandnames.length-1];
+}
+function capFor(gap){
+  return D.caps.find(c=>gap>c[0])[1];
+}
+function adviceFor(gap){
+  return D.advice.find(a=>gap>a[0])[1];
+}
+function pickType(s){
+  if(s.c>=55 && s.d>=50) return 'team';
+  if(s.c>=62) return 'main';
+  if(s.d>=60 && s.n>=52) return 'child';
+  if(s.n>=62) return 'cling';
+  if(s.s>=62 && s.b>=55) return 'calm';
+  if(s.b>=55) return 'parallel';
+  return s.c>=s.d ? 'main' : 'child';
+}
+
+function radarSVG(s){
+  const keys = D.dims.map(d=>d.k);
+  const cx=150, cy=126, R=78;
+  const pt = (i, r)=>{
+    const a = (-90 + i*60) * Math.PI/180;
+    return [cx + Math.cos(a)*r, cy + Math.sin(a)*r];
+  };
+  let grid = '';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const p = keys.map((_,i)=>pt(i, R*f).map(n=>n.toFixed(1)).join(',')).join(' ');
+    grid += `<polygon points="${p}" fill="none" stroke="#f6ded5" stroke-width="1"/>`;
+  });
+  keys.forEach((_,i)=>{
+    const [x,y] = pt(i, R);
+    grid += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f6ded5" stroke-width="1"/>`;
+  });
+  const poly = keys.map((k,i)=>pt(i, R*Math.max(s[k],5)/100).map(n=>n.toFixed(1)).join(',')).join(' ');
+  let labels = '';
+  keys.forEach((k,i)=>{
+    const [x,y] = pt(i, R+22);
+    const anchor = Math.abs(x-cx)<6 ? 'middle' : (x>cx ? 'start' : 'end');
+    labels += `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" fill="#a99690">${D.dims[i].name}</text>`;
+  });
+  return `<svg class="radar" width="300" height="258" viewBox="0 0 300 258">${grid}
+    <polygon points="${poly}" fill="rgba(238,74,107,.16)" stroke="#ee4a6b" stroke-width="2"/>
+    ${keys.map((k,i)=>{const [x,y]=pt(i,R*Math.max(s[k],5)/100);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#ee4a6b"/>`;}).join('')}
+    ${labels}</svg>`;
+}
+
+function renderResult(s, demo){
+  const keys = ['c','d','l','s','n','b'];
+  const adult = (0.9*s.c + 0.55*s.s + 0.35*s.b + 0.45*s.l)/2.25;
+  const child = (0.85*s.d + 0.95*s.n)/1.8;
+  let gap = (adult - child)/100*8;
+  gap = Math.round(gap*10)/10;
+  if(Object.is(gap,-0)) gap = 0;
+  const tkey = pickType(s);
+  const t = D.types[tkey];
+  const order = keys.slice().sort((a,b)=>s[b]-s[a]);
+  const top = order[0];
+  const band = bandFor(gap);
+  const pos = gap >= 0;
+  const absGap = Math.abs(gap).toFixed(1);
+  const whoLabel = state.who ? state.who.label : '这个人';
+
+  $('#r-kicker').textContent = '你的恋爱年龄差';
+  $('#r-lead').textContent = '你谈恋爱的时候，看起来比对方';
+  $('#r-sign').textContent = pos ? '大' : '小';
+  $('#r-sign').className = 'sign';
+  $('#r-val').textContent = absGap;
+  $('#r-val').className = 'num ' + (pos?'pos':'neg');
+  $('#r-sign').className = 'sign ' + (pos?'pos':'neg');
+  $('#r-unit').className = 'unit ' + (pos?'pos':'neg');
+  $('#r-band').textContent = band[1] + ' · ' + band[2];
+  $('#r-type').textContent = t.name;
+  $('#r-subtype').innerHTML = `<span>副型 | </span>${D.subname[order[1]]}`;
+  $('#r-desc').textContent = D.caps.find(c=>gap>c[0])[1];
+  $('#r-tags').innerHTML = t.tags.map(x=>`<span class="tag">${x}</span>`).join('');
+  $('#r-who').textContent = `以「${whoLabel}」为对象作答`;
+  $('#r-social').innerHTML = `目前 <b>${D.social.count}</b> 人完成测验，平均恋爱年龄差 <b>${D.social.avg}</b> 岁。<br>${pos?'比你更年下的':'比你更年上的'}只有 <b>${Math.max(16, Math.min(84, Math.round(50 - Math.abs(gap)*5)))}%</b>。`;
+  $('#r-quote').textContent = '「' + t.line + '」';
+
+  const order2 = order;
+  $('#r-radar').innerHTML = radarSVG(s);
+  $('#r-dims').innerHTML = D.dims.map((d,i)=>{
+    const idx = keys.indexOf(d.k);
+    const isTop = d.k === order[0];
+    return `<div class="dimrow ${isTop?'top':''}"><span class="dn">${d.name}</span>
+      <span class="dimtrack"><i style="width:${s[d.k]}%"></i></span>
+      <span class="dv ${isTop?'':'gray'}">${s[d.k]}</span></div>`;
+  }).join('');
+
+  const rd = (k)=>{
+    const v = s[k];
+    return v>=62 ? D.dimread[k].high : (v>=36 ? D.dimread[k].mid : D.dimread[k].low);
+  };
+  $('#r-sec1').textContent = t.desc;
+  $('#r-sec2').textContent = t.scene;
+  const low = keys.slice().sort((a,b)=>s[a]-s[b])[0];
+  $('#r-sec3k').textContent = `你最容易卡住的地方：${D.dims.find(d=>d.k===low).name} ${s[low]}`;
+  $('#r-sec3').textContent = rd(low);
+
+  $('#r-reads').innerHTML = D.dims.map(d=>{
+    const v = s[d.k];
+    const tag = v>=62?'偏高':(v>=36?'中等':'偏低');
+    return `<div class="card soft"><h4>${d.name} · ${v} <span style="font-weight:400;color:#b9a49c">${tag}</span></h4>
+      <p>${rd(d.k)}</p></div>`;
+  }).join('');
+
+  $('#r-tips').innerHTML = adviceFor(gap).map(x=>`<li>${x}</li>`).join('');
+  $('#r-closing').textContent = D.closing;
+
+  state.gap = gap; state.tkey = tkey;
+  show('result');
+}
+
+/* ---------- 结果页按钮 ---------- */
+$('#again').addEventListener('click', ()=>{ state.i=0; state.ans=[]; show('cover'); });
+$('#copy').addEventListener('click', ()=>{
+  const pos = state.gap >= 0;
+  const txt = `我的恋爱年龄差：${pos?'大':'小'} ${Math.abs(state.gap).toFixed(1)} 岁 · ${D.types[state.tkey].name}\n你也来测：https://sow0on.github.io/loveage/`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast('已复制，去分享吧'))
+    .catch(()=>{
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); toast('已复制，去分享吧');
+    });
+});
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 1800);
+}
+
+/* ---------- 调试入口 ---------- */
+const qs = new URLSearchParams(location.search);
+if(qs.get('demo')){
+  const preset = {
+    main:{c:86,d:38,l:78,s:70,n:34,b:56},
+    team:{c:78,d:70,l:60,s:66,n:52,b:64},
+    child:{c:38,d:84,l:36,s:52,n:80,b:46},
+    calm:{c:48,d:42,l:52,s:86,n:30,b:82},
+    cling:{c:52,d:48,l:44,s:44,n:88,b:34},
+    parallel:{c:42,d:40,l:44,s:52,n:24,b:88}
+  };
+  state.who = D.who.find(w=>w.id===(qs.get('who')||'ex'));
+  renderResult(preset[qs.get('demo')] || preset.main, true);
+} else if(qs.get('go')){
+  $('#start').click();
+  state.who = D.who.find(w=>w.id===(qs.get('who')||'ex')); state.i = 0; state.ans = []; enterPart(0);
+}
+if(qs.get('still')) document.body.classList.add('still');
+if(qs.get('auto')){
+  $('#start').click();
+  state.who = D.who.find(w=>w.id===(qs.get('who')||'ex'));
+  state.i = 0; state.ans = []; enterPart(0);
+  const step = ()=>{
+    if($('#result').classList.contains('show')) return;
+    if($('#part').classList.contains('show')){ $('#continue').click(); setTimeout(step, 20); return; }
+    const opts = document.querySelectorAll('#qbody .opt');
+    if(!opts.length) return;
+    opts[Math.floor(Math.random()*opts.length)].click();
+    setTimeout(step, 30);
+  };
+  setTimeout(step, 30);
+}
+if(qs.get('q')){
+  const n = Math.max(0, Math.min(D.q.length-1, parseInt(qs.get('q'),10)||0));
+  state.who = D.who.find(w=>w.id===(qs.get('who')||'ex'));
+  state.i = n; state.part = D.q[n].p; renderQ(); show('quiz');
+}
+</script>
+</body>
+</html>
