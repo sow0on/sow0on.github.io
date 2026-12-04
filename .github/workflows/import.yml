@@ -22,12 +22,12 @@ jobs:
           curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Z2PJVa3gQj" -o attachment/index.html
           curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/hAiHa7NAdI" -o lovei/index.html
           curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/0C1b2gbqmT" -o loveage/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/xHpeBdnFs7" -o dao/index.html
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/gQRGAFeQZF" -o dao/index.html
           curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/Nw1Zfgge7m" -o index.html
           ls -l patho/index.html attachment/index.html lovei/index.html loveage/index.html dao/index.html index.html
           grep -q "一 句 总 结" lovei/index.html && echo "lovei ok"
           grep -q "恋爱年龄差" loveage/index.html && echo "loveage ok"
-          grep -q "修道类型测试" dao/index.html && echo "dao ok"
+          grep -q "适配的道途" dao/index.html && echo "dao ok"
           grep -q "修道类型测试" index.html && echo "catalog ok"
 
       - name: Commit and push
@@ -35,5 +35,5 @@ jobs:
           git config user.name "page-bot"
           git config user.email "page-bot@users.noreply.github.com"
           git add patho/index.html attachment/index.html lovei/index.html loveage/index.html dao/index.html index.html
-          git diff --cached --quiet && echo "no changes" || git commit -m "feat: 上线修道类型测试"
+          git diff --cached --quiet && echo "no changes" || git commit -m "feat: 结果页加适配道途、天赋与弱点"
           git push
