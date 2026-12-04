@@ -117,6 +117,14 @@ h3.sec .r{font-size:10.5px;letter-spacing:.26em;color:var(--muted)}
 .pathcard .vv{font-size:19px;color:var(--gold);letter-spacing:.02em}
 .pathcard .ln{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
 .pathcard .tx{font-size:14px;color:var(--ink2);line-height:1.95;margin-top:10px}
+.pathlist{border:1px solid var(--line2);background:var(--card);padding:8px 18px 12px;margin-bottom:12px}
+.pathlist .plab{font-size:10px;letter-spacing:.24em;color:var(--muted);margin:10px 0 2px}
+.pathlist .prow{display:flex;align-items:baseline;gap:8px;margin:9px 0;font-size:14.5px;color:var(--ink2)}
+.pathlist .prow b{font-weight:400;color:var(--ink);letter-spacing:.08em}
+.pathlist .prow .pv{margin-left:auto;color:var(--gold);font-size:13.5px}
+.pathlist .prow .pl{font-size:12px;color:var(--muted)}
+.sect-lead{font-size:13.5px;color:var(--ink2);line-height:1.95;margin:12px 0 2px;letter-spacing:.02em}
+.sect-lead b{color:var(--red);font-weight:400}
 
 .barwrap{margin-top:6px}
 .brow{display:flex;align-items:center;gap:12px;margin:12px 0}
@@ -126,6 +134,8 @@ h3.sec .r{font-size:10.5px;letter-spacing:.26em;color:var(--muted)}
 .brow .bv{width:44px;text-align:right;font-size:13px;color:var(--muted);flex:none}
 .brow.top .bn{color:var(--ink)}
 .brow.top .bv{color:var(--gold)}
+.brow.weak .bn{color:var(--muted)}
+.brow.weak .btrack i{background:var(--muted);opacity:.55}
 
 .foot{margin-top:40px;text-align:center;font-size:11.5px;color:var(--muted);line-height:2;letter-spacing:.06em}
 .foot b{display:block;color:var(--ink2);font-weight:400;letter-spacing:.12em;margin-top:4px}
@@ -205,12 +215,24 @@ h3.sec .r{font-size:10.5px;letter-spacing:.26em;color:var(--muted)}
     <h3 class="sec"><span class="l">修道解析</span><span class="r">HOW YOU CULTIVATE</span></h3>
     <div class="box" id="r-how"></div>
 
-    <h3 class="sec"><span class="l">道途 · 死对头</span><span class="r">PATH &amp; RIVAL</span></h3>
+    <h3 class="sec"><span class="l">适配的道途</span><span class="r">YOUR PATH</span></h3>
     <div class="pathcard" id="p-best"></div>
-    <div class="pathcard" id="p-nem"></div>
+    <div class="pathlist" id="p-alt"></div>
 
-    <h3 class="sec"><span class="l">标签倾向</span><span class="r">RELATIVE SCALE</span></h3>
-    <div class="box" style="padding:8px 18px 16px"><div class="barwrap" id="bars"></div></div>
+    <h3 class="sec"><span class="l">你的天赋</span><span class="r">YOUR GIFT</span></h3>
+    <div class="box" style="padding:6px 18px 14px">
+      <p class="sect-lead" id="gift-lead"></p>
+      <div class="barwrap" id="bars-gift"></div>
+    </div>
+
+    <h3 class="sec"><span class="l">你的弱点</span><span class="r">YOUR WEAKNESS</span></h3>
+    <div class="box" style="padding:6px 18px 14px">
+      <p class="sect-lead" id="weak-lead"></p>
+      <div class="barwrap" id="bars-weak"></div>
+    </div>
+
+    <h3 class="sec"><span class="l">死对头</span><span class="r">NEMESIS</span></h3>
+    <div class="pathcard" id="p-nem"></div>
 
     <div class="foot">问道 · 修道类型测试<b>sow0on.github.io/dao</b></div>
     <div class="acts">
@@ -221,7 +243,7 @@ h3.sec .r{font-size:10.5px;letter-spacing:.26em;color:var(--muted)}
 </div>
 <div class="toast" id="toast"></div>
 <script>
-const D = {"meta":{"brand":"问道","title":"修道类型测试 · 你会走哪一条道","h1":"你会走哪一条道","sub":"20 题，测出你的修仙世界观。","time":"20 题 · 约 3–4 分钟","aboutTitle":"关于这个测试","about":["这是一个虚构的修仙世界观测试：用十个「底色」（杀伐、洒脱、孤僻、敬畏、守序、机敏、耐性、共情、野心、欲望）拼出你在修真界里的位置，再落到十七门里的一门、八条道途里的一条。","结果里的门派、道途、死对头都是编的，匹配度也不是评分，只是「你和这一门的写法有多像」。同一个人隔一段时间再测，答案往往会变——那说明你最近的样子变了。","娱乐向虚构结果，仅供一笑，不构成任何自我诊断，也不建议拿去指导现实里的人生选择。"]},"traits":[{"k":"sha","n":"杀伐","d":"下手不软，也不太会在事后反复"},{"k":"sa","n":"洒脱","d":"不太被「应该」绑住，随时能抽身"},{"k":"gu","n":"孤僻","d":"需要大量独处，人多了会耗"},{"k":"jw","n":"敬畏","d":"对天地和未知还存着敬意"},{"k":"sx","n":"守序","d":"需要规则，也愿意守规则"},{"k":"jm","n":"机敏","d":"反应快，习惯先算一遍"},{"k":"nx","n":"耐性","d":"能熬，慢也熬得住"},{"k":"gq","n":"共情","d":"能接住别人的情绪，也容易被牵动"},{"k":"yx","n":"野心","d":"不甘心只待在一个小位置"},{"k":"yw","n":"欲望","d":"想要的东西很具体，也不太掩饰"}],"q":[{"q":"入门第一日，师父让你选一件东西带上山。","a":[{"t":"一把没开锋的旧剑","w":{"sha":3,"nx":2}},{"t":"一只能装很多事的木箱","w":{"sx":3,"nx":2}},{"t":"一本不知谁写的残卷","w":{"jw":3,"jm":2}},{"t":"什么都不带","w":{"sa":3,"gu":2}}]},{"q":"山下有人欺你同门。","a":[{"t":"当场还手","w":{"sha":3}},{"t":"记下名字，等合适的时机","w":{"jm":2,"yx":3}},{"t":"先问清楚缘由","w":{"gq":2,"sx":2}},{"t":"回去练功，懒得计较","w":{"gu":2,"nx":3}}]},{"q":"你闭关第三年，什么都没成。","a":[{"t":"继续坐","w":{"nx":3}},{"t":"换个法子","w":{"jm":3}},{"t":"出关走走","w":{"sa":3}},{"t":"开始怀疑这条路","w":{"jw":3}}]},{"q":"有人当众说你不如某某。","a":[{"t":"笑一下，不接话","w":{"sa":2,"sx":2}},{"t":"当场比一场","w":{"sha":3,"yx":2}},{"t":"记着，慢慢来","w":{"nx":2,"yx":3}},{"t":"回去难过很久","w":{"gq":3}}]},{"q":"你捡到一件不属于你的法宝。","a":[{"t":"上交","w":{"sx":3}},{"t":"留着，反正没人知道","w":{"yw":3}},{"t":"放回原处","w":{"jw":3}},{"t":"拿去换自己需要的","w":{"jm":2,"yx":2}}]},{"q":"同门求你替他顶一次过。","a":[{"t":"顶","w":{"gq":3}},{"t":"问他为什么不自己担","w":{"sx":3}},{"t":"顶，但让他记住","w":{"yx":2,"gq":2}},{"t":"不顶，也不解释","w":{"gu":3}}]},{"q":"你更怕哪一种结局？","a":[{"t":"一事无成","w":{"yx":3}},{"t":"被人遗忘","w":{"yw":3}},{"t":"走错路","w":{"jw":3}},{"t":"被人管着","w":{"sa":3}}]},{"q":"打坐时你最常想的是：","a":[{"t":"招式","w":{"sha":2,"jm":2}},{"t":"一个人","w":{"gq":2,"yw":2}},{"t":"以后要去哪","w":{"sa":2,"yx":2}},{"t":"什么都不想","w":{"nx":2,"gu":2}}]},{"q":"门派大比，你抽到最强的对手。","a":[{"t":"兴奋","w":{"sha":3,"yx":2}},{"t":"先看他怎么打","w":{"jm":2,"nx":2}},{"t":"输了也无所谓","w":{"sa":3}},{"t":"紧张到睡不着","w":{"gq":2,"jw":2}}]},{"q":"你要在山里建一间自己的屋子。","a":[{"t":"越高越好，能看见远处","w":{"yx":3}},{"t":"越偏越好，没人来","w":{"gu":3}},{"t":"按规矩来，该在哪在哪","w":{"sx":3}},{"t":"随便搭，能睡就行","w":{"sa":3}}]},{"q":"有人传你一门邪功。","a":[{"t":"学","w":{"yw":3,"yx":2}},{"t":"不学，但记住","w":{"jm":2,"jw":2}},{"t":"烧掉","w":{"sx":3,"jw":1}},{"t":"拿去问师父","w":{"gq":2,"sx":2}}]},{"q":"你救了的人反过来害你。","a":[{"t":"下一次还是救","w":{"gq":3}},{"t":"下一次先看清","w":{"jm":3}},{"t":"不会再救","w":{"sha":2,"gu":2}},{"t":"认了，这是自己的选择","w":{"sa":2,"nx":2}}]},{"q":"修行最苦的那几年，你靠什么撑过来？","a":[{"t":"不甘心","w":{"yx":3}},{"t":"有人在等","w":{"gq":2,"yw":2}},{"t":"习惯了","w":{"nx":3}},{"t":"随时可以走，所以留下","w":{"sa":3}}]},{"q":"你更愿意别人怎么记住你？","a":[{"t":"强者","w":{"sha":2,"yx":3}},{"t":"好人","w":{"gq":2,"sx":2}},{"t":"怪人","w":{"gu":3}},{"t":"记不住也行","w":{"sa":3}}]},{"q":"面对完全未知的东西，你：","a":[{"t":"先试","w":{"jm":2,"yw":2}},{"t":"先敬","w":{"jw":3}},{"t":"先算","w":{"sx":2,"jm":2}},{"t":"先退","w":{"gu":2,"nx":2}}]},{"q":"你和人相处久了会：","a":[{"t":"越来越放松","w":{"gq":2,"sa":2}},{"t":"越来越累","w":{"gu":2,"gq":2}},{"t":"越来越有分寸","w":{"sx":3}},{"t":"越来越想掌控","w":{"yw":2,"yx":2}}]},{"q":"如果只能留一样：","a":[{"t":"力量","w":{"sha":3}},{"t":"自由","w":{"sa":3}},{"t":"有人记得你","w":{"yw":2,"gq":2}},{"t":"一颗安静的心","w":{"nx":2,"jw":2}}]},{"q":"你在深夜最常做的事：","a":[{"t":"练功","w":{"nx":2,"sha":2}},{"t":"想事情","w":{"jm":2,"yx":2}},{"t":"发呆看天","w":{"sa":2,"jw":2}},{"t":"找人说话","w":{"gq":2,"yw":2}}]},{"q":"你的道，最后会像什么？","a":[{"t":"一把刀","w":{"sha":3}},{"t":"一条很长很长的路","w":{"nx":3}},{"t":"一阵风","w":{"sa":3}},{"t":"一间关着门的屋子","w":{"gu":3}}]},{"q":"最后一问：你为什么修仙？","a":[{"t":"想赢","w":{"yx":2,"sha":2}},{"t":"想不被管","w":{"sa":3}},{"t":"想弄明白","w":{"jw":2,"jm":2}},{"t":"想留住谁","w":{"gq":2,"yw":2}}]}],"sects":[{"id":"yao","name":"妖修 · 血脉化形","cat":"异族","pair":["sa","sha"],"slogan":"不修人道，只修本能","who":"你不太信道理，信身体的反应。想做什么先做了，理由可以事后补。","how":"你不靠经卷，靠一次次真刀真枪的试。别人在推演，你已经在场上。","cost":"本能带你走得快，也带你去不该去的地方。"},{"id":"mo","name":"魔修 · 血魔","cat":"异族","pair":["sha","yw"],"slogan":"以血换力，以力换命","who":"你要的东西写在脸上。不绕弯，也不太在乎别人怎么评价这个过程。","how":"你肯付代价，而且付得起。别人舍不得的那部分，你早就押上去了。","cost":"换得太顺手，会忘记自己原来在换什么。"},{"id":"bing","name":"冰修 · 玄冰","cat":"攻伐","pair":["gu","nx"],"slogan":"冷到极处，也是一种护","who":"你话不多，情绪也不外放。不是没有，是不肯让它出来。","how":"你把力气都收在里面，等一个必须出手的时刻。","cost":"冻久了，会分不清是冷静，还是不敢。"},{"id":"jian","name":"剑修 · 一剑破万法","cat":"攻伐","pair":["sha","jm"],"slogan":"一剑落下，万法皆破","who":"你讨厌复杂。能用一下解决的事，不想拖成十下。","how":"你把所有力气压在一个点上，不求全，只求透。","cost":"剑越利，人越薄。"},{"id":"zhe","name":"时间道 · 宙光","cat":"异途","pair":["jw","sa"],"slogan":"看得到开始，也看得到结束","who":"你显得冷淡，其实只是提前看见了结局。","how":"你能等，也能忍，因为你知道很多事只是还没到。","cost":"有时候会不敢往前走。"},{"id":"kong","name":"空间道 · 虚空","cat":"异途","pair":["sa","jm"],"slogan":"一步千里，无处不可去","who":"你不喜欢被框住，物理的距离对你不算数。","how":"你灵活、跳脱，随时能抽身。","cost":"你很少真正停留。"},{"id":"yin","name":"音修 · 琴音","cat":"异途","pair":["gq","sx"],"slogan":"一曲未终，人已失神","who":"你敏感，擅长用情绪做事。","how":"你的攻击不带血，但很难复原。你希望被听懂，也希望被害怕。","cost":"会被别人的事拖住。"},{"id":"fa","name":"法修 · 五行全才","cat":"术法","pair":["nx","sx"],"slogan":"五行皆通，样样能用","who":"你学得杂，也学得全，遇事总能掏出对应的那一手。","how":"你不极端，也不偏科，靠的是覆盖面。","cost":"什么都会，什么都不够狠。"},{"id":"zhen","name":"阵修 · 困杀阵","cat":"术法","pair":["jm","sx"],"slogan":"先把局布好，再请你进来","who":"你不喜欢硬碰，喜欢让事情按你预想的顺序发生。","how":"你下的是慢棋，等到对方发现，已经没有出口。","cost":"局布得太久，人会变得不敢下场。"},{"id":"chan","name":"佛修 · 禅定舍利","cat":"佛门","pair":["jw","nx"],"slogan":"不争不辩，坐到最后","who":"你不太争，也不太解释，时间站在你这边。","how":"你不靠快，靠不被摇动。","cost":"坐得太久，会错过该起身的时候。"},{"id":"yuan","name":"佛修 · 愿力金身","cat":"佛门","pair":["gq","jw"],"slogan":"你替谁担过，就替谁扛着","who":"你身上总背着别人的事，而且不觉得那是负担。","how":"你的力量来自「不能倒下」，不是来自想赢。","cost":"有一天你倒下，会发现没人替你扛。"},{"id":"dan","name":"丹修 · 内丹养神","cat":"丹道","pair":["nx","gq"],"slogan":"慢慢炼，总会成","who":"你不急，也不太信速成。","how":"你把日子过成火候，一点点把东西炼出来。","cost":"慢有慢的代价，有些门关了就不再开。"},{"id":"huo","name":"火修 · 焚天","cat":"攻伐","pair":["sha","yx"],"slogan":"烧完了，才轮到讲道理","who":"你脾气不算好，但很少事后后悔。","how":"你一旦决定，就把退路一起烧掉。","cost":"烧得太干净，连自己也没地方站。"},{"id":"ti","name":"体修 · 肉身成圣","cat":"攻伐","pair":["nx","yx"],"slogan":"不借外力，只借自己","who":"你信自己的身体胜过信任何法宝。","how":"你靠一遍一遍的重复，把不可能变成日常。","cost":"你会把「忍」当成唯一解法。"},{"id":"meng","name":"梦修 · 造梦","cat":"异途","pair":["jm","yw"],"slogan":"你想要什么，我先给你看见","who":"你懂人想要什么，也懂怎么给。","how":"你不硬来，你让人自己走进来。","cost":"梦做久了，会分不清哪边是真的。"},{"id":"gui","name":"鬼修 · 借命","cat":"异族","pair":["gu","yw"],"slogan":"借来的命，也是命","who":"你不介意用别人不愿用的办法。","how":"你在边缘上走，别人不敢碰的地方你能碰。","cost":"借来的东西，总要还。"},{"id":"lei","name":"雷修 · 天罚","cat":"攻伐","pair":["sha","sx"],"slogan":"该落的时候，一定会落","who":"你认死理，认定的对错不太改。","how":"你出手快，也不留余地。","cost":"你判得越准，越不肯原谅。"}],"paths":[{"id":"sha","name":"杀道","line":"以杀止杀，杀伐证道","desc":"你相信有些东西只能靠杀来解决。你不嗜血，但你手不软。","w":{"sha":4,"yx":2,"yw":1,"gu":1}},{"id":"jian","name":"剑道","line":"一剑落下，万法皆破","desc":"你把一切都压进那一剑里，不擅长解释，也懒得解释。","w":{"sha":3,"jm":2,"nx":2,"sx":1}},{"id":"xiao","name":"逍遥道","line":"我不玩了，也是一种道","desc":"你受不了被谁管，也受不了被什么绑。你的道是「我不玩了」。","w":{"sa":4,"gu":1,"jm":1}},{"id":"fo","name":"佛道","line":"不争不辩，坐到最后","desc":"你不靠快，靠不被摇动。时间站在你这边。","w":{"jw":3,"nx":2,"gq":2,"sx":1}},{"id":"mo","name":"魔道","line":"代价我付，路我自己走","desc":"你从不假装不想要。你要的东西，你自己去换。","w":{"yw":4,"yx":2,"sha":1}},{"id":"dan","name":"丹道","line":"火候到了，自然成","desc":"你信积累，不信奇迹。慢，是你主动选的慢。","w":{"nx":4,"gq":2,"sx":1}},{"id":"zhen","name":"阵道","line":"局布好了，胜负已定","desc":"你赢在开打之前。别人看见的是招式，你看见的是顺序。","w":{"jm":2,"sx":4,"nx":1}},{"id":"tian","name":"天道","line":"看得远，也认得住","desc":"你把规矩放在自己前面，也不觉得委屈。","w":{"jw":4,"sx":2,"nx":1,"gq":1}}],"default":{"sha":"jian","sa":"kong","gu":"bing","jw":"zhe","sx":"fa","jm":"zhen","nx":"dan","gq":"yin","yx":"huo","yw":"mo"},"note":"娱乐向虚构结果 · 仅供一笑，不构成任何自我诊断"};
+const D = {"meta":{"brand":"问道","title":"修道类型测试 · 你会走哪一条道","h1":"你会走哪一条道","sub":"20 题，测出你的修仙世界观。","time":"20 题 · 约 3–4 分钟","aboutTitle":"关于这个测试","about":["这是一个虚构的修仙世界观测试：用十个「底色」（杀伐、洒脱、孤僻、敬畏、守序、机敏、耐性、共情、野心、欲望）拼出你在修真界里的位置，再落到十七门里的一门、八条道途里的一条。","结果里的门派、道途、死对头都是编的，匹配度也不是评分，只是「你和这一门的写法有多像」。同一个人隔一段时间再测，答案往往会变——那说明你最近的样子变了。","娱乐向虚构结果，仅供一笑，不构成任何自我诊断，也不建议拿去指导现实里的人生选择。"]},"traits":[{"k":"sha","n":"杀伐","d":"下手不软，也不太会在事后反复","w":"心会变硬，软不下来"},{"k":"sa","n":"洒脱","d":"不太被「应该」绑住，随时能抽身","w":"该认真的时候容易飘，留不住人"},{"k":"gu","n":"孤僻","d":"需要大量独处，人多了会耗","w":"人一多就想撤，机会也一起撤了"},{"k":"jw","n":"敬畏","d":"对天地和未知还存着敬意","w":"有时候会不敢往前走"},{"k":"sx","n":"守序","d":"需要规则，也愿意守规则","w":"被规矩绑住时，你会自己再加一条"},{"k":"jm","n":"机敏","d":"反应快，习惯先算一遍","w":"算得太快，反而没耐心等结果"},{"k":"nx","n":"耐性","d":"能熬，慢也熬得住","w":"熬得住，也容易把事熬死"},{"k":"gq","n":"共情","d":"能接住别人的情绪，也容易被牵动","w":"替别人疼完，自己扛着"},{"k":"yx","n":"野心","d":"不甘心只待在一个小位置","w":"不甘心，就很难真正满意"},{"k":"yw","n":"欲望","d":"想要的东西很具体，也不太掩饰","w":"想要得太具体，容易被它牵着走"}],"q":[{"q":"入门第一日，师父让你选一件东西带上山。","a":[{"t":"一把没开锋的旧剑","w":{"sha":3,"nx":2}},{"t":"一只能装很多事的木箱","w":{"sx":3,"nx":2}},{"t":"一本不知谁写的残卷","w":{"jw":3,"jm":2}},{"t":"什么都不带","w":{"sa":3,"gu":2}}]},{"q":"山下有人欺你同门。","a":[{"t":"当场还手","w":{"sha":3}},{"t":"记下名字，等合适的时机","w":{"jm":2,"yx":3}},{"t":"先问清楚缘由","w":{"gq":2,"sx":2}},{"t":"回去练功，懒得计较","w":{"gu":2,"nx":3}}]},{"q":"你闭关第三年，什么都没成。","a":[{"t":"继续坐","w":{"nx":3}},{"t":"换个法子","w":{"jm":3}},{"t":"出关走走","w":{"sa":3}},{"t":"开始怀疑这条路","w":{"jw":3}}]},{"q":"有人当众说你不如某某。","a":[{"t":"笑一下，不接话","w":{"sa":2,"sx":2}},{"t":"当场比一场","w":{"sha":3,"yx":2}},{"t":"记着，慢慢来","w":{"nx":2,"yx":3}},{"t":"回去难过很久","w":{"gq":3}}]},{"q":"你捡到一件不属于你的法宝。","a":[{"t":"上交","w":{"sx":3}},{"t":"留着，反正没人知道","w":{"yw":3}},{"t":"放回原处","w":{"jw":3}},{"t":"拿去换自己需要的","w":{"jm":2,"yx":2}}]},{"q":"同门求你替他顶一次过。","a":[{"t":"顶","w":{"gq":3}},{"t":"问他为什么不自己担","w":{"sx":3}},{"t":"顶，但让他记住","w":{"yx":2,"gq":2}},{"t":"不顶，也不解释","w":{"gu":3}}]},{"q":"你更怕哪一种结局？","a":[{"t":"一事无成","w":{"yx":3}},{"t":"被人遗忘","w":{"yw":3}},{"t":"走错路","w":{"jw":3}},{"t":"被人管着","w":{"sa":3}}]},{"q":"打坐时你最常想的是：","a":[{"t":"招式","w":{"sha":2,"jm":2}},{"t":"一个人","w":{"gq":2,"yw":2}},{"t":"以后要去哪","w":{"sa":2,"yx":2}},{"t":"什么都不想","w":{"nx":2,"gu":2}}]},{"q":"门派大比，你抽到最强的对手。","a":[{"t":"兴奋","w":{"sha":3,"yx":2}},{"t":"先看他怎么打","w":{"jm":2,"nx":2}},{"t":"输了也无所谓","w":{"sa":3}},{"t":"紧张到睡不着","w":{"gq":2,"jw":2}}]},{"q":"你要在山里建一间自己的屋子。","a":[{"t":"越高越好，能看见远处","w":{"yx":3}},{"t":"越偏越好，没人来","w":{"gu":3}},{"t":"按规矩来，该在哪在哪","w":{"sx":3}},{"t":"随便搭，能睡就行","w":{"sa":3}}]},{"q":"有人传你一门邪功。","a":[{"t":"学","w":{"yw":3,"yx":2}},{"t":"不学，但记住","w":{"jm":2,"jw":2}},{"t":"烧掉","w":{"sx":3,"jw":1}},{"t":"拿去问师父","w":{"gq":2,"sx":2}}]},{"q":"你救了的人反过来害你。","a":[{"t":"下一次还是救","w":{"gq":3}},{"t":"下一次先看清","w":{"jm":3}},{"t":"不会再救","w":{"sha":2,"gu":2}},{"t":"认了，这是自己的选择","w":{"sa":2,"nx":2}}]},{"q":"修行最苦的那几年，你靠什么撑过来？","a":[{"t":"不甘心","w":{"yx":3}},{"t":"有人在等","w":{"gq":2,"yw":2}},{"t":"习惯了","w":{"nx":3}},{"t":"随时可以走，所以留下","w":{"sa":3}}]},{"q":"你更愿意别人怎么记住你？","a":[{"t":"强者","w":{"sha":2,"yx":3}},{"t":"好人","w":{"gq":2,"sx":2}},{"t":"怪人","w":{"gu":3}},{"t":"记不住也行","w":{"sa":3}}]},{"q":"面对完全未知的东西，你：","a":[{"t":"先试","w":{"jm":2,"yw":2}},{"t":"先敬","w":{"jw":3}},{"t":"先算","w":{"sx":2,"jm":2}},{"t":"先退","w":{"gu":2,"nx":2}}]},{"q":"你和人相处久了会：","a":[{"t":"越来越放松","w":{"gq":2,"sa":2}},{"t":"越来越累","w":{"gu":2,"gq":2}},{"t":"越来越有分寸","w":{"sx":3}},{"t":"越来越想掌控","w":{"yw":2,"yx":2}}]},{"q":"如果只能留一样：","a":[{"t":"力量","w":{"sha":3}},{"t":"自由","w":{"sa":3}},{"t":"有人记得你","w":{"yw":2,"gq":2}},{"t":"一颗安静的心","w":{"nx":2,"jw":2}}]},{"q":"你在深夜最常做的事：","a":[{"t":"练功","w":{"nx":2,"sha":2}},{"t":"想事情","w":{"jm":2,"yx":2}},{"t":"发呆看天","w":{"sa":2,"jw":2}},{"t":"找人说话","w":{"gq":2,"yw":2}}]},{"q":"你的道，最后会像什么？","a":[{"t":"一把刀","w":{"sha":3}},{"t":"一条很长很长的路","w":{"nx":3}},{"t":"一阵风","w":{"sa":3}},{"t":"一间关着门的屋子","w":{"gu":3}}]},{"q":"最后一问：你为什么修仙？","a":[{"t":"想赢","w":{"yx":2,"sha":2}},{"t":"想不被管","w":{"sa":3}},{"t":"想弄明白","w":{"jw":2,"jm":2}},{"t":"想留住谁","w":{"gq":2,"yw":2}}]}],"sects":[{"id":"yao","name":"妖修 · 血脉化形","cat":"异族","pair":["sa","sha"],"slogan":"不修人道，只修本能","who":"你不太信道理，信身体的反应。想做什么先做了，理由可以事后补。","how":"你不靠经卷，靠一次次真刀真枪的试。别人在推演，你已经在场上。","cost":"本能带你走得快，也带你去不该去的地方。"},{"id":"mo","name":"魔修 · 血魔","cat":"异族","pair":["sha","yw"],"slogan":"以血换力，以力换命","who":"你要的东西写在脸上。不绕弯，也不太在乎别人怎么评价这个过程。","how":"你肯付代价，而且付得起。别人舍不得的那部分，你早就押上去了。","cost":"换得太顺手，会忘记自己原来在换什么。"},{"id":"bing","name":"冰修 · 玄冰","cat":"攻伐","pair":["gu","nx"],"slogan":"冷到极处，也是一种护","who":"你话不多，情绪也不外放。不是没有，是不肯让它出来。","how":"你把力气都收在里面，等一个必须出手的时刻。","cost":"冻久了，会分不清是冷静，还是不敢。"},{"id":"jian","name":"剑修 · 一剑破万法","cat":"攻伐","pair":["sha","jm"],"slogan":"一剑落下，万法皆破","who":"你讨厌复杂。能用一下解决的事，不想拖成十下。","how":"你把所有力气压在一个点上，不求全，只求透。","cost":"剑越利，人越薄。"},{"id":"zhe","name":"时间道 · 宙光","cat":"异途","pair":["jw","sa"],"slogan":"看得到开始，也看得到结束","who":"你显得冷淡，其实只是提前看见了结局。","how":"你能等，也能忍，因为你知道很多事只是还没到。","cost":"有时候会不敢往前走。"},{"id":"kong","name":"空间道 · 虚空","cat":"异途","pair":["sa","jm"],"slogan":"一步千里，无处不可去","who":"你不喜欢被框住，物理的距离对你不算数。","how":"你灵活、跳脱，随时能抽身。","cost":"你很少真正停留。"},{"id":"yin","name":"音修 · 琴音","cat":"异途","pair":["gq","sx"],"slogan":"一曲未终，人已失神","who":"你敏感，擅长用情绪做事。","how":"你的攻击不带血，但很难复原。你希望被听懂，也希望被害怕。","cost":"会被别人的事拖住。"},{"id":"fa","name":"法修 · 五行全才","cat":"术法","pair":["nx","sx"],"slogan":"五行皆通，样样能用","who":"你学得杂，也学得全，遇事总能掏出对应的那一手。","how":"你不极端，也不偏科，靠的是覆盖面。","cost":"什么都会，什么都不够狠。"},{"id":"zhen","name":"阵修 · 困杀阵","cat":"术法","pair":["jm","sx"],"slogan":"先把局布好，再请你进来","who":"你不喜欢硬碰，喜欢让事情按你预想的顺序发生。","how":"你下的是慢棋，等到对方发现，已经没有出口。","cost":"局布得太久，人会变得不敢下场。"},{"id":"chan","name":"佛修 · 禅定舍利","cat":"佛门","pair":["jw","nx"],"slogan":"不争不辩，坐到最后","who":"你不太争，也不太解释，时间站在你这边。","how":"你不靠快，靠不被摇动。","cost":"坐得太久，会错过该起身的时候。"},{"id":"yuan","name":"佛修 · 愿力金身","cat":"佛门","pair":["gq","jw"],"slogan":"你替谁担过，就替谁扛着","who":"你身上总背着别人的事，而且不觉得那是负担。","how":"你的力量来自「不能倒下」，不是来自想赢。","cost":"有一天你倒下，会发现没人替你扛。"},{"id":"dan","name":"丹修 · 内丹养神","cat":"丹道","pair":["nx","gq"],"slogan":"慢慢炼，总会成","who":"你不急，也不太信速成。","how":"你把日子过成火候，一点点把东西炼出来。","cost":"慢有慢的代价，有些门关了就不再开。"},{"id":"huo","name":"火修 · 焚天","cat":"攻伐","pair":["sha","yx"],"slogan":"烧完了，才轮到讲道理","who":"你脾气不算好，但很少事后后悔。","how":"你一旦决定，就把退路一起烧掉。","cost":"烧得太干净，连自己也没地方站。"},{"id":"ti","name":"体修 · 肉身成圣","cat":"攻伐","pair":["nx","yx"],"slogan":"不借外力，只借自己","who":"你信自己的身体胜过信任何法宝。","how":"你靠一遍一遍的重复，把不可能变成日常。","cost":"你会把「忍」当成唯一解法。"},{"id":"meng","name":"梦修 · 造梦","cat":"异途","pair":["jm","yw"],"slogan":"你想要什么，我先给你看见","who":"你懂人想要什么，也懂怎么给。","how":"你不硬来，你让人自己走进来。","cost":"梦做久了，会分不清哪边是真的。"},{"id":"gui","name":"鬼修 · 借命","cat":"异族","pair":["gu","yw"],"slogan":"借来的命，也是命","who":"你不介意用别人不愿用的办法。","how":"你在边缘上走，别人不敢碰的地方你能碰。","cost":"借来的东西，总要还。"},{"id":"lei","name":"雷修 · 天罚","cat":"攻伐","pair":["sha","sx"],"slogan":"该落的时候，一定会落","who":"你认死理，认定的对错不太改。","how":"你出手快，也不留余地。","cost":"你判得越准，越不肯原谅。"}],"paths":[{"id":"sha","name":"杀道","line":"以杀止杀，杀伐证道","desc":"你相信有些东西只能靠杀来解决。你不嗜血，但你手不软。","w":{"sha":4,"yx":2,"yw":1,"gu":1}},{"id":"jian","name":"剑道","line":"一剑落下，万法皆破","desc":"你把一切都压进那一剑里，不擅长解释，也懒得解释。","w":{"sha":3,"jm":2,"nx":2,"sx":1}},{"id":"xiao","name":"逍遥道","line":"我不玩了，也是一种道","desc":"你受不了被谁管，也受不了被什么绑。你的道是「我不玩了」。","w":{"sa":4,"gu":1,"jm":1}},{"id":"fo","name":"佛道","line":"不争不辩，坐到最后","desc":"你不靠快，靠不被摇动。时间站在你这边。","w":{"jw":3,"nx":2,"gq":2,"sx":1}},{"id":"mo","name":"魔道","line":"代价我付，路我自己走","desc":"你从不假装不想要。你要的东西，你自己去换。","w":{"yw":4,"yx":2,"sha":1}},{"id":"dan","name":"丹道","line":"火候到了，自然成","desc":"你信积累，不信奇迹。慢，是你主动选的慢。","w":{"nx":4,"gq":2,"sx":1}},{"id":"zhen","name":"阵道","line":"局布好了，胜负已定","desc":"你赢在开打之前。别人看见的是招式，你看见的是顺序。","w":{"jm":2,"sx":4,"nx":1}},{"id":"tian","name":"天道","line":"看得远，也认得住","desc":"你把规矩放在自己前面，也不觉得委屈。","w":{"jw":4,"sx":2,"nx":1,"gq":1}}],"default":{"sha":"jian","sa":"kong","gu":"bing","jw":"zhe","sx":"fa","jm":"zhen","nx":"dan","gq":"yin","yx":"huo","yw":"mo"},"note":"娱乐向虚构结果 · 仅供一笑，不构成任何自我诊断"};
 const $ = s => document.querySelector(s);
 const state = { i: 0, ans: [] };
 const SCREENS = ['cover','quiz','result'];
@@ -320,6 +342,8 @@ function renderResult(v){
   D.traits.forEach(t=>tName[t.k] = t.n);
   const tDesc = {};
   D.traits.forEach(t=>tDesc[t.k] = t.d);
+  const tWk = {};
+  D.traits.forEach(t=>tWk[t.k] = t.w || '');
 
   $('#r-cat').innerHTML = '大类<em>·</em>' + main.cat;
   $('#r-name').textContent = main.name;
@@ -336,32 +360,46 @@ function renderResult(v){
 
   const pth = D.paths.map(p=>({...p, sc: pathScore(rel,p)})).sort((a,b)=>b.sc-a.sc);
   const best = pth[0];
+  const pct = n => Math.max(58, Math.round(n));
   const how = [
     main.how,
     `路数是「${sorted.slice(0,3).map(k=>tName[k]).join('、')}」。代价是：${main.cost}`,
-    `你最适合的道途是${best.name}（${Math.max(58, Math.round(best.sc))}%）——${best.desc}`
+    `你缺的那一层是「${sorted.slice(-2).map(k=>tName[k]).join('、')}」——补不上就别硬补，绕过去更快。`
   ];
   $('#r-how').innerHTML = how.map(t=>`<p>${t}</p>`).join('');
 
-  /* 道途 */
+  /* 适配的道途 */
   $('#p-best').innerHTML = `
     <div class="lab">MOST FITTING PATH · 最适配道途</div>
-    <div class="row"><span class="nm">${best.name}</span><span class="vv">${Math.max(58, Math.round(best.sc))}%</span></div>
+    <div class="row"><span class="nm">${best.name}</span><span class="vv">${pct(best.sc)}%</span></div>
     <div class="ln">${best.line}</div>
     <div class="tx">${best.desc}</div>`;
+  $('#p-alt').innerHTML = '<div class="plab">次选 · NEXT</div>' + pth.slice(1,3).map(p=>
+    `<div class="prow"><b>${p.name}</b><span class="pl">${p.line}</span><span class="pv">${pct(p.sc)}%</span></div>`
+  ).join('');
+
+  /* 天赋 */
+  const gift = sorted.slice(0,3);
+  const weak = sorted.slice(-3);
+  $('#gift-lead').innerHTML = `你身上最硬的三样是「${gift.map(k=>tName[k]).join('、')}」。说人话就是：${gift.map(k=>tDesc[k]).join('；')}。`;
+  $('#bars-gift').innerHTML = gift.map((k,i)=>
+    `<div class="brow ${i===0?'top':''}"><span class="bn">${tName[k]}</span><span class="btrack"><i style="width:${rel[k]}%"></i></span><span class="bv">${rel[k]}%</span></div>`
+  ).join('');
+
+  /* 弱点 */
+  $('#weak-lead').innerHTML = `这三样你一直没长出来：「${weak.map(k=>tName[k]).join('、')}」。${weak.map(k=>tWk[k]).join('；')}。`;
+  $('#bars-weak').innerHTML = weak.map(k=>
+    `<div class="brow weak"><span class="bn">${tName[k]}</span><span class="btrack"><i style="width:${rel[k]}%"></i></span><span class="bv">${rel[k]}%</span></div>`
+  ).join('');
+
   const nv = nemesis.pair;
   $('#p-nem').innerHTML = `
     <div class="lab">NEMESIS · 死对头</div>
     <div class="row"><span class="nm">${nemesis.name}</span><span class="vv">不合拍</span></div>
     <div class="ln">${nemesis.slogan}</div>
-    <div class="tx">它靠的是「${nv.map(k=>tName[k]).join('、')}」，和你身上的「${sorted.slice(0,2).map(k=>tName[k]).join('、')}」几乎反着长。真凑在一起，只会互相消耗。</div>`;
+    <div class="tx">它靠的是「${nv.map(k=>tName[k]).join('、')}」，正好压在你最缺的那几样上；你靠的是「${sorted.slice(0,2).map(k=>tName[k]).join('、')}」。真凑在一起，只会互相消耗。</div>`;
 
-  /* 标签倾向 */
-  $('#bars').innerHTML = sorted.slice(0,3).map((k,i)=>
-    `<div class="brow ${i===0?'top':''}"><span class="bn">${tName[k]}</span><span class="btrack"><i style="width:${rel[k]}%"></i></span><span class="bv">${rel[k]}%</span></div>`
-  ).join('');
-
-  state.result = {main, best, matchPct};
+  state.result = {main, best, matchPct, gift, weak};
   show('result');
 }
 
@@ -369,7 +407,13 @@ function renderResult(v){
 $('#again').addEventListener('click', ()=>{ state.i=0; state.ans=[]; show('cover'); });
 $('#copy').addEventListener('click', ()=>{
   const r = state.result;
-  const txt = `我的修道类型：${r.main.name}（${r.main.cat} · 匹配度 ${r.matchPct}%）\n最适配道途：${r.best.name}\n你也来问道：https://sow0on.github.io/dao/`;
+  const tN = {};
+  D.traits.forEach(t=>tN[t.k] = t.n);
+  const txt = `我的修道类型：${r.main.name}（${r.main.cat} · 匹配度 ${r.matchPct}%）\n` +
+    `适配道途：${r.best.name}\n` +
+    `天赋：${r.gift.map(k=>tN[k]).join('、')}\n` +
+    `弱点：${r.weak.map(k=>tN[k]).join('、')}\n` +
+    `你也来问道：https://sow0on.github.io/dao/`;
   const done = ()=>toast('已复制');
   if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done)); }
   else fallbackCopy(txt, done);
