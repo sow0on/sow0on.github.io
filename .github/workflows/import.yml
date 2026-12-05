@@ -18,13 +18,22 @@ jobs:
         run: |
           set -e
           mkdir -p patho attachment lovei loveage dao breakup
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/RkJ59b91Qt" -o patho/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/2gPrSB5tKL" -o attachment/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/0h4IE1I2a6" -o lovei/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/ZknElwB4Rm" -o loveage/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/WBk38nUNVG" -o dao/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/62y4T4LwOe" -o breakup/index.html
-          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/RaJ3wmHB12" -o index.html
+          get() {
+            for i in 1 2 3 4 5; do
+              if curl -fsSL --max-time 90 --retry 2 --retry-delay 3 \
+                -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" \
+                "$1" -o "$2"; then echo "got $2"; return 0; fi
+              echo "retry $i for $2"; sleep 5
+            done
+            echo "FAILED $2"; return 1
+          }
+          get "https://aka.doubaocdn.com/s/RkJ59b91Qt" patho/index.html
+          get "https://aka.doubaocdn.com/s/2gPrSB5tKL" attachment/index.html
+          get "https://aka.doubaocdn.com/s/0h4IE1I2a6" lovei/index.html
+          get "https://aka.doubaocdn.com/s/ZknElwB4Rm" loveage/index.html
+          get "https://aka.doubaocdn.com/s/WBk38nUNVG" dao/index.html
+          get "https://aka.doubaocdn.com/s/62y4T4LwOe" breakup/index.html
+          get "https://aka.doubaocdn.com/s/RaJ3wmHB12" index.html
           ls -l patho/index.html attachment/index.html lovei/index.html loveage/index.html dao/index.html breakup/index.html index.html
           grep -q "一 句 总 结" lovei/index.html && echo "lovei ok"
           grep -q "恋爱年龄差" loveage/index.html && echo "loveage ok"
