@@ -1,3 +1,338 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>分手原因测试｜你最有可能因为什么分开</title>
+<meta name="description" content="20 道情境题，测出你在关系里最容易反复踩到的那个点：十维评估、维度排序与逐项解读。娱乐向自评。">
+<style>
+:root{
+  --bg:#f4f8fd; --bg2:#e9f1fb; --card:#ffffff; --ink:#1f2937; --ink2:#5a6675;
+  --muted:#94a3b8; --pink:#e8456b; --blue:#5b8fc9; --line:#e4ecf6;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:linear-gradient(180deg,#f7fbff 0%,#eaf2fc 55%,#f5f8fc 100%);
+  color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 60px}
+.screen{display:none}
+.screen.show{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.still .screen.show{animation:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px;
+  font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.top b{color:var(--ink2);font-weight:500}
+
+/* 封面 */
+.cover-card{background:linear-gradient(180deg,#ffffff,#f8fbff);border-radius:26px;
+  box-shadow:0 18px 44px rgba(91,143,201,.12);padding:30px 24px 26px;margin-top:6px;text-align:center}
+.badge{display:inline-block;font-size:11px;letter-spacing:.2em;color:var(--pink);background:#fdeef2;
+  border-radius:999px;padding:6px 14px}
+h1{font-size:30px;line-height:1.45;font-weight:800;letter-spacing:-.5px;margin-top:16px}
+h1 em{font-style:normal;color:var(--pink)}
+.lead{font-size:13.5px;color:var(--ink2);line-height:1.95;margin-top:12px}
+.cta{width:100%;margin-top:22px;height:52px;border:0;border-radius:14px;color:#fff;font-size:16px;
+  font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#f2688a,#e8456b);
+  box-shadow:0 12px 24px rgba(232,69,107,.26)}
+.cta:active{transform:translateY(1px)}
+.meta{font-size:12px;color:var(--muted);margin-top:11px;letter-spacing:.04em}
+.about{margin-top:22px;background:#fff;border-radius:20px;padding:20px 20px 6px;
+  box-shadow:0 10px 26px rgba(91,143,201,.08)}
+.about h2{font-size:14px;color:var(--ink2);letter-spacing:.08em;margin-bottom:10px}
+.about p{font-size:13px;color:var(--ink2);line-height:1.95;margin-bottom:12px}
+.about p.fine{color:var(--muted);font-size:12px}
+
+/* 答题 */
+.qhead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:4px}
+.prog{height:4px;background:#e3ecf7;border-radius:99px;margin:10px 0 26px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f6a8bb,#e8456b);transition:width .3s ease}
+.qtext{font-size:23px;line-height:1.55;font-weight:700;letter-spacing:-.2px;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:16px 16px;font-size:15px;color:var(--ink);line-height:1.5;
+  box-shadow:0 6px 16px rgba(91,143,201,.06);transition:.16s}
+.opt .glyph{width:28px;height:28px;flex:none;border-radius:50%;background:#f1f6fd;color:var(--blue);
+  font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.opt.picked{background:#fdeef2;border-color:#f6c2ce}
+.opt.picked .glyph{background:var(--pink);color:#fff}
+.backlink{margin-top:22px;background:none;border:0;color:var(--muted);font-size:13px;padding:8px 0}
+
+/* 结果 */
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--muted);text-align:center;margin-top:6px}
+.core{background:#fff;border-radius:24px;padding:24px 22px;margin-top:14px;
+  box-shadow:0 16px 38px rgba(91,143,201,.12)}
+.core .lb{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.core h2{font-size:34px;color:var(--pink);font-weight:800;letter-spacing:-.6px;margin:8px 0 10px}
+.core p{font-size:13.5px;color:var(--ink2);line-height:1.95}
+.core .hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8}
+
+.card{background:#fff;border-radius:22px;padding:20px 18px;margin-top:14px;
+  box-shadow:0 10px 28px rgba(91,143,201,.09)}
+.card h3{font-size:15px;font-weight:800;letter-spacing:.02em}
+.card .note{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:6px}
+.radar{display:flex;justify-content:center;margin-top:6px}
+
+.rows{margin-top:12px}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0}
+.row .idx{width:20px;height:20px;flex:none;border-radius:50%;color:#fff;font-size:10.5px;
+  display:flex;align-items:center;justify-content:center;font-weight:700}
+.row .nm{width:74px;flex:none;font-size:13px;color:var(--ink2)}
+.row .tr{flex:1;height:9px;background:#eef3fa;border-radius:99px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:99px}
+.row .vv{width:32px;text-align:right;font-size:12.5px;color:var(--ink2)}
+
+.dim{border-top:1px solid var(--line);padding:16px 0 4px}
+.dim:first-of-type{border-top:0}
+.dim .h{display:flex;align-items:center;gap:8px}
+.dim .h b{font-size:15px}
+.dim .lv{font-size:11px;padding:3px 8px;border-radius:999px}
+.dim .h .sc{margin-left:auto;font-size:15px;color:var(--pink);font-weight:700}
+.dim p{font-size:12.5px;color:var(--ink2);line-height:1.9;margin-top:7px}
+.lv.hi{background:#fdeef2;color:var(--pink)}
+.lv.mid{background:#eef4fb;color:var(--blue)}
+.lv.lo{background:#eef7f2;color:#3f9a72}
+
+.tips{background:#fff;border-radius:22px;padding:20px;margin-top:14px;box-shadow:0 10px 28px rgba(91,143,201,.09)}
+.tips li{list-style:none;font-size:13px;color:var(--ink2);line-height:2.1;display:flex;gap:8px}
+.tips li b{color:var(--pink);font-weight:700;flex:none}
+
+.foot{text-align:center;font-size:11px;color:var(--muted);line-height:1.9;margin-top:22px}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts button{flex:1;height:48px;border-radius:14px;font-size:14px;font-weight:600;border:1px solid var(--line);
+  background:#fff;color:var(--ink2)}
+.acts button.primary{background:linear-gradient(180deg,#f2688a,#e8456b);color:#fff;border:0;
+  box-shadow:0 10px 22px rgba(232,69,107,.22)}
+.toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(31,41,55,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="screen show" id="cover">
+    <div class="top"><span>分手原因测试</span><span>10 个维度</span></div>
+    <div class="cover-card">
+      <span class="badge">RELATIONSHIP CHECK</span>
+      <h1>你最有可能<br>因为<em>什么</em>分开</h1>
+      <p class="lead">不是算你分不分手，是看清你在关系里<br>最容易反复踩到的那个点。</p>
+      <button class="cta" id="start">开 始 测 试</button>
+      <p class="meta">20 题 · 约 4 分钟 · 免费</p>
+    </div>
+    <div class="about">
+      <h2>关于这个测试</h2>
+      <p>十个维度——情绪起伏、安全感、掌控欲、关系试探、边界退让、自我优先、陪伴依赖、沟通方式、关系热度、行动力——每一项都会给你一个 0–100 的分。</p>
+      <p>分数高，说明这方面的困扰在你这次的自评里更突出；分数低，说明它暂时不是你的问题。结果不代表分手的可能，也不是哪一方的责任。</p>
+      <p class="fine">娱乐向自评结果，不构成心理诊断。</p>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="top"><span>分手原因测试</span><span id="qidx">01 / 20</span></div>
+    <div class="prog"><i id="fill"></i></div>
+    <h2 class="qtext" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="backlink" id="back">← 上一题</button>
+  </section>
+
+  <section class="screen" id="result">
+    <div class="top"><span>分手原因测试</span><span>结果</span></div>
+    <div class="kicker">YOUR RESULT · 你的结果</div>
+
+    <div class="core">
+      <div class="lb">最突出的核心原因</div>
+      <h2 id="coreName">缺乏安全感</h2>
+      <p id="coreDesc"></p>
+      <div class="hint" id="coreHint"></div>
+    </div>
+
+    <div class="card">
+      <h3>十维雷达</h3>
+      <div class="note">红线是你这次的得分，蓝色虚线是 25 分参考值；峰值越明显，关系里越容易反复碰到它。</div>
+      <div class="radar" id="radar"></div>
+    </div>
+
+    <div class="card">
+      <h3>维度排序</h3>
+      <div class="note">按得分从高到低排列；分数相同的按固定顺序排，先后不代表差别。</div>
+      <div class="rows" id="rows"></div>
+    </div>
+
+    <div class="card">
+      <h3>十个维度的解读</h3>
+      <div class="note">每个维度说明它看的是什么、你这次处在哪一档，以及它在相处里通常是什么样子。</div>
+      <div id="dims" style="margin-top:6px"></div>
+    </div>
+
+    <div class="tips">
+      <h3 style="font-size:15px;font-weight:800;margin-bottom:10px">给你的三句话</h3>
+      <ul id="tips"></ul>
+    </div>
+
+    <div class="foot">娱乐向自评 · 不构成心理诊断<br>结果只描述你这次的自评，不代表任何一方的对错</div>
+
+    <div class="acts">
+      <button id="again">再 测 一 次</button>
+      <button class="primary" id="copy">复 制 结 果</button>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const D = {"meta":{"title":"分手原因测试","h1":"你最有可能<br>因为什么分开","sub":"20 题，看清你在关系里最容易反复踩到的那个点。","time":"20 题 · 约 4 分钟"},"dims":[{"k":"mood","n":"情绪起伏","core":"情绪不稳定","core_d":"情绪来得快，激动时的说话方式让人接不住，事后自己也难平下来。","hi":"一件小事就能把情绪顶到顶，话说重了才后悔","mid":"偶尔会失控，但多数时候还能自己收住","lo":"情绪稳，不太会因为一时的事说出收不回的话"},{"k":"safe","n":"安全感","core":"缺乏安全感","core_d":"对关系的稳定性一直存疑，反复确认对方的爱意，也很难真的安心。","hi":"反复确认、反复检查，确认完还是不放心","mid":"偶尔会不安，需要对方给一点明确的回应","lo":"不太查、不太问，也睡得着"},{"k":"ctrl","n":"掌控欲","core":"控制欲强","core_d":"想掌握对方的行程、社交和选择，越在意，手就收得越紧。","hi":"行程、聊天、朋友，都想在视线里","mid":"在意的时候会问，但不至于查到每一步","lo":"各过各的，很少干涉对方的安排"},{"k":"probe","n":"关系试探","core":"作","core_d":"用冷淡、挑剔、闹别扭来表达需要，等着对方主动来哄。","hi":"不说想要什么，只等对方猜对","mid":"偶尔用冷战试探，但会自己先开口","lo":"想要什么会直接讲，不绕"},{"k":"edge","n":"边界退让","core":"太能忍","core_d":"一次次把底线往后挪，忍到某天突然一次性算总账。","hi":"当下不说，攒到某天一起爆发","mid":"会让步，但关键的事会争一下","lo":"不行就是不行，当场说清楚"},{"k":"self","n":"自我优先","core":"太自我","core_d":"习惯按自己的节奏安排一切，对方的感受常常排在事情之后。","hi":"先安排自己的事，对方来配合","mid":"会商量，但最后还是按自己的来","lo":"做决定前会先想对方受不受影响"},{"k":"cling","n":"陪伴依赖","core":"太粘人","core_d":"对陪伴和联系的需求比较多，很难接受对方有自己的独处时间。","hi":"一整天没消息，心里就开始演","mid":"希望有固定联系，但能接受对方忙","lo":"各忙各的，几天不聊也没事"},{"k":"talk","n":"沟通方式","core":"沟通太差","core_d":"不讲感受只讲道理，或者干脆不讲，让对方自己猜。","hi":"要么吵，要么闭嘴，中间地带很少","mid":"能说，但说到关键处会绕开","lo":"有情绪会说出来，不憋着"},{"k":"heat","n":"关系热度","core":"没有乐趣","core_d":"关系很快滑进日常流程，惊喜、玩笑和新鲜感都停了。","hi":"一起吃饭、各看手机，一天说不到十句","mid":"偶尔有安排，但多数时候走流程","lo":"会主动制造一点不一样的事"},{"k":"act","n":"行动力","core":"行动不足","core_d":"问题想了很多遍，却一直挂着不动，等着它自己消失。","hi":"问题说了三遍，还是照旧","mid":"会改一阵，然后回到原样","lo":"发现问题会马上去处理"}],"q":[{"q":"对方两小时没回消息，你会：","a":[{"t":"一直看手机，越看越难受","w":{"safe":3,"cling":3,"mood":2}},{"t":"先做自己的事，晚点再说","w":{"safe":-2,"self":2,"act":1}},{"t":"发一条「在忙吗」，然后等着","w":{"cling":2,"probe":1}},{"t":"直接打电话过去","w":{"ctrl":3,"mood":2,"cling":2}}]},{"q":"吵架的时候，你更常是哪一种？","a":[{"t":"声音先大起来","w":{"mood":3,"talk":2}},{"t":"不说话，冷着","w":{"talk":3,"probe":3}},{"t":"讲道理，一条一条讲","w":{"talk":2,"self":2,"mood":-1}},{"t":"先认错，事后再说","w":{"edge":3,"talk":1}}]},{"q":"对方的异性朋友，你的第一反应是：","a":[{"t":"想知道是谁、怎么认识的","w":{"ctrl":3,"safe":2}},{"t":"问一句就过去了","w":{"safe":-1}},{"t":"不说，但自己记着","w":{"probe":2,"talk":2,"mood":1}},{"t":"无所谓，各交各的","w":{"ctrl":-3,"self":1}}]},{"q":"你希望对方多久联系你一次？","a":[{"t":"随时，想到就找","w":{"cling":3,"safe":2}},{"t":"每天固定聊一会儿","w":{"cling":2}},{"t":"有事说事，没事不用","w":{"cling":-2,"self":2}},{"t":"看心情，谁都别规定","w":{"self":2,"edge":-1}}]},{"q":"周末对方说「想自己待一天」，你会：","a":[{"t":"不太舒服，但会说好","w":{"cling":2,"edge":2}},{"t":"直接问是不是不高兴了","w":{"safe":3,"probe":2}},{"t":"正好，我也有事","w":{"self":3,"cling":-2}},{"t":"嘴上说好，心里记一笔","w":{"probe":3,"talk":2}}]},{"q":"对方忘了你们的纪念日：","a":[{"t":"当场就冷下来","w":{"mood":3,"probe":2}},{"t":"提醒一下，看他反应","w":{"probe":2,"talk":1}},{"t":"算了，本来也不是大事","w":{"edge":3,"heat":1}},{"t":"自己安排一个，拉他一起","w":{"act":3,"heat":2}}]},{"q":"你们最近一次认真聊天是什么时候？","a":[{"t":"记不清了","w":{"heat":3,"talk":2}},{"t":"这周有过","w":{"heat":-1}},{"t":"每次聊都变成吵","w":{"talk":3,"mood":2}},{"t":"每天都在聊，什么都讲","w":{"cling":2,"talk":-1}}]},{"q":"你想让对方改一件事，通常会：","a":[{"t":"直接说，说清楚","w":{"talk":-2,"act":3}},{"t":"先说一次，他不改就算了","w":{"edge":2,"act":1}},{"t":"暗示，等他自己发现","w":{"probe":3,"talk":2}},{"t":"不说，自己憋着","w":{"edge":3,"talk":3}}]},{"q":"对方加班到很晚，你的感觉是：","a":[{"t":"心疼，但也希望他先想到我","w":{"cling":2,"safe":2}},{"t":"有点失落，不说什么","w":{"edge":2,"mood":1}},{"t":"他的事，他自己安排","w":{"self":2,"cling":-2}},{"t":"会去接他，顺便看看他最近在忙什么","w":{"ctrl":2,"act":2}}]},{"q":"关系里最让你受不了的是：","a":[{"t":"他冷下来，不讲话","w":{"talk":2,"safe":3}},{"t":"他管得太多","w":{"ctrl":-2,"self":3}},{"t":"他什么都不安排，全靠我","w":{"act":2,"heat":2}},{"t":"他总是要空间","w":{"cling":3}}]},{"q":"朋友说「你们俩好像没什么话聊了」，你会：","a":[{"t":"心里一沉，回去就开始想","w":{"safe":2,"heat":3}},{"t":"确实，最近都很安静","w":{"heat":3,"talk":1}},{"t":"不会啊，我们挺好的","w":{"heat":-3}},{"t":"那就找点事一起做","w":{"act":3,"heat":-1}}]},{"q":"你提出一件事被拒绝：","a":[{"t":"会想很久，是不是不喜欢我了","w":{"safe":3,"mood":2}},{"t":"嘴上说没事，心里不舒服","w":{"probe":2,"edge":2}},{"t":"换个方式再提一次","w":{"act":3,"talk":-1}},{"t":"那就算了","w":{"edge":3}}]},{"q":"分开之后，你更可能是：","a":[{"t":"反复回想哪句话说错了","w":{"safe":2,"mood":3}},{"t":"想知道他有没有新的人","w":{"ctrl":2,"safe":2}},{"t":"很快就往前走","w":{"self":3,"mood":-2}},{"t":"一个人熬很久","w":{"cling":2,"talk":2}}]},{"q":"对方情绪不好，你会：","a":[{"t":"一直问怎么了，问到他烦","w":{"cling":2,"ctrl":2}},{"t":"先陪着，等他自己说","w":{"talk":-2,"edge":1}},{"t":"给建议，告诉他该怎么做","w":{"self":2,"talk":2}},{"t":"自己也跟着低落","w":{"mood":3}}]},{"q":"你们的相处里，谁定得多？","a":[{"t":"我定，他配合","w":{"self":3,"ctrl":2}},{"t":"他定，我配合","w":{"edge":3,"self":-2}},{"t":"商量着来","w":{"self":-2,"talk":-1}},{"t":"没人定，拖着","w":{"act":3,"heat":2}}]},{"q":"看到对方手机亮了，你会：","a":[{"t":"瞄一眼","w":{"ctrl":3,"safe":2}},{"t":"不看，跟我没关系","w":{"ctrl":-3,"self":2}},{"t":"想问，但忍住","w":{"probe":2,"safe":1}},{"t":"直接问是谁","w":{"ctrl":2,"talk":-1}}]},{"q":"你觉得「稳定」是：","a":[{"t":"每天都有联系，知道他在哪","w":{"cling":2,"ctrl":2}},{"t":"不用天天说，但心里有底","w":{"safe":-2}},{"t":"各过各的，互不打扰","w":{"self":3,"cling":-2}},{"t":"有共同的事在做","w":{"heat":-3,"act":2}}]},{"q":"上一次你主动制造惊喜是什么时候？","a":[{"t":"最近就有","w":{"heat":-3,"act":2}},{"t":"几个月前","w":{"heat":1}},{"t":"想不起来","w":{"heat":3,"act":2}},{"t":"这类事一直是对方做","w":{"self":2,"heat":2}}]},{"q":"如果现在要改一件事，你会改：","a":[{"t":"我的脾气","w":{"mood":3}},{"t":"我的不安","w":{"safe":3}},{"t":"我们的沟通","w":{"talk":3}},{"t":"我们的日常，太闷了","w":{"heat":3,"act":2}}]},{"q":"你更怕哪一种结局？","a":[{"t":"他突然不告而别","w":{"safe":3,"cling":2}},{"t":"慢慢变成室友","w":{"heat":3}},{"t":"吵到最后互相讨厌","w":{"mood":2,"talk":3}},{"t":"一直拖着，谁也不说","w":{"act":3,"talk":2}}]}],"note":"娱乐向自评结果，不构成心理诊断，也不代表任何一方对错。"};
+const $ = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const state = {i:0, ans:[]};
+const GLYPH = ['A','B','C','D'];
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('show', el.id===id));
+  window.scrollTo(0,0);
+}
+
+/* 计分：每题选项 w 有正负，最终按各维度「可能的最大正值」归一 */
+function calc(){
+  const keys = D.dims.map(d=>d.k);
+  const raw = {}, mx = {};
+  keys.forEach(k=>{raw[k]=0; mx[k]=0;});
+  D.q.forEach((q,qi)=>{
+    const pick = q.a[state.ans[qi] ?? 0] || q.a[0];
+    keys.forEach(k=>{
+      raw[k] += (pick.w[k] || 0);
+      mx[k] += Math.max(...q.a.map(o=>o.w[k]||0), 0) * 0.7;
+    });
+  });
+  const v = {};
+  keys.forEach(k=>{ v[k] = mx[k] ? Math.max(0, Math.min(100, raw[k]/mx[k]*100)) : 0; });
+  render(v);
+}
+
+function render(v){
+  const dims = D.dims.map(d=>({...d, v: Math.round(v[d.k])}));
+  const sorted = dims.slice().sort((a,b)=> b.v-a.v);
+  const core = sorted[0];
+
+  $('#coreName').textContent = core.core;
+  $('#coreDesc').textContent = core.core_d;
+  const second = sorted[1];
+  $('#coreHint').textContent = `第二突出的是「${second.n}」（${second.v} 分）。这两个加起来，基本就是你们吵架时最常绕回去的那件事。`;
+
+  /* 雷达 */
+  $('#radar').innerHTML = radarSvg(dims);
+
+  /* 排序 */
+  const palette = ['#e8456b','#3b7ddd','#22a06b','#12a5b8','#8b5cf6','#93b800','#e0457b','#0f9f8e','#7c5cd6','#7b8a9c'];
+  $('#rows').innerHTML = sorted.map((d,i)=>`
+    <div class="row">
+      <span class="idx" style="background:${palette[i]}">${i+1}</span>
+      <span class="nm">${d.n}</span>
+      <span class="tr"><i style="width:${Math.max(3,d.v)}%;background:${palette[i]}"></i></span>
+      <span class="vv">${d.v}</span>
+    </div>`).join('');
+
+  /* 解读 */
+  $('#dims').innerHTML = dims.map(d=>{
+    const lv = d.v >= 70 ? ['hi','偏高'] : (d.v >= 45 ? ['mid','中等'] : ['lo','偏低']);
+    const txt = lv[0]==='hi' ? d.hi : (lv[0]==='mid' ? d.mid : d.lo);
+    return `<div class="dim">
+      <div class="h"><b>${d.n}</b><span class="lv ${lv[0]}">${lv[1]}</span><span class="sc">${d.v}</span></div>
+      <p>${txt}。</p>
+    </div>`;
+  }).join('');
+
+  /* 三句话 */
+  const tips = [
+    `你的核心原因是「${core.core}」：${core.core_d}`,
+    `它本身不是缺点，只说明你在意的东西比较具体；真正伤人的是它反复出现、却从来没人说出口。`,
+    `下次它冒出来的时候，别忍着也别冷着，先说一句「我现在有点难受，想跟你说说」，把具体是哪件事讲清楚。`
+  ];
+  $('#tips').innerHTML = tips.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
+
+  state.result = {core, sorted};
+  show('result');
+}
+
+function radarSvg(dims){
+  const cx=160, cy=158, R=104, n=dims.length;
+  const pt=(i,r)=>{ const a=(-90+i*360/n)*Math.PI/180; return [cx+Math.cos(a)*r, cy+Math.sin(a)*r]; };
+  let g='';
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const p=[...Array(n)].map((_,i)=>pt(i,R*f).map(x=>x.toFixed(1)).join(',')).join(' ');
+    g+=`<polygon points="${p}" fill="none" stroke="#e4ecf6" stroke-width="1"/>`;
+  });
+  for(let i=0;i<n;i++){ const [x,y]=pt(i,R); g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#eef3fa" stroke-width="1"/>`; }
+  const ref=[...Array(n)].map((_,i)=>pt(i,R*0.25).map(x=>x.toFixed(1)).join(',')).join(' ');
+  g+=`<polygon points="${ref}" fill="none" stroke="#5b8fc9" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>`;
+  const poly=[...Array(n)].map((_,i)=>pt(i,R*Math.max(dims[i].v,3)/100).map(x=>x.toFixed(1)).join(',')).join(' ');
+  g+=`<polygon points="${poly}" fill="rgba(232,69,107,.13)" stroke="#e8456b" stroke-width="1.8" stroke-linejoin="round"/>`;
+  dims.forEach((d,i)=>{
+    const [x,y]=pt(i,R*Math.max(d.v,3)/100);
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#e8456b"/>`;
+    const [lx,ly]=pt(i,R+16);
+    const anchor = Math.abs(lx-cx)<6 ? 'middle' : (lx>cx ? 'start':'end');
+    g+=`<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="${anchor}" font-size="8.6" fill="#94a3b8">${d.n}</text>`;
+  });
+  return `<svg width="320" height="320" viewBox="0 0 320 320">${g}</svg>`;
+}
+
+function renderQ(){
+  const q=D.q[state.i];
+  $('#qidx').textContent = String(state.i+1).padStart(2,'0') + ' / ' + D.q.length;
+  $('#fill').style.width = (state.i/D.q.length*100) + '%';
+  $('#qtext').textContent = q.q;
+  $('#opts').innerHTML = q.a.map((o,k)=>
+    `<button class="opt" data-k="${k}"><span class="glyph">${GLYPH[k]}</span><span>${o.t}</span></button>`).join('');
+  document.querySelectorAll('#opts .opt').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      b.classList.add('picked');
+      state.ans[state.i] = +b.dataset.k;
+      setTimeout(()=>{ state.i+1>=D.q.length ? calc() : (state.i++, renderQ()); }, 170);
+    });
+  });
+}
+
+$('#start').addEventListener('click', ()=>{ state.i=0; state.ans=[]; renderQ(); show('quiz'); });
+$('#back').addEventListener('click', ()=>{ if(state.i===0){show('cover');return;} state.i--; renderQ(); });
+$('#again').addEventListener('click', ()=>{ state.i=0; state.ans=[]; show('cover'); });
+$('#copy').addEventListener('click', ()=>{
+  const r=state.result;
+  const txt = `我的分手原因测试结果\n核心原因：${r.core.core}（${r.core.v} 分）\n` +
+    r.sorted.slice(0,4).map(d=>`${d.n} ${d.v}`).join(' / ') + '\n' +
+    `你也来测：https://sow0on.github.io/breakup/`;
+  const done=()=>toast('已复制');
+  if(navigator.clipboard){ navigator.clipboard.writeText(txt).then(done).catch(()=>fb(txt,done)); } else fb(txt,done);
+});
+function fb(t,cb){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); cb(); }
+function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1500); }
+
+/* 调试口 */
+if(qs.get('still')) document.body.classList.add('still');
+if(qs.get('go')) $('#start').click();
+if(qs.get('q')){ const n=Math.max(0,Math.min(D.q.length-1,parseInt(qs.get('q'),10)||0)); state.i=n; renderQ(); show('quiz'); }
+if(qs.get('demo')){
+  const key = qs.get('demo');
+  const v={}; D.dims.forEach((d,i)=>{ v[d.k]=22+Math.random()*20; });
+  const tgt = D.dims.find(d=>d.k===key) || D.dims[1];
+  v[tgt.k]=84+Math.random()*12;
+  if(qs.get('demo2')){ const t2=D.dims.find(d=>d.k===qs.get('demo2')); if(t2) v[t2.k]=72; }
+  render(v);
+}
+if(qs.get('auto')){
+  $('#start').click();
+  const step=()=>{
+    if($('#result').classList.contains('show')) return;
+    const opts=document.querySelectorAll('#opts .opt');
+    if(!opts.length) return;
+    opts[Math.floor(Math.random()*opts.length)].click();
+    setTimeout(step,25);
+  };
+  setTimeout(step,30);
+}
+</script>
+</body>
 </html>
