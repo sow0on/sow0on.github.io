@@ -141,120 +141,17 @@ h1 em{font-style:normal;color:var(--pink)}
 <div class="toast" id="toast"></div>
 <script>
 const D={"dims":[
-{k:"warm",n:"温暖",side:"p",hi:"你是那种会先把人接住的人，情绪到了你这儿能落地",mid:"多数时候都在照顾气氛，累的时候也会收一收",lo:"不太主动表达关心，更多是靠做事"},
-{k:"under",n:"理解",side:"p",hi:"你会先弄清对方为什么这样，再谈对错",mid:"愿意听，但听到一半容易急着给答案",lo:"更在意事情怎么解决，不太追问感受"},
-{k:"guide",n:"引导",side:"p",hi:"你能把一团乱的事说清楚，也给出下一步",mid:"有自己的判断，但不强推给对方",lo:"顺着走，很少主动定方向"},
-{k:"comp",n:"陪伴",side:"p",hi:"在场这件事你做得很稳，不用说话也不尴尬",mid:"愿意陪，但需要留一块自己的时间",lo:"各自忙各自的，联系不密也不慌"},
-{k:"loy",n:"专一",side:"p",hi:"认定了就收心，边界划得很清楚",mid:"心思在一个人身上，但也会被新鲜感晃一下",lo:"注意力容易被别处吸引，边界比较松"},
-{k:"cold",n:"冷暴力",side:"n",hi:"一生气就不说话，用沉默让对方难受",mid:"偶尔会冷一阵，等气过了会自己回来",lo:"气归气，还是会开口"},
-{k:"ledger",n:"翻旧账",side:"n",hi:"每次吵都把过去的事翻一遍，越吵越多",mid:"偶尔会提以前，但不会一直揪着",lo:"这次的事这次说完就过"},
-{k:"snark",n:"阴阳怪气",side:"n",hi:"不说想要什么，只用反话说给人听",mid:"忍不住的时候会刺一句，事后会补回来",lo:"有话直说，很少绕"},
-{k:"dull",n:"情感淡漠",side:"n",hi:"对方难受的时候，你更多是旁观，懒得上手",mid:"心里有波动，但不习惯表现出来",lo:"情绪来的时候你会接住，也会回应"},
-{k:"third",n:"第三者",side:"n",hi:"关系里一旦空下来，你的注意力就会往外找",mid:"偶尔会想如果换个人会怎样，但没行动",lo:"心思基本都在这一段关系里"}
-],"q":[
-{q:"他今天心情很差，进门一句话都不说，你会：",a:[{t:"先抱一下，什么都不问",w:{warm:3,comp:2}},{t:"问清楚到底发生了什么",w:{under:3,comp:1}},{t:"给他空间，等他自己开口",w:{under:2,dull:1}},{t:"那你自己待着吧",w:{cold:3,dull:2}}]},
-{q:"吵架时对方先沉默了，你：",a:[{t:"我也不说话，谁先开口谁输",w:{cold:3,snark:2}},{t:"主动递个台阶，先把话接上",w:{warm:2,guide:2}},{t:"追问到底在气什么",w:{under:3}},{t:"提一句他上次也是这样",w:{ledger:3,snark:2}}]},
-{q:"他忘了你反复说过的事：",a:[{t:"提醒一次，然后算了",w:{under:2,warm:1}},{t:"直接说「你从来不听我讲话」",w:{snark:3,ledger:2}},{t:"冷着脸，让他自己发现",w:{cold:3}},{t:"把上次那件也一起翻出来",w:{ledger:3}}]},
-{q:"聚会上，他和异性聊得很开心：",a:[{t:"回去平静地说你的感受",w:{guide:2,under:2}},{t:"当场脸色就变了",w:{snark:2,cold:2}},{t:"回去翻他手机",w:{third:3,cold:2}},{t:"无所谓，各玩各的",w:{dull:2,loy:-2}}]},
-{q:"你忙了一周，只想一个人待着：",a:[{t:"直说，并约好周末补上",w:{guide:3,comp:2,loy:1}},{t:"找个借口推掉约会",w:{cold:2,dull:1}},{t:"还是去了，全程没精神",w:{dull:3,warm:1}},{t:"说他最近太黏人",w:{snark:2,cold:2}}]},
-{q:"他做了一件让你很感动的小事：",a:[{t:"当场说谢谢，说得具体",w:{warm:3,guide:1}},{t:"记在心里，下次还他",w:{warm:2,loy:2}},{t:"高兴，但嘴上不说",w:{dull:2,cold:1}},{t:"顺势提他上次没做到的",w:{ledger:3}}]},
-{q:"你们很久没有好好聊天了：",a:[{t:"主动约一次，聊聊近况",w:{comp:3,warm:2}},{t:"提出来，问是不是有问题",w:{under:2,guide:2}},{t:"各玩各的手机，习惯了",w:{dull:3}},{t:"阴阳一句「你最近很忙啊」",w:{snark:3,cold:1}}]},
-{q:"他加班到深夜才回来：",a:[{t:"留了灯和吃的",w:{warm:3,comp:2}},{t:"问累不累，需要什么",w:{under:2,guide:1}},{t:"什么都不说，第二天冷着",w:{cold:3}},{t:"说他心里没有这个家",w:{snark:2,ledger:1}}]},
-{q:"你发现他删了一条聊天记录：",a:[{t:"直接问，听完再判断",w:{under:2,guide:2}},{t:"心里记一笔，先不说",w:{third:2,ledger:2}},{t:"从此不信，开始查",w:{third:3,cold:2}},{t:"也去删自己的",w:{third:2,cold:1}}]},
-{q:"你想让他改一个习惯：",a:[{t:"讲清楚为什么，给个具体做法",w:{guide:3,under:1}},{t:"反复念，念到他烦",w:{ledger:2,snark:2}},{t:"不说，等他自觉",w:{cold:2,dull:1}},{t:"拿别人的男朋友举例",w:{snark:3,ledger:1}}]},
-{q:"他情绪崩了，在你面前哭：",a:[{t:"陪着，不急着讲道理",w:{warm:3,comp:2,loy:1}},{t:"帮他把下一步理清楚",w:{guide:3,under:1}},{t:"手足无措，只想快点结束",w:{dull:2}},{t:"说「你至于吗」",w:{cold:3,snark:1}}]},
-{q:"计划旅行，他全程不参与：",a:[{t:"拉他一起定，分好工",w:{guide:2,comp:2,loy:1}},{t:"自己定了，回来抱怨",w:{snark:2,ledger:1}},{t:"干脆取消，也不说原因",w:{cold:3}},{t:"各玩各的，反正也没差",w:{dull:3,loy:-1}}]},
-{q:"他最近总说「随便你」：",a:[{t:"直接问是不是有情绪",w:{under:3,warm:1}},{t:"冷回去，也不说话",w:{cold:3}},{t:"阴阳一句「哦，那我定了」",w:{snark:3}},{t:"无所谓，自己安排",w:{dull:2,loy:-1}}]},
-{q:"你看到他和前任还有联系：",a:[{t:"说出来，把边界谈清楚",w:{guide:2,under:2}},{t:"不提，但开始留意",w:{third:2,ledger:2}},{t:"直接摊牌，闹一场",w:{snark:2,cold:1,third:1}},{t:"你联系你的，我联系我的",w:{third:2,loy:-2}}]},
-{q:"吵完架，通常谁先和好：",a:[{t:"我通常先递台阶",w:{warm:2,guide:2}},{t:"等对方来",w:{cold:2}},{t:"用玩笑化解",w:{warm:1,snark:1}},{t:"记着这次，下次一起算",w:{ledger:3}}]},
-{q:"他送的礼物不合心意：",a:[{t:"说谢谢，也说我更喜欢什么",w:{warm:2,guide:2,under:1}},{t:"笑着说喜欢，心里有点失望",w:{warm:1,dull:1}},{t:"直接说「你根本不懂我」",w:{snark:3}},{t:"之后再也不期待",w:{dull:3}}]},
-{q:"你们的纪念日：",a:[{t:"提前一起安排",w:{comp:3,warm:2,loy:2}},{t:"我记得，他总忘",w:{ledger:2,snark:1}},{t:"都不提，过去了",w:{dull:3}},{t:"提了他说忙，我就冷着",w:{cold:3,ledger:1}}]},
-{q:"朋友说「你俩好像很淡」：",a:[{t:"回去认真聊一次",w:{under:2,guide:2,comp:1}},{t:"心里清楚，但懒得动",w:{dull:3}},{t:"当场反驳，回家发火",w:{snark:2,cold:1}},{t:"反问是不是他也有问题",w:{ledger:2,snark:2}}]},
-{q:"他生病了：",a:[{t:"请假陪着",w:{comp:3,warm:2,loy:2}},{t:"买好药，交代清楚",w:{guide:2,warm:1}},{t:"让他自己去医院",w:{cold:3}},{t:"嘴上关心，人没动",w:{dull:2}}]},
-{q:"如果关系继续这样，你最怕：",a:[{t:"慢慢变淡，谁都不说",w:{dull:3}},{t:"一直冷着，谁也不低头",w:{cold:3}},{t:"每次吵都把旧账翻一遍",w:{ledger:3}},{t:"有一天他身边出现别人",w:{third:3}}]}
-]};
-const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search),st={i:0,ans:[]},G=["A","B","C","D"];
-function show(id){document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
-function calc(){
-  const ks=D.dims.map(d=>d.k),raw={},mx={};
-  ks.forEach(k=>{raw[k]=0;mx[k]=0});
-  D.q.forEach((q,i)=>{const p=q.a[st.ans[i]??0]||q.a[0];ks.forEach(k=>{raw[k]+=(p.w[k]||0);mx[k]+=Math.max(...q.a.map(o=>o.w[k]||0),0)*0.7})});
-  const v={};ks.forEach(k=>{v[k]=mx[k]?Math.max(0,Math.min(100,raw[k]/mx[k]*100)):0});
-  render(v);
-}
-function render(v){
-  const ds=D.dims.map(d=>({...d,v:Math.round(v[d.k])}));
-  const P=ds.filter(d=>d.side==='p'),N=ds.filter(d=>d.side==='n');
-  const ps=P.reduce((a,b)=>a+b.v,0), ns=N.reduce((a,b)=>a+b.v,0), total=ps-ns;
-  const topP=P.slice().sort((a,b)=>b.v-a.v)[0], topN=N.slice().sort((a,b)=>b.v-a.v)[0];
-  const good=topP.v>=25?topP:null, bad=topN.v>=25?topN:null;
-  $('#good').textContent=good?good.n:'无'; $('#good').className='v'+(good?'':' sm');
-  $('#bad').textContent=bad?bad.n:'无'; $('#bad').className='v'+(bad?'':' sm');
-  $('#sent').textContent=good?`优点更偏向「${good.n}」，缺点更容易落在「${bad?bad.n:'无'}」。`:'优点侧没有明显突出的单一维度，缺点更容易落在「'+(bad?bad.n:'无')+'」。';
-  $('#total').textContent=`恋爱人格总分：${total} / 500`;
-  $('#radar').innerHTML=radar(ds);
-  const detail=d=>{
-    const lab=d.side==='p'?(d.v>=70?'很突出':(d.v>=40?'中等':'不明显')):(d.v>=70?'很明显':(d.v>=40?'中等':'不明显'));
-    const txt=d.v>=70?d.hi:(d.v>=40?d.mid:d.lo);
-    const bg=d.side==='p'?'linear-gradient(90deg,#eda2b3,#d2506f)':'linear-gradient(90deg,#a9c0dc,#4b6d99)';
-    return `<div class="dm"><div class="h"><b>${d.n}</b><span class="lv ${d.side==='p'?'p':'n'}">${lab}</span><span class="s" style="color:${d.side==='p'?'#d2506f':'#4b6d99'}">${d.v}</span></div><div style="height:6px;background:#eef2f8;border-radius:99px;overflow:hidden;margin-top:7px"><i style="display:block;height:100%;border-radius:99px;width:${Math.max(3,d.v)}%;background:${bg}"></i></div><p>${txt}。</p></div>`;
-  };
-  $('#posList').innerHTML=P.slice().sort((a,b)=>b.v-a.v).map(detail).join('');
-  $('#negList').innerHTML=N.slice().sort((a,b)=>b.v-a.v).map(detail).join('');
-  const band=total>=200?'滋养明显压过消耗，你身上托住人的部分很稳。':(total>=50?'偏滋养，但消耗已经在扣分，别让它越积越多。':(total>=-50?'两边差不多，结果很看那阵子的状态。':'消耗在拖着你，先修一处就够，不用全改。'));
-  const tips=[
-    good?`你的优点落在「${good.n}」：${good.hi}。这是最值得保留的一面。`:'这次优点侧没有明显凸出的维度，说明你在关系里更平均，也更省力。',
-    bad?`你的缺点落在「${bad.n}」：${bad.hi}。它不是人品问题，是一个被反复使用的应对方式。`:'这次缺点侧也没有明显凸出，消耗比较分散。',
-    `${band}下次它再冒出来，先具体说「我现在想要什么」，比忍着或绕开都快。`
-  ];
-  $('#tips').innerHTML=tips.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
-  st.r={good,bad,total,P,N,ds};
-  show('result');
-}
-function radar(ds){
-  const cx=170,cy=168,R=112,n=10;
-  const ORD=['warm','cold','ledger','snark','dull','third','loy','comp','guide','under'];
-  const ax=ORD.map(k=>ds.find(d=>d.k===k));
-  const pt=(i,r)=>{const a=(-90+i*360/n)*Math.PI/180;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
-  let g='';
-  [.25,.5,.75,1].forEach(f=>{g+=`<polygon points="${[...Array(n)].map((_,i)=>pt(i,R*f).map(x=>x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#e4eaf2" stroke-width="1"/>`});
-  for(let i=0;i<n;i++){const [x,y]=pt(i,R);g+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f0f4fa" stroke-width="1"/>`}
-  const poly=(idx,color,fill)=>{const p=idx.map(i=>pt(i,R*Math.max(ax[i].v,3)/100).map(x=>x.toFixed(1)).join(',')).join(' ');return `<polygon points="${p}" fill="${fill}" stroke="${color}" stroke-width="1.9" stroke-linejoin="round"/>`};
-  g+=poly([0,9,8,7,6],'#d2506f','rgba(210,80,111,.10)');
-  g+=poly([1,2,3,4,5],'#4b6d99','rgba(75,109,153,.10)');
-  ax.forEach((d,i)=>{const [lx,ly]=pt(i,R+27);const an=Math.abs(lx-cx)<8?'middle':(lx>cx?'start':'end');
-    g+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}" font-size="11" fill="${d.side==='p'?'#d2506f':'#4b6d99'}">${d.n}</text>`;
-    g+=`<text x="${lx.toFixed(1)}" y="${(ly+13).toFixed(1)}" text-anchor="${an}" font-size="10" fill="${d.side==='p'?'#d2506f':'#4b6d99'}" opacity=".8">${d.v}</text>`});
-  return `<svg width="340" height="350" viewBox="0 0 340 340">${g}</svg>`;
-}
-function rq(){
-  const q=D.q[st.i];
-  $('#qi').textContent=String(st.i+1).padStart(2,'0')+' / '+D.q.length;
-  $('#pf').style.width=(st.i/D.q.length*100)+'%';
-  $('#qt').textContent=q.q;
-  $('#opts').innerHTML=q.a.map((o,k)=>`<button class="opt" data-k="${k}"><span class="g">${G[k]}</span><span>${o.t}</span></button>`).join('');
-  document.querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>{
-    b.classList.add('pk');st.ans[st.i]=+b.dataset.k;
-    setTimeout(()=>{st.i+1>=D.q.length?calc():(st.i++,rq())},170);
-  }));
-}
-$('#start').onclick=()=>{st.i=0;st.ans=[];rq();show('quiz')};
-$('#back').onclick=()=>{if(st.i===0){show('cover');return}st.i--;rq()};
-$('#again').onclick=()=>{st.i=0;st.ans=[];show('cover')};
-$('#copy').onclick=()=>{const r=st.r;const t=`我的恋爱人格测试结果\n优点：${r.good?r.good.n:'无'}　缺点：${r.bad?r.bad.n:'无'}\n总分：${r.total}/500\n滋养 ${r.P.map(d=>d.n+d.v).join(' / ')}\n消耗 ${r.N.map(d=>d.n+d.v).join(' / ')}\n你也来测：https://sow0on.github.io/lovepersona/`;
-  const ok=()=>tt('已复制');if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>fb(t,ok));else fb(t,ok)};
-function fb(t,cb){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();cb()}
-function tt(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)}
-if(qs.get('still'))document.body.classList.add('still');
-if(qs.get('q')){const n=Math.max(0,Math.min(D.q.length-1,parseInt(qs.get('q'),10)||0));st.i=n;rq();show('quiz')}
-if(qs.get('demo')){
-  const v={};D.dims.forEach(d=>{v[d.k]=d.side==='p'?8+Math.random()*30:10+Math.random()*30});
-  const set=(k,val)=>{const d=D.dims.find(x=>x.k===k);if(d)v[k]=val};
-  set(qs.get('demo'),78+Math.random()*18);
-  if(qs.get('demo2'))set(qs.get('demo2'),80+Math.random()*16);
-  if(qs.get('demo3'))set(qs.get('demo3'),70);
-  render(v);
-}
+{k:"warm",n:"温暖",side:"p"},
+{k:"under",n:"理解",side:"p"},
+{k:"guide",n:"引导",side:"p"},
+{k:"comp",n:"陪伴",side:"p"},
+{k:"loy",n:"专一",side:"p"},
+{k:"cold",n:"冷暴力",side:"n"},
+{k:"ledger",n:"翻旧账",side:"n"},
+{k:"snark",n:"阴阳怪气",side:"n"},
+{k:"dull",n:"情感淡漠",side:"n"},
+{k:"third",n:"第三者",side:"n"}
+],"q":[]};
 </script>
 </body>
 </html>
