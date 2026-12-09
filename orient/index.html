@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>性取向坐标测试｜你落在三角形的哪一点</title>
+<meta name="description" content="20 道关于心动、注意力和想象的选择题，把你的性取向落在一个三角形坐标上。娱乐向自评，不构成心理或医学诊断。">
+<style>
+:root{--ink:#1e222b;--ink2:#5b6270;--mut:#98a0ae;--line:#e7e6e2;--h:#2f6fb3;--b:#d9a11b;--g:#d84461}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#fdfcfa,#f4f3ef 55%,#fbfaf7);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 56px}
+.sc{display:none}.sc.on{display:block;animation:f .4s ease}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.still .sc.on{animation:none}
+.top{display:flex;justify-content:space-between;padding:16px 0 12px;font-size:12.5px;color:var(--mut);letter-spacing:.05em}
+.cover{background:#fff;border-radius:26px;box-shadow:0 18px 44px rgba(70,80,100,.10);padding:28px 20px 22px;text-align:center;margin-top:4px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.22em;color:#8a7a4a;background:#faf3e0;border-radius:999px;padding:6px 14px}
+h1{font-size:26px;line-height:1.5;font-weight:800;letter-spacing:-.4px;margin-top:14px}
+.lead{font-size:13px;color:var(--ink2);line-height:1.95;margin-top:10px}
+.cta{width:100%;margin-top:20px;height:52px;border:0;border-radius:14px;color:#fff;font-size:16px;font-weight:700;letter-spacing:.08em;background:linear-gradient(180deg,#4a5468,#252b36);box-shadow:0 12px 24px rgba(40,48,64,.22)}
+.meta{font-size:12px;color:var(--mut);margin-top:11px}
+.about{margin-top:18px;background:#fff;border-radius:20px;padding:20px 20px 6px;box-shadow:0 10px 26px rgba(70,80,100,.07)}
+.about h2{font-size:14px;color:var(--ink2);letter-spacing:.08em;margin-bottom:10px}
+.about p{font-size:12.8px;color:var(--ink2);line-height:1.95;margin-bottom:12px}
+.about p.f{color:var(--mut);font-size:12px}
+.tri{display:block;width:100%;margin:14px auto 0}
+.prog{height:4px;background:#e6e5e0;border-radius:99px;margin:10px 0 26px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8fa4c2,#3f4658);transition:width .3s}
+.qt{font-size:22px;line-height:1.55;font-weight:700;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;font-size:14.5px;color:var(--ink);line-height:1.5;box-shadow:0 6px 16px rgba(70,80,100,.04)}
+.opt .g{width:26px;height:26px;flex:none;border-radius:50%;background:#f1f2f5;color:#4a5364;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.opt.pk{background:#f6f7fa;border-color:#c9cedb}.opt.pk .g{background:#252b36;color:#fff}
+.back{margin-top:20px;background:none;border:0;color:var(--mut);font-size:13px;padding:8px 0}
+.kick{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--mut);margin-top:4px}
+.head{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.pct{font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1}
+.fix{font-size:20px;font-weight:700;letter-spacing:-.5px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:17px;font-weight:700;margin-left:2px}
+.tag s{width:11px;height:11px;border-radius:50%;text-decoration:none}
+.card{background:#fff;border-radius:22px;padding:18px 16px;margin-top:14px;box-shadow:0 10px 28px rgba(70,80,100,.08)}
+.card h3{font-size:15px;font-weight:800}
+.card .n{font-size:11.5px;color:var(--mut);line-height:1.8;margin-top:6px}
+.rows{margin-top:8px}
+.ri{display:flex;align-items:center;gap:10px;padding:11px 2px;border-top:1px solid var(--line)}
+.ri:first-child{border-top:0}
+.ri s{width:12px;height:12px;border-radius:50%;text-decoration:none;flex:none}
+.ri b{font-size:14.5px;font-weight:600}
+.ri .v{margin-left:auto;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.ri .t{flex:1;height:6px;background:#f0f0ee;border-radius:99px;overflow:hidden;margin-left:4px}
+.ri .t i{display:block;height:100%;border-radius:99px}
+.tips li{list-style:none;font-size:12.8px;color:var(--ink2);line-height:2.05;display:flex;gap:8px}
+.tips li b{color:#8a7a4a;flex:none}
+.foot{text-align:center;font-size:11px;color:var(--mut);line-height:1.9;margin-top:20px}
+.acts{display:flex;gap:10px;margin-top:14px}
+.acts button{flex:1;height:48px;border-radius:14px;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.acts button.p{background:linear-gradient(180deg,#4a5468,#252b36);color:#fff;border:0}
+.toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(30,34,43,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="sc on" id="cover">
+  <div class="top"><span>性取向坐标测试</span><span>三维三角</span></div>
+  <div class="cover">
+    <span class="badge">ORIENTATION</span>
+    <h1>你落在三角形<br>的哪一个点</h1>
+    <svg class="tri" id="coverTri" viewBox="0 0 400 330" aria-hidden="true"></svg>
+    <p class="lead">20 道关于心动、注意力和想象的选择题，<br>把你的取向画成一个坐标点。</p>
+    <button class="cta" id="start">开 始 测 试</button>
+    <p class="meta">20 题 · 约 4 分钟 · 免费</p>
+  </div>
+  <div class="about">
+    <h2>关于这个测试</h2>
+    <p>三角形三个顶点分别是：左下「异性恋」、上方「双性恋」、右下「同性恋」。你的答案会变成三个百分比，加起来正好 100%，点就落在它们之间。</p>
+    <p>越靠近某个顶点，说明这个方向在你身上的比重越大；落在边上或中间，说明两边都有份。</p>
+    <p class="f">18 岁以上自我探索用。娱乐向自评，不构成心理或医学诊断，也不定义你是谁。取向是流动的，一次选择说明不了全部。</p>
+  </div>
+</section>
+
+<section class="sc" id="quiz">
+  <div class="top"><span>性取向坐标测试</span><span id="qi">01 / 20</span></div>
+  <div class="prog"><i id="pf"></i></div>
+  <h2 class="qt" id="qt"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="back">← 上一题</button>
+</section>
+
+<section class="sc" id="result">
+  <div class="top"><span>性取向坐标测试</span><span>结果</span></div>
+  <div class="kick">YOUR COORDINATE · 你的坐标</div>
+  <div class="head">
+    <span class="pct" id="pct">64.3</span><span class="fix">%</span>
+    <span class="tag"><s id="dot"></s><span id="lab">双性恋</span></span>
+  </div>
+
+  <div class="card" style="padding-top:6px">
+    <svg class="tri" id="resTri" viewBox="0 0 400 330"></svg>
+    <div class="rows" id="rows"></div>
+  </div>
+
+  <div class="card">
+    <h3>这个坐标怎么读</h3>
+    <p class="rd" id="read" style="font-size:12.8px;color:var(--ink2);line-height:1.95;margin-top:8px"></p>
+  </div>
+
+  <div class="card tips">
+    <h3 style="margin-bottom:10px">给你的三句话</h3>
+    <ul id="tips"></ul>
+  </div>
+
+  <div class="foot">娱乐向自评 · 不构成心理或医学诊断<br>取向是流动的，这个点只代表你此刻的选择</div>
+  <div class="acts"><button id="again">再 测 一 次</button><button class="p" id="copy">复 制 结 果</button></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const D={"q":[
+{q:"走在街上，你最先注意到的是哪类人？",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"都会看，看当时的感觉",w:{b:3}},{t:"说不上来，先看整体气质",w:{b:2}}]},
+{q:"回想让你心动过的人，他们大多是：",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"两种都有",w:{b:3}},{t:"还没真的心动过",w:{b:1}}]},
+{q:"想象十年后的生活，你更容易想象和谁在一起：",a:[{t:"一位异性伴侣",w:{h:3}},{t:"一位同性伴侣",w:{g:3}},{t:"两种我都能想象",w:{b:3}},{t:"一个人过也很好",w:{b:2}}]},
+{q:"看剧时，你更容易被哪种关系打动：",a:[{t:"男女主那种",w:{h:3}},{t:"两个同性角色那种",w:{g:3}},{t:"都容易被触动",w:{b:3}},{t:"更在意剧情，不嗑 CP",w:{b:2}}]},
+{q:"有人向你表达好感，你更容易接受：",a:[{t:"异性的",w:{h:3}},{t:"同性的",w:{g:3}},{t:"看人，不看性别",w:{b:3}}]},
+{q:"你更愿意和谁聊最私密的情绪：",a:[{t:"异性朋友",w:{h:2}},{t:"同性朋友",w:{g:2}},{t:"两种都有",w:{b:2}},{t:"谁都可以，看关系深浅",w:{b:2}}]},
+{q:"幻想未来伴侣的样子时，画面里的人是：",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"模糊的，有时男有时女",w:{b:3}}]},
+{q:"看到很好看的人从身边走过，你更常是：",a:[{t:"异性让我想多看两眼",w:{h:3}},{t:"同性让我想多看两眼",w:{g:3}},{t:"两种都会有",w:{b:3}},{t:"只是欣赏，没有别的",w:{b:2}}]},
+{q:"你曾对同性产生过「不止是朋友」的感觉吗？",a:[{t:"有过，很明显",w:{g:3}},{t:"有过一点点",w:{b:3}},{t:"没有过",w:{h:3}},{t:"说不清",w:{b:2}}]},
+{q:"你曾对异性产生过类似的感觉吗？",a:[{t:"有过，很明显",w:{h:3}},{t:"有过一点点",w:{b:3}},{t:"没有过",w:{g:3}},{t:"说不清",w:{b:2}}]},
+{q:"如果完全没有人评价，你会选择和谁在一起：",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"谁让我心动就谁",w:{b:3}}]},
+{q:"你追过的明星或偶像，让你心动的点更多是：",a:[{t:"他/她的性别气质和你相反",w:{h:3}},{t:"和你相同的那种气质",w:{g:3}},{t:"两种都有过",w:{b:3}},{t:"只是喜欢作品，不涉及这些",w:{b:2}}]},
+{q:"在你的朋友圈里，你更像：",a:[{t:"和异性玩得更近",w:{h:2}},{t:"和同性玩得更近",w:{g:2}},{t:"两种都差不多",w:{b:2}}]},
+{q:"让你紧张到说不出话的人，通常是：",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"两种都有过",w:{b:3}}]},
+{q:"如果只能选一个标签介绍自己，你会选：",a:[{t:"异性恋",w:{h:3}},{t:"同性恋",w:{g:3}},{t:"双性恋",w:{b:3}},{t:"不想被标签定义",w:{b:2}}]},
+{q:"你更常想象的是：",a:[{t:"和异性的未来",w:{h:3}},{t:"和同性的未来",w:{g:3}},{t:"两个方向都想过",w:{b:3}}]},
+{q:"看到同性题材的影视或小说：",a:[{t:"看不进去",w:{h:3}},{t:"会看，也会代入",w:{g:3}},{t:"都看，男女向同性向都行",w:{b:3}}]},
+{q:"听到「双性恋」这个词，你的第一反应是：",a:[{t:"说的就是我",w:{b:3}},{t:"有点接近，但不确定",w:{b:2}},{t:"不是我",w:{h:1,g:1}}]},
+{q:"分手后，你最念念不忘的那个人是：",a:[{t:"异性",w:{h:3}},{t:"同性",w:{g:3}},{t:"两种都有过",w:{b:3}},{t:"还没经历过",w:{b:1}}]},
+{q:"如果一定要给现在的自己一个坐标，你会落在：",a:[{t:"靠近「异性恋」那个角",w:{h:3}},{t:"靠近「双性恋」那个顶点",w:{b:3}},{t:"靠近「同性恋」那个角",w:{g:3}},{t:"中间偏下，两边都有",w:{b:3}}]}
+]};
+const K=["h","b","g"],NAMES={h:"异性恋",b:"双性恋",g:"同性恋"},COL={h:"#2f6fb3",b:"#d9a11b",g:"#d84461"};
+const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search),st={i:0,ans:[]},G=["A","B","C","D"];
+function show(id){document.querySelectorAll('.sc').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+
+let __t=0;
+function triSVG(vals,withDot){
+  const u=++__t;
+  const V={h:[52,292],b:[200,44],g:[348,292]};
+  const defs=`<defs>
+    <radialGradient id="gh${u}"><stop offset="0" stop-color="${COL.h}" stop-opacity=".95"/><stop offset=".55" stop-color="${COL.h}" stop-opacity=".45"/><stop offset="1" stop-color="${COL.h}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gb${u}"><stop offset="0" stop-color="${COL.b}" stop-opacity=".95"/><stop offset=".55" stop-color="${COL.b}" stop-opacity=".45"/><stop offset="1" stop-color="${COL.b}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gg${u}"><stop offset="0" stop-color="${COL.g}" stop-opacity=".95"/><stop offset=".55" stop-color="${COL.g}" stop-opacity=".45"/><stop offset="1" stop-color="${COL.g}" stop-opacity="0"/></radialGradient>
+    <clipPath id="ct${u}"><polygon points="52,292 200,44 348,292"/></clipPath>
+  </defs>`;
+  let g=defs+`<polygon points="52,292 200,44 348,292" fill="#fdfcf8"/>`;
+  g+=`<g clip-path="url(#ct${u})">
+    <circle cx="52" cy="292" r="168" fill="url(#gh${u})"/>
+    <circle cx="200" cy="44" r="168" fill="url(#gb${u})"/>
+    <circle cx="348" cy="292" r="168" fill="url(#gg${u})"/>
+  </g>`;
+  // grid: 4 subdivisions each direction
+  const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  for(let k=1;k<5;k++){
+    const t=k/5;
+    let p1=lerp(V.h,V.b,t),p2=lerp(V.h,V.g,t);
+    g+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="rgba(30,34,43,.13)" stroke-width=".8"/>`;
+    p1=lerp(V.b,V.h,t);p2=lerp(V.b,V.g,t);
+    g+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="rgba(30,34,43,.13)" stroke-width=".8"/>`;
+    p1=lerp(V.g,V.h,t);p2=lerp(V.g,V.b,t);
+    g+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="rgba(30,34,43,.13)" stroke-width=".8"/>`;
+  }
+  g+=`<polygon points="52,292 200,44 348,292" fill="none" stroke="rgba(30,34,43,.10)" stroke-width="1"/>`;
+  // vertex dots
+  ['h','b','g'].forEach(k=>{const p=V[k];g+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${COL[k]}"/>`});
+  // labels
+  g+=`<text x="52" y="318" text-anchor="middle" font-size="13" fill="#3a4150">异性恋</text>`;
+  g+=`<text x="200" y="30" text-anchor="middle" font-size="13" fill="#3a4150">双性恋</text>`;
+  g+=`<text x="348" y="318" text-anchor="middle" font-size="13" fill="#3a4150">同性恋</text>`;
+  if(withDot){
+    const x=(V.h[0]*vals.h+V.b[0]*vals.b+V.g[0]*vals.g)/100;
+    const y=(V.h[1]*vals.h+V.b[1]*vals.b+V.g[1]*vals.g)/100;
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="#fff" opacity=".85"/>`;
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#1e222b"/>`;
+  }
+  return g;
+}
+
+function calc(){
+  const raw={h:0,b:0,g:0};
+  D.q.forEach((q,i)=>{const o=q.a[st.ans[i]??0]||q.a[0];K.forEach(k=>{raw[k]+=(o.w[k]||0)})});
+  let sum=raw.h+raw.b+raw.g;
+  let p;
+  if(sum<=0){p={h:33.3,b:33.4,g:33.3}}else{p={h:raw.h/sum*100,b:raw.b/sum*100,g:raw.g/sum*100}};
+  // round to one decimal, keep sum=100
+  p={h:Math.round(p.h*10)/10,b:Math.round(p.b*10)/10,g:Math.round(p.g*10)/10};
+  const diff=Math.round((100-(p.h+p.b+p.g))*10)/10;
+  const top=K.slice().sort((a,b2)=>p[b2]-p[a])[0];
+  p[top]=Math.round((p[top]+diff)*10)/10;
+  render(p);
+}
+
+function render(p){
+  const top=K.slice().sort((a,b2)=>p[b2]-p[a])[0];
+  const second=K.slice().sort((a,b2)=>p[b2]-p[a])[1];
+  $('#pct').textContent=p[top].toFixed(1);
+  $('#lab').textContent=NAMES[top];
+  $('#dot').style.background=COL[top];
+  $('#resTri').innerHTML=triSVG(p,true);
+  const row=k=>`<div class="ri"><s style="background:${COL[k]}"></s><b>${NAMES[k]}</b><span class="t"><i style="width:${Math.max(2,p[k])}%;background:${COL[k]};opacity:.55"></i></span><span class="v">${p[k].toFixed(1)}%</span></div>`;
+  $('#rows').innerHTML=K.map(row).join('');
+  const gap=p[top]-p[second];
+  let rd;
+  if(p[top]>=70){rd=`${NAMES[top]} ${p[top].toFixed(1)}% 占了大半，坐标很靠近这个顶点，另外两边基本只剩零头。`}
+  else if(p[top]>=55){rd=`${NAMES[top]} ${p[top].toFixed(1)}%，是明显的主方向；但 ${NAMES[second]} 还有 ${p[second].toFixed(1)}%，不是可以忽略的量。`}
+  else if(gap<8){rd=`三边离得很近（${NAMES[top]} ${p[top].toFixed(1)}%、${NAMES[second]} ${p[second].toFixed(1)}%），坐标落在三角形中部。这种位置通常说明你还在看、还在变。`}
+  else{rd=`${NAMES[top]} ${p[top].toFixed(1)}% 略高，但和 ${NAMES[second]} ${p[second].toFixed(1)}% 差得不多，点落在两个顶点之间的边上。`}
+  $('#read').textContent=rd;
+  const tips=[
+    `这个点只回答「我现在更被谁吸引」，不回答「我该是谁」。标签是你拿来用的，不是拿来套自己的。`,
+    `如果旁边那个数字也不小，不用急着二选一。很多人是在两边之间来回，才慢慢看清自己。`,
+    `真正值得留意的是：你在谁面前会紧张、会想靠近、会想被看见——这比任何百分比都准。`
+  ];
+  $('#tips').innerHTML=tips.map((t,i)=>`<li><b>${i+1}</b><span>${t}</span></li>`).join('');
+  st.r={p,top};
+  show('result');
+}
+
+function rq(){
+  const q=D.q[st.i];
+  $('#qi').textContent=String(st.i+1).padStart(2,'0')+' / '+D.q.length;
+  $('#pf').style.width=(st.i/D.q.length*100)+'%';
+  $('#qt').textContent=q.q;
+  $('#opts').innerHTML=q.a.map((o,k)=>`<button class="opt" data-k="${k}"><span class="g">${G[k]}</span><span>${o.t}</span></button>`).join('');
+  document.querySelectorAll('#opts .opt').forEach(b=>b.addEventListener('click',()=>{
+    b.classList.add('pk');st.ans[st.i]=+b.dataset.k;
+    setTimeout(()=>{st.i+1>=D.q.length?calc():(st.i++,rq())},170);
+  }));
+}
+$('#start').onclick=()=>{st.i=0;st.ans=[];rq();show('quiz')};
+$('#back').onclick=()=>{if(st.i===0){show('cover');return}st.i--;rq()};
+$('#again').onclick=()=>{st.i=0;st.ans=[];show('cover')};
+$('#copy').onclick=()=>{const r=st.r;const t=`我的性取向坐标测试\n${NAMES[r.top]}：${r.p[r.top].toFixed(1)}%\n异性恋 ${r.p.h.toFixed(1)}% / 双性恋 ${r.p.b.toFixed(1)}% / 同性恋 ${r.p.g.toFixed(1)}%\n你也来测：https://sow0on.github.io/orient/`;
+  const ok=()=>tt('已复制');if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok).catch(()=>fb(t,ok));else fb(t,ok)};
+function fb(t,cb){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();cb()}
+function tt(m){const e=$('#toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1500)}
+$('#coverTri').innerHTML=triSVG({h:33.3,b:33.4,g:33.3},false);
+if(qs.get('still'))document.body.classList.add('still');
+if(qs.get('q')){const n=Math.max(0,Math.min(D.q.length-1,parseInt(qs.get('q'),10)||0));st.i=n;rq();show('quiz')}
+if(qs.get('demo')){
+  const v={h:8,b:8,g:8};
+  qs.get('demo').split(',').forEach(kv=>{const [k,val]=kv.split(':');if(K.includes(k))v[k]=parseFloat(val)||0});
+  const s=v.h+v.b+v.g||1;
+  render({h:+(v.h/s*100).toFixed(1),b:+(v.b/s*100).toFixed(1),g:+(v.g/s*100).toFixed(1)});
+}
+</script>
+</body>
+</html>
