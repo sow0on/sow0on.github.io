@@ -1,4 +1,4 @@
-/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v2 */
+/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v3 */
 (function () {
   "use strict";
   if (window.__dx) return;
@@ -8,7 +8,7 @@
 
   var CFG = {
     attachment: {
-      dark: false, accent: "#3f7fa6", soft: "#eaf1f6",
+      dark: true, accent: "#d8b171", soft: "rgba(216,177,113,.16)",
       title: "深 读 · 四 个 新 维 度",
       dims: ["峰值强度", "均衡程度", "摇摆幅度", "领跑幅度"],
       note: "这四个指数不是新测一遍，是从你这份分布里换算出来的形状。",
@@ -18,8 +18,14 @@
       dark: true, accent: "#d0453a", soft: "rgba(208,69,58,.14)",
       title: "深 读 · 四 个 新 维 度",
       dims: ["峰值强度", "混搭程度", "情绪摆幅", "领跑幅度"],
-      note: "这四个指数由你的风格分布换算，不改变原来的人格判定。",
-      tail: "纯度高的风格更像「一眼认得出」，混搭型的人在不同人面前会切风格。"
+      note: "这几个指数由你结果里的线索密度换算，不改变原来的风格判定。",
+      tail: "纯度高的风格更像「一眼认得出」，混搭型的人在不同人面前会切风格。",
+      lex: [
+        ["情绪浓度", ["疯病", "病虐", "极端", "失控", "浓度", "炽烈", "偏执", "捆绑", "燃烧", "虐"]],
+        ["控制成分", ["精控", "威权", "控制", "主导", "掌握", "掌控", "秩序", "上位", "驯", "调教"]],
+        ["表达包装", ["文艺", "诗", "辞藻", "仪式", "修辞", "华丽", "审美"]],
+        ["反差张力", ["无恋", "冷", "克制", "压到最低", "反差", "疏离", "不在乎", "抽离"]]
+      ]
     },
     lovei: {
       dark: false, accent: "#e8446b", soft: "#fdeef2",
@@ -122,7 +128,25 @@
     return d;
   }
 
-  function build(ps) {
+  function lexScore(txt) {
+    return (cfg.lex || []).map(function (g) {
+      var c = 0;
+      g[1].forEach(function (w) {
+        var i = 0;
+        while ((i = txt.indexOf(w, i)) !== -1) { c++; i += w.length; }
+      });
+      return { n: g[0], v: clamp(c * 22, 0, 100) };
+    });
+  }
+
+  var LEX = {
+    hi: "很突出，几乎是你在关系里的主旋律。",
+    mid: "中等偏上，平时不一定外露，被触发时才明显。",
+    lo: "不占主导，更多是偶尔出现的余量。"
+  };
+
+  function build(ps, mode) {
+    var lex = mode === "lex";
     var vals = ps.map(function (p) { return p.v; });
     var n = vals.length;
     if (n < 2) return null;
@@ -139,12 +163,14 @@
     var d3 = clamp(sd * 2.2, 0, 100);
     var d4 = clamp((max - second) / matter * 100, 0, 100);
 
-    var rows = [
-      { k: cfg.dims[0], v: d1, hi: "你很集中，一眼能认出你是哪一类，别人也容易预判你。", mid: "主倾向明显，但没到单选题的程度。", lo: "没有哪一类特别强，你是被情境推着走的。" },
-      { k: cfg.dims[1], v: d2, hi: "几条线拉得差不多平，换个对象你可能就是另一种样子。", mid: "有一主一辅，剩下的是余量。", lo: "几乎全压在一侧，其他选项只是陪跑。" },
-      { k: cfg.dims[2], v: d3, hi: "高低落差大，说明你的反应很看对象，也很看当下。", mid: "有起伏，但幅度在可控范围。", lo: "各项贴得很近，稳定性高。" },
-      { k: cfg.dims[3], v: d4, hi: "第一名领先很多，这类结果最容易被你自己认可。", mid: "第一名领先有限，说明还有另一面在拉扯你。", lo: "前两名几乎并列，你身上同时住着两种人。" }
-    ];
+    var rows = lex
+      ? ps.map(function (p) { return { k: p.n, v: p.v, hi: LEX.hi, mid: LEX.mid, lo: LEX.lo }; })
+      : [
+        { k: cfg.dims[0], v: d1, hi: "你很集中，一眼能认出你是哪一类，别人也容易预判你。", mid: "主倾向明显，但没到单选题的程度。", lo: "没有哪一类特别强，你是被情境推着走的。" },
+        { k: cfg.dims[1], v: d2, hi: "几条线拉得差不多平，换个对象你可能就是另一种样子。", mid: "有一主一辅，剩下的是余量。", lo: "几乎全压在一侧，其他选项只是陪跑。" },
+        { k: cfg.dims[2], v: d3, hi: "高低落差大，说明你的反应很看对象，也很看当下。", mid: "有起伏，但幅度在可控范围。", lo: "各项贴得很近，稳定性高。" },
+        { k: cfg.dims[3], v: d4, hi: "第一名领先很多，这类结果最容易被你自己认可。", mid: "第一名领先有限，说明还有另一面在拉扯你。", lo: "前两名几乎并列，你身上同时住着两种人。" }
+      ];
 
     var bars = rows.map(function (r) {
       var band = r.v >= 70 ? "hi" : (r.v >= 40 ? "mid" : "lo");
@@ -154,13 +180,25 @@
         '<p class="dx-p">' + esc(r[band]) + '</p>';
     }).join("");
 
-    var tip = d4 >= 60
+    var strong = lex ? (sd >= 26) : (d4 >= 60);
+
+    var tip = strong
       ? ["把这份结果当结论用，别只当参考——你的方向很明确，不用硬往中间靠。",
          "找一个和你完全相反类型的人聊一次，你会很快看到自己的盲区在哪。",
          "记下最近三次让你有反应的情境，看看是不是同一种触发。"]
-      : ["你的结果是被两条线拉着的，先别急着选一边，给「另一面」也留个位置。",
+      : ["你的结果是被几条线同时拉着的，先别急着选一边，给「另一面」也留个位置。",
          "下次遇到同类情境，先试一次和你习惯相反的反应，再判断哪种更舒服。",
          "把这次结果截图存着，三个月后再测一次，看这个点往哪边挪。"];
+
+    var li1, li2;
+    if (lex) {
+      li1 = "你身上浓度最高的一条是「" + esc(top.n) + "」，" +
+        (top.v >= 70 ? "它几乎决定了你在这段关系里的默认姿态。" : "它没有压倒其他线索，所以你常常是几种状态轮着来。");
+      li2 = "这几条线是同时成立的，不是四选一——它们合起来才构成你完整的风格，单看任何一条都会看偏。";
+    } else {
+      li1 = "你的最高一项是「" + esc(top.n) + "」，" + (max >= 60 ? "这条线已经稳定到可以被当成你的默认反应。" : "但它没有压倒性地强，说明你还有回旋的余地。");
+      li2 = (d2 >= 60 ? "分布相当平均，这意味着换一个人、换一段关系，你可能会表现得很不一样——不是不一致，是你对环境敏感。" : "第二位是「" + esc(ps.length > 1 ? ps[1].n : "") + "」，" + (d4 >= 55 ? "它在你身上只是配角，别把它当成另一半自己。" : "它和你只差一点点，你身上同时住着两种人。"));
+    }
 
     var html = '<div class="dx-h"><span>' + esc(cfg.title) + '</span><span class="dx-tag">' +
       (ID === "attachment" ? "ATTACHMENT" : ID === "patho" ? "STYLE" : ID === "lovei" ? "AFTER" : ID === "loveage" ? "AGE GAP" : ID === "dao" ? "DAO" : ID === "breakup" ? "BREAKUP" : "PERSONA") +
@@ -168,8 +206,8 @@
       '<p class="dx-note">' + esc(cfg.note) + '</p>' +
       '<div class="dx-bars">' + bars + '</div>' +
       '<div class="dx-read"><h4>这页没说完的三件事</h4><ul>' +
-      '<li>你的最高一项是「' + esc(top.n) + '」，' + (max >= 60 ? "这条线已经稳定到可以被当成你的默认反应。" : "但它没有压倒性地强，说明你还有回旋的余地。") + '</li>' +
-      '<li>' + (d2 >= 60 ? "分布相当平均，这意味着换一个人、换一段关系，你可能会表现得很不一样——不是不一致，是你对环境敏感。" : "第二位是「" + esc(ps.length > 1 ? ps[1].n : "") + "」，" + (d4 >= 55 ? "它在你身上只是配角，别把它当成另一半自己。" : "它和你只差一点点，你身上同时住着两种人。")) + '</li>' +
+      '<li>' + li1 + '</li>' +
+      '<li>' + li2 + '</li>' +
       '<li>' + esc(cfg.tail) + '</li>' +
       '</ul></div>' +
       '<div class="dx-tips"><h4>接下来可以试的三件小事</h4><ol>' +
@@ -210,12 +248,15 @@
 
   function place(node, root) {
     var anchor = null;
-    for (var f = 0; f < FOOT.length && !anchor; f++) {
-      var el = root.querySelector(FOOT[f]);
+    for (var i = 0; i < ACT.length && !anchor; i++) {
+      var el = root.querySelector(ACT[i]);
       if (el && el.parentNode) anchor = el;
     }
     if (!anchor) {
-      for (var i = 0; i < ACT.length && !anchor; i++) anchor = root.querySelector(ACT[i]);
+      for (var f = 0; f < FOOT.length && !anchor; f++) {
+        var e2 = root.querySelector(FOOT[f]);
+        if (e2 && e2.parentNode) anchor = e2;
+      }
     }
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(node, anchor);
     else root.appendChild(node);
@@ -227,13 +268,14 @@
 
     var txt = root.innerText || "";
     if (CUR && CUR.innerText) txt = txt.replace(CUR.innerText, "");
-    var ps = pairs(txt);
+    var ps = pairs(txt), mode = "score";
+    if (ps.length < 2 && cfg.lex) { ps = lexScore(txt); mode = "lex"; }
     var key = ID + "|" + ps.map(function (p) { return p.n + p.v; }).join(",");
 
     if (CUR && CUR.parentNode && key === lastKey) return;
     if (!ps.length) return;
 
-    var node = build(ps);
+    var node = build(ps, mode);
     if (!node) return;
     if (CUR && CUR.parentNode) CUR.parentNode.removeChild(CUR);
     lastKey = key;
