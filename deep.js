@@ -1,4 +1,4 @@
-/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v4 */
+/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v5 */
 (function () {
   "use strict";
   if (window.__dx) return;
@@ -29,6 +29,7 @@
     },
     lovei: {
       dark: false, accent: "#e8446b", soft: "#fdeef2",
+      scale: 12,
       title: "深 读 · 四 个 新 维 度",
       dims: ["峰值强度", "混合程度", "情绪摆幅", "领跑幅度"],
       note: "这四个指数由你的系人格分布换算。",
@@ -153,6 +154,7 @@
     var n = vals.length;
     if (n < 2) return null;
     var max = Math.max.apply(null, vals);
+    var min = Math.min.apply(null, vals);
     var sorted = vals.slice().sort(function (a, b) { return b - a; });
     var second = sorted[1] || 0;
     var mean = vals.reduce(function (a, b) { return a + b; }, 0) / n;
@@ -161,7 +163,7 @@
     var matter = 100 - 100 / n;
 
     var d1 = clamp(max, 0, 100);
-    var d2 = clamp((100 - max) / matter * 100, 0, 100);
+    var d2 = clamp(100 - (max - min), 0, 100);
     var d3 = clamp(sd * 2.2, 0, 100);
     var d4 = clamp((max - second) / matter * 100, 0, 100);
 
@@ -273,6 +275,7 @@
     if (CUR && CUR.innerText) txt = txt.replace(CUR.innerText, "");
     var ps = pairs(txt), mode = "score";
     if (ps.length < 2 && cfg.lex) { ps = lexScore(txt); mode = "lex"; }
+    if (cfg.scale) ps = ps.map(function (p) { return { n: p.n, v: clamp(Math.round(p.v / cfg.scale * 100), 0, 100) }; });
     var key = ID + "|" + ps.map(function (p) { return p.n + p.v; }).join(",");
 
     if (CUR && CUR.parentNode && key === lastKey) return;
