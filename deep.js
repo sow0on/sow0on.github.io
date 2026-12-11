@@ -1,4 +1,4 @@
-/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） */
+/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v2 */
 (function () {
   "use strict";
   if (window.__dx) return;
@@ -77,8 +77,8 @@
     return on || null;
   }
 
-  function pairs(root) {
-    var txt = (root.innerText || "").replace(/\u00a0/g, " ");
+  function pairs(txt) {
+    txt = (txt || "").replace(/\u00a0/g, " ");
     var lines = txt.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean), out = [];
     var LAB = /^[\u4e00-\u9fa5A-Za-z·]{2,8}$/;
     var BAD = /^(分|题|分钟|秒|岁|个|项|共|结果|总分|得分|说明|提示|第|很突出|突出|很明显|明显|中等|不明显|一般|较强|较弱|高|中|低)$/;
@@ -155,7 +155,7 @@
     }).join("");
 
     var tip = d4 >= 60
-      ? ["把这份结果当结论用，别当参考——你的方向和别人不一样，不用硬往中间靠。",
+      ? ["把这份结果当结论用，别只当参考——你的方向很明确，不用硬往中间靠。",
          "找一个和你完全相反类型的人聊一次，你会很快看到自己的盲区在哪。",
          "记下最近三次让你有反应的情境，看看是不是同一种触发。"]
       : ["你的结果是被两条线拉着的，先别急着选一边，给「另一面」也留个位置。",
@@ -206,22 +206,9 @@
   }
 
   var lastKey = "";
+  var CUR = null;
 
-  function run() {
-    var root = resultRoot();
-    if (!root) return;
-    var ps = pairs(root);
-    var key = ID + "|" + ps.map(function (p) { return p.n + p.v; }).join(",");
-    if (!ps.length || key === lastKey) return;
-
-    var node = build(ps);
-    if (!node) return;
-    lastKey = key;
-    style();
-
-    var old = document.querySelector(".dx-card");
-    if (old) old.parentNode.removeChild(old);
-
+  function place(node, root) {
     var anchor = null;
     for (var f = 0; f < FOOT.length && !anchor; f++) {
       var el = root.querySelector(FOOT[f]);
@@ -232,6 +219,27 @@
     }
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(node, anchor);
     else root.appendChild(node);
+  }
+
+  function run() {
+    var root = resultRoot();
+    if (!root) return;
+
+    var txt = root.innerText || "";
+    if (CUR && CUR.innerText) txt = txt.replace(CUR.innerText, "");
+    var ps = pairs(txt);
+    var key = ID + "|" + ps.map(function (p) { return p.n + p.v; }).join(",");
+
+    if (CUR && CUR.parentNode && key === lastKey) return;
+    if (!ps.length) return;
+
+    var node = build(ps);
+    if (!node) return;
+    if (CUR && CUR.parentNode) CUR.parentNode.removeChild(CUR);
+    lastKey = key;
+    CUR = node;
+    style();
+    place(node, root);
   }
 
   function boot() {
