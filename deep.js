@@ -1,4 +1,4 @@
-/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v3 */
+/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v4 */
 (function () {
   "use strict";
   if (window.__dx) return;
@@ -37,7 +37,7 @@
     loveage: {
       dark: false, accent: "#ee4a6b", soft: "#fdeceb",
       title: "深 读 · 四 个 新 维 度",
-      dims: ["峰值强度", "年龄弹性", "摆动幅度", "领跑幅度"],
+      dims: ["峰值强度", "分布均衡", "摆动幅度", "领跑幅度"],
       note: "这四个指数由你的年龄差分布换算。",
       tail: "倾向强度高的人对年龄差有明确偏好；弹性大的人，差几岁都能处。"
     },
@@ -87,8 +87,8 @@
     txt = (txt || "").replace(/\u00a0/g, " ");
     var lines = txt.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean), out = [];
     var LAB = /^[\u4e00-\u9fa5A-Za-z·]{2,8}$/;
-    var BAD = /^(分|题|分钟|秒|岁|个|项|共|结果|总分|得分|说明|提示|第|很突出|突出|很明显|明显|中等|不明显|一般|较强|较弱|高|中|低)$/;
-    var TAG = /^(很突出|突出|很明显|明显|中等|不明显|一般|较强|较弱)$/;
+    var BAD = /^(分|题|分钟|秒|岁|个|项|共|结果|总分|得分|说明|提示|第|很突出|突出|很明显|明显|中等|不明显|一般|较强|较弱|偏高|偏低|较高|较低|很高|很低|高|中|低)$/;
+    var TAG = /^(很突出|突出|很明显|明显|中等|不明显|一般|较强|较弱|偏高|偏低|较高|较低|很高|很低)$/;
     for (var i = 0; i < lines.length; i++) {
       var L = lines[i];
       var m1 = L.match(/^([\u4e00-\u9fa5A-Za-z·]{2,8})[\s:：·]+(\d{1,3}(?:\.\d)?)\s*%?$/);
@@ -110,6 +110,8 @@
     }
     var seen = {}, res = [];
     for (var j = 0; j < out.length; j++) {
+      var cut = out[j].n.replace(/^[^：:·]{1,4}[：:·]\s*/, "");
+      if (cut.length >= 2 && cut !== out[j].n) out[j].n = cut;
       var nm = out[j].n.replace(/[\s·:：]/g, "");
       if (seen[nm] !== undefined) {
         if (out[j].v > res[seen[nm]].v) res[seen[nm]] = out[j];
@@ -135,7 +137,7 @@
         var i = 0;
         while ((i = txt.indexOf(w, i)) !== -1) { c++; i += w.length; }
       });
-      return { n: g[0], v: clamp(c * 22, 0, 100) };
+      return { n: g[0], v: clamp(Math.round(Math.sqrt(c / 12) * 100), 0, 100) };
     });
   }
 
@@ -247,17 +249,18 @@
   var CUR = null;
 
   function place(node, root) {
-    var anchor = null;
-    for (var i = 0; i < ACT.length && !anchor; i++) {
+    var act = null, foot = null;
+    for (var i = 0; i < ACT.length && !act; i++) {
       var el = root.querySelector(ACT[i]);
-      if (el && el.parentNode) anchor = el;
+      if (el && el.parentNode) act = el;
     }
-    if (!anchor) {
-      for (var f = 0; f < FOOT.length && !anchor; f++) {
-        var e2 = root.querySelector(FOOT[f]);
-        if (e2 && e2.parentNode) anchor = e2;
-      }
+    for (var f = 0; f < FOOT.length && !foot; f++) {
+      var e2 = root.querySelector(FOOT[f]);
+      if (e2 && e2.parentNode) foot = e2;
     }
+    var anchor = null;
+    if (act && foot) anchor = (act.compareDocumentPosition(foot) & 4) ? act : foot;
+    else anchor = act || foot;
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(node, anchor);
     else root.appendChild(node);
   }
