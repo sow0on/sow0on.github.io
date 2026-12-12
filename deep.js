@@ -1,8 +1,15 @@
-/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v7 */
+/* deep.js — 结果页「深读」扩展模块（由 tools/apply_deep.py 注入到各测试页） v8 */
 (function () {
   "use strict";
   if (window.__dx) return;
   window.__dx = 1;
+
+  if (!window.__rp && !document.querySelector('script[src="/report.js"]')) {
+    var _rs = document.createElement("script");
+    _rs.src = "/report.js";
+    _rs.defer = true;
+    document.head.appendChild(_rs);
+  }
 
   var ID = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
 
